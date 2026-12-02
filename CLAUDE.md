@@ -25,11 +25,14 @@
 | 대상 연령 | 12세 이상 예상 (미정) |
 | 서버 | 없음 (멀티 방식 미정) |
 
-### 2026-12-02 기준 프로젝트 설정 현재값 (Unity 기본값 그대로)
-- 패키지명 `com.DefaultCompany.urp_2d`, 회사명 DefaultCompany, 앱 이름 Mobile_CheonMyeong, 버전 1.0 (빌드 번호 1)
-- 화면 방향: 자동 회전(4방향 모두 허용), 기본 해상도 1920×1080
-- Android: IL2CPP(켜짐), ARM64만(켜짐), Min SDK 25, Target SDK 자동(0), keystore 없음
-- 씬: `Assets/Scenes/SampleScene.unity` 하나
+### 2026-12-02 기준 프로젝트 설정 현재값 (작업전 질문 답 반영, Unity에서 열어 확인 전)
+- 패키지명 `com.kkangjeong.cheonmyeong`, 회사명 KKANGJEONG, 앱 이름 천명, 버전 1.0 (빌드 번호 1)
+- 화면 방향: 세로(Portrait) 고정. PC용 기본 해상도 1920×1080은 손대지 않음
+- Android: IL2CPP(켜짐), ARM64만(켜짐), Min SDK 25, Target SDK 36, keystore 없음
+- 지운 패키지: Visual Scripting, PSD Importer, Sprite Shape, Collab(Unity VCS)
+- 씬 (Build 목록 순서): `Assets/Scenes/` Title → Loading → Lobby → Game. SampleScene은 지움
+  - 각 씬: Main Camera(+ Pixel Perfect Camera: PPU 64, 360×640), Global Light 2D, Canvas(Scale With Screen Size 360×640, Reference PPU 64) 아래 SafeArea, EventSystem(Input System UI 모듈)
+- 스크립트: `Assets/Scripts/SafeArea.cs` (안전 영역에 UI 판을 맞춤)
 - 플랫폼 전환(Switch Platform)은 아직 확인 안 됨 — Unity 안에서 사용자가 직접 한다
 
 ## 2. 확정된 결정
@@ -39,7 +42,24 @@
 - 2026-12-02: 기존 앱 「항해하는 갈매기」와 같은 개인 Google Play 계정을 쓴다 (2023-11-13 이후 생성 → 비공개 테스트 12명·14일 필요).
 - 2026-12-02: 기획·아트 프롬프트는 Cowork(Claude 앱), **코드 개발과 구현·Unity 설정은 Claude Code에서만** 한다.
 - 2026-12-02: 작업·커밋은 **jiwon 브랜치**에서만 한다.
-- (작업전 질문 답을 받으면 여기에 추가)
+- 2026-12-02 작업전 질문 답 (`docs/작업전_질문.md`):
+  - 문서: zip을 `docs/`에 풀고, 맨 위의 `작업전_질문.md`와 `천명_ClaudeCode.zip`은 지운다.
+  - 2 작업 방식: 메뉴로 자동 생성하는 에디터 스크립트는 쓰지 않는다. 설정·오브젝트를 씬·에셋에 직접 넣어 Inspector에서 보고 고칠 수 있게 한다.
+  - 3 설정 파일을 고칠 때 사용자가 Unity 에디터를 꺼 준다 (작업 전에 요청).
+  - 4 Android Build Support 모듈 설치됨. Switch Platform은 사용자가 직접 한다.
+  - 5 패키지명 `com.kkangjeong.cheonmyeong` (Play Console에 올리면 변경 불가).
+  - 6 회사명 `KKANGJEONG`, 앱 이름 `천명`.
+  - 7 버전 1.0, 빌드 번호 1.
+  - 8 화면 방향 세로 고정 (태블릿·폴더블에서 무시될 수 있음을 전제로 설계).
+  - 9 Min SDK 25 유지. 10 Target SDK 36 고정.
+  - 11 keystore는 나중에 (처음 업로드할 때) 만든다.
+  - 12 도트 기준 해상도 360×640 (1080×1920의 ×3). 13 Pixels Per Unit 64.
+  - 14 Pixel Perfect Camera를 모든 씬 카메라에 넣는다 (사용자가 Claude 추천에 맡김). Safe Area UI 캔버스를 넣는다. 여백 배경은 나중에.
+  - 15 Visual Scripting, PSD Importer, Sprite Shape, Collab(Unity VCS) 패키지를 지운다. Multiplayer Center는 멀티 방식을 정할 때까지 둔다.
+  - 16 SampleScene을 지우고 빈 씬 Title, Loading, Lobby, Game 4개를 만들어 Build Profile에 이 순서로 넣는다.
+  - 14 Safe Area UI 캔버스는 4개 씬 모두에 넣는다.
+  - B Assets 폴더 구조 (확인받고 만듦): `Art/{Char, Monster/{Common, Normal, Boss}, Goods, Title, Lobby, UI}`, `Scenes`, `Scripts`, `Prefabs`, `Data`, `Audio`, `Fonts`. 빈 폴더에는 `.gitkeep`을 넣어 git에 남긴다.
+  - C 모바일 조작·Input System 설정은 나중에 한다.
 
 ## 3. 사용자 요구 (원문)
 
