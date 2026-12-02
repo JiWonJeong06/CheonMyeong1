@@ -33,6 +33,12 @@
 - 씬 (Build 목록 순서): `Assets/Scenes/` Title → Loading → Lobby → Game. SampleScene은 지움
   - 각 씬: Main Camera(+ Pixel Perfect Camera: PPU 64, 360×640), Global Light 2D, Canvas(Screen Space - Camera, Render Camera = Main Camera, Plane Distance 100, Sorting Layer UI / Scale With Screen Size 360×640, Reference PPU 64) 아래 SafeArea, EventSystem(Input System UI 모듈)
 - 스크립트: `Assets/Scripts/SafeArea.cs` (안전 영역에 UI 판을 맞춤)
+- 프로토타입 (Game 씬): 스크립트 `Assets/Scripts/{Data,Game,UI}` (namespace CheonMyeong), 데이터 `Assets/Data/{Characters,Enemies,Waves,LevelUp}`, 프리팹 `Assets/Prefabs` (원귀 3종·Soul), 애니메이션 `Assets/Animations` (PC에서 복사).
+  - Game 씬: Player(하영, Dynamic 질량 50), Map_Dalbam160(PC 씬에서 옮긴 달밤 폐장터 맵 + MapArea), GameManager, SpawnRoot, SafeArea 아래 Joystick·HUD·LevelUpPanel·ResultPanel. Main Camera에 CameraFollow(맵 밖 안 보이게).
+  - Game 씬 Pixel Perfect Camera만 540×960 (세로 15칸). Title·Loading·Lobby는 360×640 그대로. UI Canvas Scaler는 360×640 그대로.
+  - 2D 렌더러(Renderer2D.asset) 정렬: Custom Axis (0,1,0) — 아래쪽에 있는 것이 앞에 그려짐.
+  - 거리·속도는 PC 값 그대로 (맵 기준 유닛, 맵 PPU는 PC도 64였음).
+  - 공격 표시(PlayerAttackVisuals): 사거리 고리, 노리는 원귀 빨간 고리, 하영 베기 이펙트(PC EFFECT 9프레임, 50ms).
 - 플랫폼 전환(Switch Platform)은 아직 확인 안 됨 — Unity 안에서 사용자가 직접 한다
 
 ## 2. 확정된 결정
@@ -65,6 +71,18 @@
   - 그림 PNG 57개는 PPU를 모두 64로 바꿨다 (PC는 100·64·32·10이 섞여 있었음). 필터 Point·압축 설정은 PC 그대로.
   - 위치: Char·Goods·Lobby·Monster·Title → 같은 이름, ui → `Art/UI`, Icon·Load·Map·Tiles → `Art/` 아래 새 폴더.
   - 소리: `Audio/BGM`(Title_Lobby·Ingame·Boss mp3), `Audio/AMB`(AMB_Dimension), `Audio/SFX`(SFX_ 31개).
+- 2026-12-02 첫 프로토타입(Game 씬) 결정:
+  - 범위: 하영 1명, 이동 + 자동 공격, 원귀 3종(몽달귀·달걀귀신·손각시), 영혼·경험치·레벨업, 75초 웨이브 1~4.
+  - 조작: 떠다니는 조이스틱. 공격: 탕탕특공대처럼 가장 가까운 적을 자동으로 노림 (근접·원거리 모두).
+  - 수치: PC Unity 데이터(`C:\CM\cheonmyeong` that 브랜치 `Assets/Data`). 원귀 수는 PC(2인 기준)의 절반. 모두 Inspector에서 고칠 수 있게.
+  - 레벨업: 임시 3종 (공격력 +10%, 공격 속도 +10%, 이동 속도 +10%). 신통력 개편 전까지 임시.
+  - 맵: Dalbam 타일로 넓은 바닥 (벽·배치 없음). 애니메이션: PC Animations 폴더를 가져와 쓴다.
+  - 글자: TextMeshPro + Galmuri11 (SIL OFL, 라이선스 파일 함께 보관). 사용자 요청으로 Claude가 `Assets/Fonts/Galmuri11 SDF.asset`(Dynamic, 48pt, 패딩 5, 아틀라스 1024)을 만들어 TMP Settings 기본 폰트와 Game 씬 글자에 연결했다.
+  - 끝: 4웨이브를 버티거나 쓰러지면 결과 창 + 다시 하기. 코드는 싱글용으로 새로 짧게 쓰고 PC 코드는 계산 방식만 참고.
+- 2026-12-02 프로토타입 1차 피드백 반영:
+  - 맵: PC 씬 Gameplay_DalbamPyejangteo의 Map_Dalbam160(당산나무·신당·폐가·장터 등)을 그대로 옮긴다. MapBounds·CanopyFade는 단순하게 새로 만들고, 원귀 길찾기(MapFlowField)는 나중에 최적화하기 편한 방식으로 만든다.
+  - 카메라: Game 씬 Pixel Perfect Camera 540×960 (PC처럼 세로 약 15칸).
+  - 크기: 사용자가 "카메라를 멀리"를 골라 PPU 64는 유지. 그래서 캐릭터·원귀는 맵 대비 PC보다 1.56배 크게 보인다 (PC는 캐릭터 PPU 100). 거리·속도의 ×1.5625 변환은 잘못이라 PC 값으로 되돌렸다.
 - 2026-12-02: 작업 방식은 지금처럼 Claude가 파일을 직접 고친다. Unity와 Claude Code를 잇는 MCP 연결 도구는 지금 쓰지 않는다 (나중에 다시 검토할 수 있음). Unity는 켜 둬도 되지만, ProjectSettings를 고칠 때는 먼저 꺼 달라고 한다. 열린 씬을 고치면 사용자에게 Unity에서 Reload를 누르라고 알린다.
 
 ## 3. 사용자 요구 (원문)

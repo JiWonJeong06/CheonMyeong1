@@ -288,7 +288,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 16384
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -2009,18 +2009,18 @@ TextureImporter:
       Eoksoe-Sheet_62: 130301549400972131
       Eoksoe-Sheet_63: -8861791576111558342
       Eoksoe-Sheet_64: 2891667409593218085
-      Eoksoe-Sheet_7: -7791157307329624737
-      Eoksoe-Sheet_8: 8174850634201850399
-      Eoksoe-Sheet_9: 9167240216646697777
       Eoksoe-Sheet_65: -3901530752870096186
       Eoksoe-Sheet_66: 2262709763126113492
       Eoksoe-Sheet_67: -1591998119485651780
       Eoksoe-Sheet_68: 3702994549960174050
       Eoksoe-Sheet_69: 1642168616555144310
+      Eoksoe-Sheet_7: -7791157307329624737
       Eoksoe-Sheet_70: 3027505196592257905
       Eoksoe-Sheet_71: 3720252050308140616
       Eoksoe-Sheet_72: -4603307316752019102
       Eoksoe-Sheet_73: 1689622518178588209
+      Eoksoe-Sheet_8: 8174850634201850399
+      Eoksoe-Sheet_9: 9167240216646697777
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

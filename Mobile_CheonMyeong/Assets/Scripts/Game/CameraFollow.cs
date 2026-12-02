@@ -1,0 +1,47 @@
+using UnityEngine;
+
+namespace CheonMyeong
+{
+    /// <summary>
+    /// 카메라가 대상을 따라간다. MapArea가 있으면 맵 밖이 보이지 않게 멈춘다.
+    /// Pixel Perfect Camera가 위치를 픽셀 격자에 맞춘다.
+    /// </summary>
+    [RequireComponent(typeof(Camera))]
+    public class CameraFollow : MonoBehaviour
+    {
+        [SerializeField] Transform target;
+        [Tooltip("0이면 바로 따라가고, 클수록 부드럽게 늦게 따라간다 (초)")]
+        [SerializeField, Min(0)] float smoothTime = 0f;
+        [Tooltip("켜면 MapArea의 카메라 범위 밖은 보여 주지 않는다")]
+        [SerializeField] bool clampToMap = true;
+
+        Camera _cam;
+        Vector3 _velocity;
+
+        void Awake()
+        {
+            _cam = GetComponent<Camera>();
+        }
+
+        void LateUpdate()
+        {
+            if (target == null)
+                return;
+            Vector3 goal = new Vector3(target.position.x, target.position.y, transform.position.z);
+            if (clampToMap && MapArea.Instance != null)
+                goal = Clamp(goal, MapArea.Instance.CameraArea);
+            transform.position = smoothTime <= 0f
+                ? goal
+                : Vector3.SmoothDamp(transform.position, goal, ref _velocity, smoothTime);
+        }
+
+        Vector3 Clamp(Vector3 p, Rect area)
+        {
+            float halfH = _cam.orthographicSize;
+            float halfW = halfH * _cam.aspect;
+            p.x = area.width > halfW * 2f ? Mathf.Clamp(p.x, area.xMin + halfW, area.xMax - halfW) : area.center.x;
+            p.y = area.height > halfH * 2f ? Mathf.Clamp(p.y, area.yMin + halfH, area.yMax - halfH) : area.center.y;
+            return p;
+        }
+    }
+}
