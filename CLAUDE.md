@@ -61,6 +61,10 @@
   - B Assets 폴더 구조 (확인받고 만듦): `Art/{Char, Monster/{Common, Normal, Boss}, Goods, Title, Lobby, UI}`, `Scenes`, `Scripts`, `Prefabs`, `Data`, `Audio`, `Fonts`. 빈 폴더에는 `.gitkeep`을 넣어 git에 남긴다.
   - C 모바일 조작·Input System 설정은 나중에 한다.
 - 2026-12-02: 4개 씬 Canvas를 Screen Space - Camera로 바꾼다 (Render Camera = 각 씬 Main Camera, Plane Distance 100). Sorting Layer `UI`를 Default 위에 만들고 Canvas를 거기에 둔다. Canvas Scaler(360×640, Reference PPU 64)는 사용자 지시로 건드리지 않는다.
+- 2026-12-02: PC 천명 리소스(`C:\CM\cheonmyeong\Assets\Art`, `...\WAV`)를 .meta와 함께 복사했다 (시트 자르기·타일 연결 유지).
+  - 그림 PNG 57개는 PPU를 모두 64로 바꿨다 (PC는 100·64·32·10이 섞여 있었음). 필터 Point·압축 설정은 PC 그대로.
+  - 위치: Char·Goods·Lobby·Monster·Title → 같은 이름, ui → `Art/UI`, Icon·Load·Map·Tiles → `Art/` 아래 새 폴더.
+  - 소리: `Audio/BGM`(Title_Lobby·Ingame·Boss mp3), `Audio/AMB`(AMB_Dimension), `Audio/SFX`(SFX_ 31개).
 
 ## 3. 사용자 요구 (원문)
 
