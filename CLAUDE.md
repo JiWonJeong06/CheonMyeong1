@@ -65,6 +65,7 @@
   - 그림 PNG 57개는 PPU를 모두 64로 바꿨다 (PC는 100·64·32·10이 섞여 있었음). 필터 Point·압축 설정은 PC 그대로.
   - 위치: Char·Goods·Lobby·Monster·Title → 같은 이름, ui → `Art/UI`, Icon·Load·Map·Tiles → `Art/` 아래 새 폴더.
   - 소리: `Audio/BGM`(Title_Lobby·Ingame·Boss mp3), `Audio/AMB`(AMB_Dimension), `Audio/SFX`(SFX_ 31개).
+- 2026-12-02: 작업 방식은 지금처럼 Claude가 파일을 직접 고친다. Unity와 Claude Code를 잇는 MCP 연결 도구는 지금 쓰지 않는다 (나중에 다시 검토할 수 있음). Unity는 켜 둬도 되지만, ProjectSettings를 고칠 때는 먼저 꺼 달라고 한다. 열린 씬을 고치면 사용자에게 Unity에서 Reload를 누르라고 알린다.
 
 ## 3. 사용자 요구 (원문)
 
