@@ -31,7 +31,7 @@
 - Android: IL2CPP(켜짐), ARM64만(켜짐), Min SDK 25, Target SDK 36, keystore 없음
 - 지운 패키지: Visual Scripting, PSD Importer, Sprite Shape, Collab(Unity VCS)
 - 씬 (Build 목록 순서): `Assets/Scenes/` Title → Loading → Lobby → Game. SampleScene은 지움
-  - 각 씬: Main Camera(+ Pixel Perfect Camera: PPU 64, 360×640), Global Light 2D, Canvas(Scale With Screen Size 360×640, Reference PPU 64) 아래 SafeArea, EventSystem(Input System UI 모듈)
+  - 각 씬: Main Camera(+ Pixel Perfect Camera: PPU 64, 360×640), Global Light 2D, Canvas(Screen Space - Camera, Render Camera = Main Camera, Plane Distance 100, Sorting Layer UI / Scale With Screen Size 360×640, Reference PPU 64) 아래 SafeArea, EventSystem(Input System UI 모듈)
 - 스크립트: `Assets/Scripts/SafeArea.cs` (안전 영역에 UI 판을 맞춤)
 - 플랫폼 전환(Switch Platform)은 아직 확인 안 됨 — Unity 안에서 사용자가 직접 한다
 
@@ -60,6 +60,7 @@
   - 14 Safe Area UI 캔버스는 4개 씬 모두에 넣는다.
   - B Assets 폴더 구조 (확인받고 만듦): `Art/{Char, Monster/{Common, Normal, Boss}, Goods, Title, Lobby, UI}`, `Scenes`, `Scripts`, `Prefabs`, `Data`, `Audio`, `Fonts`. 빈 폴더에는 `.gitkeep`을 넣어 git에 남긴다.
   - C 모바일 조작·Input System 설정은 나중에 한다.
+- 2026-12-02: 4개 씬 Canvas를 Screen Space - Camera로 바꾼다 (Render Camera = 각 씬 Main Camera, Plane Distance 100). Sorting Layer `UI`를 Default 위에 만들고 Canvas를 거기에 둔다. Canvas Scaler(360×640, Reference PPU 64)는 사용자 지시로 건드리지 않는다.
 
 ## 3. 사용자 요구 (원문)
 
