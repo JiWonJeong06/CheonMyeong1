@@ -16,6 +16,8 @@ namespace CheonMyeong
         [SerializeField] Button[] slots;
         [SerializeField] TMP_Text[] slotLabels;
         [SerializeField] Image[] slotImages;
+        [Tooltip("잠긴 칸에 보일 자물쇠 그림")]
+        [SerializeField] GameObject[] slotLocks;
         [SerializeField] StoryPlayer player;
         [SerializeField] Button backButton;
         [SerializeField] Color lockedColor = new Color(0.25f, 0.25f, 0.28f, 1f);
@@ -46,6 +48,8 @@ namespace CheonMyeong
                 if (i < slotImages.Length && slotImages[i] != null)
                     slotImages[i].color = open ? openColor : lockedColor;
                 slots[i].interactable = open;
+                if (slotLocks != null && i < slotLocks.Length && slotLocks[i] != null)
+                    slotLocks[i].SetActive(!open);
             }
         }
 

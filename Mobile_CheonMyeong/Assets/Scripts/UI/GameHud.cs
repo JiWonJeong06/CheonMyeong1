@@ -1,28 +1,79 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace CheonMyeong
 {
     /// <summary>
-    /// 게임 화면 위쪽 정보: 웨이브·남은 시간, 체력 바, 레벨·경험치 바, 원한(단계), 엽전, 보스 체력 바.
-    /// 바는 채움 Image의 오른쪽 앵커(anchorMax.x)를 0~1로 바꿔서 표시한다.
+    /// 게임 화면 위쪽 정보 (PC 천명 HUD 구성을 세로로): 경험치 바·레벨, 초상화 + 체력 바, 웨이브·시간·엽전, 원한 4칸, 보스 바.
+    /// 바 그림(Bar-Sheet)은 틀(아래) + 채움 + 테두리(위) 세 겹이고, 채움은 틀 그림의 빈 칸(구멍) 안에서만 늘어난다.
     /// </summary>
     public class GameHud : MonoBehaviour
     {
+        /// <summary>채움 Image 하나와 그 그림 틀 안의 빈 칸 가로 범위 (부모 기준 0~1)</summary>
+        [Serializable]
+        public class Fill
+        {
+            public RectTransform rect;
+            [Range(0, 1)] public float xMin;
+            [Range(0, 1)] public float xMax = 1f;
+
+            public void Set(float ratio)
+            {
+                if (rect == null) return;
+                Vector2 a = rect.anchorMin, b = rect.anchorMax;
+                a.x = xMin;
+                b.x = Mathf.Lerp(xMin, xMax, Mathf.Clamp01(ratio));
+                rect.anchorMin = a;
+                rect.anchorMax = b;
+            }
+
+            public void SetRange(float min, float max, float yMin, float yMax)
+            {
+                xMin = min; xMax = max;
+                if (rect == null) return;
+                rect.anchorMin = new Vector2(min, yMin);
+                rect.anchorMax = new Vector2(max, yMax);
+            }
+        }
+
+        /// <summary>보스 종류별 바 틀 (억쇠 3칸 / 어린 억쇠 1칸)</summary>
+        [Serializable]
+        public class BossFrame
+        {
+            public Sprite frame;
+            public Sprite ring;
+            [Tooltip("틀 그림 속 빈 칸 (왼, 아래, 오른, 위) 0~1")]
+            public Vector4 hole;
+        }
+
         [SerializeField] TMP_Text waveText;
         [SerializeField] TMP_Text timeText;
         [SerializeField] TMP_Text levelText;
         [SerializeField] TMP_Text grudgeText;
         [SerializeField] TMP_Text coinText;
-        [SerializeField] RectTransform healthFill;
-        [SerializeField] RectTransform expFill;
+        [SerializeField] Fill health = new Fill();
+        [SerializeField] Fill exp = new Fill();
+
+        [Header("원한 4칸 (맑음·짙음·한·폭주)")]
+        [SerializeField] Fill[] grudgeSegments;
+        [Tooltip("단계를 넘긴 칸의 색 (테두리 그림에 곱함)")]
+        [SerializeField] Color passedRingColor = new Color(0.53f, 0.13f, 0.19f, 1f);
+        [SerializeField] Image[] grudgeRings;
 
         [Header("보스 체력 바")]
         [SerializeField] GameObject bossBar;
         [SerializeField] TMP_Text bossNameText;
-        [SerializeField] RectTransform bossFill;
+        [SerializeField] Image bossFrameImage;
+        [SerializeField] Image bossRingImage;
+        [SerializeField] Fill bossFill = new Fill();
         [Tooltip("칸 나눔 선 (억쇠 3칸이면 2개 사용)")]
         [SerializeField] RectTransform[] bossDividers;
+        [SerializeField] BossFrame eoksoeFrame;
+        [SerializeField] BossFrame kidFrame;
+
+        Boss _shownBoss;
 
         public void Refresh(GameManager gm)
         {
@@ -45,50 +96,65 @@ namespace CheonMyeong
                 int t = Mathf.Max(0, Mathf.CeilToInt(gm.PhaseTimeLeft));
                 timeText.text = $"{t / 60}:{t % 60:00}";
             }
-            if (levelText != null)
-                levelText.text = $"Lv.{gm.Level}";
-            if (grudgeText != null)
-                grudgeText.text = $"원한 {gm.Grudge} · {gm.GrudgeStageName}";
-            if (coinText != null)
-                coinText.text = $"엽전 {gm.RunCoins}";
+            if (levelText != null) levelText.text = $"Lv.{gm.Level}";
+            if (grudgeText != null) grudgeText.text = $"원한 {gm.Grudge} · {gm.GrudgeStageName}";
+            if (coinText != null) coinText.text = $"{gm.RunCoins}";
 
             var p = Player.Instance;
-            if (p != null)
-                SetFill(healthFill, p.Health / Mathf.Max(1f, p.MaxHealth));
-            SetFill(expFill, (float)gm.Exp / Mathf.Max(1, gm.ExpToNext));
+            if (p != null) health.Set(p.Health / Mathf.Max(1f, p.MaxHealth));
+            exp.Set((float)gm.Exp / Mathf.Max(1, gm.ExpToNext));
+            RefreshGrudge(gm);
+            RefreshBoss(gm.CurrentBoss);
+        }
 
-            Boss boss = gm.CurrentBoss;
-            if (bossBar != null)
+        void RefreshGrudge(GameManager gm)
+        {
+            if (grudgeSegments == null) return;
+            int[] th = gm.GrudgeThresholds;
+            int stage = gm.GrudgeStage;
+            for (int i = 0; i < grudgeSegments.Length; i++)
             {
-                bool show = boss != null;
-                if (bossBar.activeSelf != show) bossBar.SetActive(show);
-                if (show)
-                {
-                    if (bossNameText != null) bossNameText.text = boss.DisplayName;
-                    SetFill(bossFill, boss.Health / Mathf.Max(1f, boss.MaxHealth));
-                    for (int i = 0; bossDividers != null && i < bossDividers.Length; i++)
-                    {
-                        if (bossDividers[i] == null) continue;
-                        bool on = i < boss.Bars - 1;
-                        bossDividers[i].gameObject.SetActive(on);
-                        if (on)
-                        {
-                            float x = (i + 1f) / boss.Bars;
-                            bossDividers[i].anchorMin = new Vector2(x, 0f);
-                            bossDividers[i].anchorMax = new Vector2(x, 1f);
-                        }
-                    }
-                }
+                float lo = i == 0 ? 0f : (th != null && i - 1 < th.Length ? th[i - 1] : 0f);
+                float hi = th != null && i < th.Length ? th[i] : lo + Mathf.Max(1f, lo);
+                float ratio = gm.Grudge <= lo ? 0f : Mathf.Clamp01((gm.Grudge - lo) / Mathf.Max(1f, hi - lo));
+                grudgeSegments[i].Set(ratio);
+                if (grudgeRings != null && i < grudgeRings.Length && grudgeRings[i] != null)
+                    grudgeRings[i].color = i < stage || stage == 3 ? passedRingColor : Color.white;
             }
         }
 
-        static void SetFill(RectTransform fill, float ratio)
+        void RefreshBoss(Boss boss)
         {
-            if (fill == null)
-                return;
-            Vector2 max = fill.anchorMax;
-            max.x = Mathf.Clamp01(ratio);
-            fill.anchorMax = max;
+            if (bossBar == null) return;
+            bool show = boss != null;
+            if (bossBar.activeSelf != show) bossBar.SetActive(show);
+            if (!show) { _shownBoss = null; return; }
+
+            if (boss != _shownBoss)
+            {
+                _shownBoss = boss;
+                BossFrame f = boss is EorinEoksoeBoss ? kidFrame : eoksoeFrame;
+                if (f != null)
+                {
+                    if (bossFrameImage != null && f.frame != null) bossFrameImage.sprite = f.frame;
+                    if (bossRingImage != null && f.ring != null) bossRingImage.sprite = f.ring;
+                    bossFill.SetRange(f.hole.x, f.hole.z, f.hole.y, f.hole.w);
+                }
+                if (bossNameText != null) bossNameText.text = boss.DisplayName;
+            }
+            bossFill.Set(boss.Health / Mathf.Max(1f, boss.MaxHealth));
+            for (int i = 0; bossDividers != null && i < bossDividers.Length; i++)
+            {
+                if (bossDividers[i] == null) continue;
+                bool on = i < boss.Bars - 1;
+                if (bossDividers[i].gameObject.activeSelf != on) bossDividers[i].gameObject.SetActive(on);
+                if (!on) continue;
+                float x = Mathf.Lerp(bossFill.xMin, bossFill.xMax, (i + 1f) / boss.Bars);
+                var a = bossFill.rect != null ? bossFill.rect.anchorMin : Vector2.zero;
+                var b = bossFill.rect != null ? bossFill.rect.anchorMax : Vector2.one;
+                bossDividers[i].anchorMin = new Vector2(x, a.y);
+                bossDividers[i].anchorMax = new Vector2(x, b.y);
+            }
         }
     }
 }

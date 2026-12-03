@@ -98,6 +98,9 @@ namespace CheonMyeong
             }
         }
 
+        /// <summary>원한 단계가 바뀌는 값 (짙음·한·폭주 시작)</summary>
+        public int[] GrudgeThresholds => waveConfig.grudgeStageThresholds;
+
         public string GrudgeStageName
         {
             get

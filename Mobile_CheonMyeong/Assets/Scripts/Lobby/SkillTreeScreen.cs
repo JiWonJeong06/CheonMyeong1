@@ -25,10 +25,14 @@ namespace CheonMyeong
         [SerializeField] Button backButton;
 
         [Header("칸 색")]
-        [SerializeField] Color openColor = new Color(0.85f, 0.7f, 0.25f, 1f);
-        [SerializeField] Color availableColor = new Color(0.95f, 0.92f, 0.85f, 1f);
-        [SerializeField] Color lockedColor = new Color(0.35f, 0.35f, 0.38f, 1f);
-        [SerializeField] Color selectedOutline = new Color(1f, 0.4f, 0.3f, 1f);
+        [Tooltip("칸 그림에 곱하는 색: 열림")]
+        [SerializeField] Color openColor = Color.white;
+        [Tooltip("열 수 있음")]
+        [SerializeField] Color availableColor = new Color(0.7f, 0.7f, 0.7f, 1f);
+        [Tooltip("아직 못 엶")]
+        [SerializeField] Color lockedColor = new Color(0.3f, 0.3f, 0.32f, 1f);
+        [Tooltip("고른 칸에 섞는 색")]
+        [SerializeField] Color selectedOutline = new Color(1f, 0.85f, 0.4f, 1f);
 
         int _char;
         int _node;

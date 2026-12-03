@@ -19,6 +19,9 @@ namespace CheonMyeong
 
         float _t;
 
+        /// <summary>한 번 재생하는 데 걸리는 시간 (초)</summary>
+        public float Duration => frames != null && frames.Length > 0 ? frames.Length / Mathf.Max(0.1f, fps) : 0f;
+
         public void SetFrames(Sprite[] newFrames, float newFps)
         {
             frames = newFrames;
