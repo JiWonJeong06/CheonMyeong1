@@ -31,7 +31,7 @@
 - Android: IL2CPP(켜짐), ARM64만(켜짐), Min SDK 25, Target SDK 36, keystore 없음
 - 지운 패키지: Visual Scripting, PSD Importer, Sprite Shape, Collab(Unity VCS)
 - 씬 (Build 목록 순서): `Assets/Scenes/` Title → Loading → Lobby → Game. SampleScene은 지움
-  - 각 씬: Main Camera(+ Pixel Perfect Camera: PPU 64, 360×640), Global Light 2D, Canvas(Screen Space - Camera, Render Camera = Main Camera, Plane Distance 100, Sorting Layer UI / Scale With Screen Size 360×640, Reference PPU 64) 아래 SafeArea, EventSystem(Input System UI 모듈)
+  - 각 씬: Main Camera(+ Pixel Perfect Camera: PPU 64, 360×640), Global Light 2D, Canvas(Screen Space - Overlay / Scale With Screen Size 360×640, Reference PPU 64) 아래 SafeArea, EventSystem(Input System UI 모듈)
 - 스크립트: `Assets/Scripts/SafeArea.cs` (안전 영역에 UI 판을 맞춤)
 - 프로토타입 (Game 씬): 스크립트 `Assets/Scripts/{Data,Game,UI}` (namespace CheonMyeong), 데이터 `Assets/Data/{Characters,Enemies,Waves,LevelUp}`, 프리팹 `Assets/Prefabs` (원귀 3종·Soul), 애니메이션 `Assets/Animations` (PC에서 복사).
   - Game 씬: Player(하영, Dynamic 질량 50), Map_Dalbam160(PC 씬에서 옮긴 달밤 폐장터 맵 + MapArea), GameManager, SpawnRoot, SafeArea 아래 Joystick·HUD·LevelUpPanel·ResultPanel. Main Camera에 CameraFollow(맵 밖 안 보이게).
@@ -142,6 +142,7 @@
   - 영웅(`HeroScreen`): 8명 해금(엽전)·출전 고르기, 기본 공격·스탯 표시, 신내림 버튼(스킬트리 창). 레벨업은 버튼 자리만(준비 중) — 올릴 스탯·비용은 증강·스킬트리 개편 때 같이 정한다.
   - 시작(`StartPage`): 맵 카드(< > 로 고르기, 달밤의 폐장터만 열림) + 고른 캐릭터 도트 + 큰 적색 시작 버튼. 스토리: 스토리 보관함 6칸 + 컷신. Coming Soon: 안내 글.
   - 게임·로비 UI Canvas를 **Screen Space - Overlay**로 바꿨다 (UI 떨림 줄이기, 위 Screen Space - Camera 결정을 Game·Lobby에서 바꿈). Title·Loading은 그대로.
+- 2026-12-03: **UI Canvas는 모두 Screen Space - Overlay가 기본** (사용자 결정: 카메라 거리 계산이 번거로움). Title·Loading도 Overlay로 바꾸고 4개 씬 Canvas의 Render Camera 연결을 비웠다. Overlay라 Canvas Sorting Layer `UI`·Plane Distance는 쓰이지 않는다. 앞으로 새 UI도 Overlay로 만든다. UI 배치는 사용자가 와이어프레임을 주면 그에 맞춰 다시 짠다.
   - 초당 60장 고정 (`AppBoot`, 안드로이드 기본 30장이 끊김·눈 피로의 원인). 끌기로 보는 거리를 화면 밀도에 맞춤 (0.06인치, 누름이 끌기로 바뀌는 것 방지).
   - 원귀·보스 Rigidbody2D 보간(Interpolate) 켬.
   - 이동 속도 0.8배: 캐릭터 8명·원귀 6종·보스 2종 데이터 값을 직접 바꿈 (하영 5 → 4). 스킬 속도(돌진 등)는 그대로.

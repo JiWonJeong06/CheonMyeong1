@@ -404,7 +404,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 0
-  m_Camera: {fileID: 519420031}
+  m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -6280,8 +6280,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uB808\uBCA8\uC5C5
-<size=10>\uC900\uBE44 \uC911</size>"
+  m_text: "\uB808\uBCA8\uC5C5\n<size=10>\uC900\uBE44 \uC911</size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1ac8abf8c08c48889c9ee525bf527c29, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 1ac8abf8c08c48889c9ee525bf527c29, type: 2}
@@ -11459,8 +11458,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Coming
-Soon
+  m_text: "Coming\nSoon"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1ac8abf8c08c48889c9ee525bf527c29, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 1ac8abf8c08c48889c9ee525bf527c29, type: 2}
