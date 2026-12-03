@@ -1,0 +1,122 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CheonMyeong
+{
+    /// <summary>
+    /// 신내림 (스킬트리): 캐릭터별 11칸을 엽전으로 연다. 규칙은 SinnaerimRules (PC와 같음).
+    /// 개편 예정이라 지금은 열기·저장만 하고 게임 효과는 없다.
+    /// </summary>
+    public class SkillTreeScreen : MonoBehaviour
+    {
+        [SerializeField] CharacterCatalog catalog;
+        [SerializeField] Button[] characterTabs;
+        [SerializeField] TMP_Text[] characterTabLabels;
+        [Tooltip("칸 11개 (0 기본 ~ 10 각성 순서)")]
+        [SerializeField] Button[] nodeButtons;
+        [SerializeField] Image[] nodeImages;
+        [SerializeField] TMP_Text[] nodeLabels;
+        [SerializeField] TMP_Text detailText;
+        [SerializeField] Button openButton;
+        [SerializeField] TMP_Text openLabel;
+        [SerializeField] TMP_Text yeopjeonText;
+        [SerializeField] TMP_Text noticeText;
+        [SerializeField] Button backButton;
+
+        [Header("칸 색")]
+        [SerializeField] Color openColor = new Color(0.85f, 0.7f, 0.25f, 1f);
+        [SerializeField] Color availableColor = new Color(0.95f, 0.92f, 0.85f, 1f);
+        [SerializeField] Color lockedColor = new Color(0.35f, 0.35f, 0.38f, 1f);
+        [SerializeField] Color selectedOutline = new Color(1f, 0.4f, 0.3f, 1f);
+
+        int _char;
+        int _node;
+
+        /// <summary>신내림 화면에서 보고 있는 캐릭터 (개발자 키 F8 초기화 대상). 닫혀 있으면 null.</summary>
+        public static string FocusedCharacterId { get; private set; }
+
+        void Awake()
+        {
+            for (int i = 0; i < characterTabs.Length; i++)
+            {
+                int k = i;
+                characterTabs[i].onClick.AddListener(() => { _char = k; _node = 0; Refresh(); });
+            }
+            for (int i = 0; i < nodeButtons.Length; i++)
+            {
+                int k = i;
+                nodeButtons[i].onClick.AddListener(() => { _node = k; Refresh(); });
+            }
+            if (openButton != null) openButton.onClick.AddListener(OpenNode);
+            if (backButton != null) backButton.onClick.AddListener(() => gameObject.SetActive(false));
+        }
+
+        void OnEnable() { Refresh(); }
+        void OnDisable() { FocusedCharacterId = null; }
+
+        CharacterCatalog.CharacterEntry Current =>
+            catalog != null && _char < catalog.characters.Length ? catalog.characters[_char] : null;
+
+        void Refresh()
+        {
+            if (catalog == null) return;
+            var save = SaveData.Current;
+            for (int i = 0; i < characterTabs.Length; i++)
+            {
+                bool has = i < catalog.characters.Length;
+                characterTabs[i].gameObject.SetActive(has);
+                if (has && i < characterTabLabels.Length)
+                    characterTabLabels[i].text = (i == _char ? "<u>" : "") + catalog.characters[i].displayName + (i == _char ? "</u>" : "");
+            }
+            if (yeopjeonText != null) yeopjeonText.text = $"엽전 {save.yeopjeon}";
+            if (noticeText != null) noticeText.text = "신내림은 개편 예정이라 지금은 게임에 효과가 없습니다.";
+
+            var c = Current;
+            if (c == null) return;
+            FocusedCharacterId = c.characterId;
+            bool owned = catalog.IsOwned(c);
+            for (int i = 0; i < nodeButtons.Length; i++)
+            {
+                var st = SinnaerimRules.StateOf(c.characterId, i);
+                Color col = st == SinnaerimRules.State.Open ? openColor : st == SinnaerimRules.State.Available && owned ? availableColor : lockedColor;
+                if (i < nodeImages.Length && nodeImages[i] != null) nodeImages[i].color = i == _node ? Color.Lerp(col, selectedOutline, 0.35f) : col;
+                if (i < nodeLabels.Length && nodeLabels[i] != null)
+                {
+                    string n = i < c.sinnaerim.Length ? c.sinnaerim[i].nodeName : SinnaerimRules.SlotNames[i];
+                    nodeLabels[i].text = n;
+                }
+            }
+
+            var state = SinnaerimRules.StateOf(c.characterId, _node);
+            var node = _node < c.sinnaerim.Length ? c.sinnaerim[_node] : null;
+            if (detailText != null)
+            {
+                string title = node != null ? node.nodeName : SinnaerimRules.SlotNames[_node];
+                detailText.text = $"<b>{title}</b>  <size=11>({SinnaerimRules.SlotNames[_node]})</size>\n" +
+                                  $"나: {(node != null ? node.selfEffect : "-")}\n동료: {(node != null ? node.allyEffect : "-")}";
+            }
+            int cost = node != null ? node.cost : 0;
+            string label;
+            bool can = false;
+            if (!owned) label = "모집에서 먼저 해금";
+            else if (state == SinnaerimRules.State.Open) label = "열림";
+            else if (state == SinnaerimRules.State.BranchLocked) label = "다른 갈래를 골랐음";
+            else if (state == SinnaerimRules.State.NeedsPrevious) label = "앞 칸을 먼저 열기";
+            else { label = $"열기 · 엽전 {cost}"; can = save.yeopjeon >= cost; }
+            if (openLabel != null) openLabel.text = label;
+            if (openButton != null) openButton.interactable = can;
+        }
+
+        void OpenNode()
+        {
+            var c = Current;
+            if (c == null || !catalog.IsOwned(c)) return;
+            if (SinnaerimRules.StateOf(c.characterId, _node) != SinnaerimRules.State.Available) return;
+            int cost = _node < c.sinnaerim.Length ? c.sinnaerim[_node].cost : 0;
+            var save = SaveData.Current;
+            if (save.TrySpend(cost)) save.OpenNode(c.characterId, _node);
+            Refresh();
+        }
+    }
+}

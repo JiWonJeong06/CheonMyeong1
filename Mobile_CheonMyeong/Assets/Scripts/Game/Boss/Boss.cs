@@ -1,0 +1,316 @@
+using System;
+using System.Collections;
+using UnityEngine;
+
+namespace CheonMyeong
+{
+    /// <summary>
+    /// 보스 공통: 체력·맞았을 때 깜빡임·애니메이션 재생·쫓아가기(콩콩 뛰기)·기본 공격·배지기.
+    /// 스킬 순서는 각 보스(EorinEoksoeBoss, EoksoeBoss)의 Brain 코루틴이 정한다.
+    /// 그림은 자식 Visual(SpriteRenderer + Animator)에 있고, 애니메이션은 상태 이름으로 바로 재생한다 (PC와 같은 방식).
+    /// </summary>
+    [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
+    public abstract class Boss : Hittable
+    {
+        [Header("그림")]
+        [SerializeField] protected Transform visual;
+        [SerializeField] protected SpriteRenderer body;
+        [SerializeField] protected Animator animator;
+        [Tooltip("Visual을 발밑에서 얼마나 올릴지 (유닛)")]
+        [SerializeField] protected float visualBaseY = 1f;
+        [Tooltip("걸을 때 콩콩 뛰는 높이 (유닛)")]
+        [SerializeField] protected float hopHeight = 0.3f;
+        [SerializeField] protected float hopsPerSecond = 3f;
+        [SerializeField] protected Sprite[] slashFxFrames;
+        [SerializeField] protected Sprite[] burstFxFrames;
+        [SerializeField] Color hitFlashColor = new Color(1f, 0.55f, 0.55f, 1f);
+
+        protected Rigidbody2D rb;
+        CircleCollider2D _col;
+        Vector2 _velocity;
+        float _hopTime;
+        float _flash;
+        bool _dying;
+        bool _inRealm;
+
+        public float Health { get; protected set; }
+        public float MaxHealth { get; protected set; }
+        /// <summary>체력 바 칸 수 (억쇠 3, 어린 억쇠 1)</summary>
+        public virtual int Bars => 1;
+        public abstract string DisplayName { get; }
+        public override float Radius => _col.radius * Mathf.Abs(transform.lossyScale.x);
+        public override bool IsDying => _dying;
+        public override int TargetPriority => 2;
+        public override bool InRealm => _inRealm;
+        public bool IsDefeated => _dying;
+
+        /// <summary>체력이 0이 되어 쓰러짐 (어린 억쇠는 도망)</summary>
+        public event Action<Boss> Defeated;
+
+        protected Player Target => Player.Instance;
+        protected Vector2 Pos => rb.position;
+
+        protected virtual void Awake()
+        {
+            rb = GetComponent<Rigidbody2D>();
+            _col = GetComponent<CircleCollider2D>();
+            if (Player.Instance != null)
+                Player.Instance.IgnoreCollisionWith(_col);
+        }
+
+        protected virtual void Start()
+        {
+            StartCoroutine(Brain());
+        }
+
+        protected abstract IEnumerator Brain();
+
+        protected virtual void Update()
+        {
+            if (_flash > 0f)
+            {
+                _flash -= Time.deltaTime;
+                if (body != null)
+                    body.color = _flash > 0f && Mathf.FloorToInt(_flash / 0.06f) % 2 == 0 ? hitFlashColor : Color.white;
+            }
+            if (visual != null)
+            {
+                float y = visualBaseY;
+                if (_velocity.sqrMagnitude > 0.01f && !_dying)
+                {
+                    _hopTime += Time.deltaTime;
+                    y += Mathf.Abs(Mathf.Sin(_hopTime * hopsPerSecond * Mathf.PI)) * hopHeight;
+                }
+                visual.localPosition = new Vector3(0f, y, 0f);
+            }
+        }
+
+        void FixedUpdate()
+        {
+            rb.linearVelocity = _dying ? Vector2.zero : _velocity;
+            if (MapArea.Instance != null && !MapArea.Instance.Contains(rb.position))
+                rb.position = MapArea.Instance.ClampInside(rb.position);
+            if (_inRealm)
+            {
+                Vector2 d = rb.position - RealmCenter;
+                float max = Mathf.Max(0f, RealmRadius - Radius);
+                if (d.magnitude > max)
+                    rb.position = RealmCenter + d.normalized * max;
+            }
+        }
+
+        protected Vector2 RealmCenter;
+        protected float RealmRadius;
+
+        protected void EnterRealm(Vector2 center, float radius)
+        {
+            _inRealm = true;
+            RealmCenter = center;
+            RealmRadius = radius;
+        }
+
+        protected void LeaveRealm() { _inRealm = false; }
+
+        // ───── 체력 ─────
+
+        protected void SetHealth(float max)
+        {
+            MaxHealth = max;
+            Health = max;
+        }
+
+        public override void TakeDamage(float amount)
+        {
+            if (_dying || amount <= 0f)
+                return;
+            Health = Mathf.Max(0f, Health - amount);
+            _flash = 0.24f;
+            if (Health <= 0f)
+            {
+                _dying = true;
+                _velocity = Vector2.zero;
+                StopAllCoroutines();
+                StartCoroutine(DieRoutine(true));
+            }
+        }
+
+        /// <summary>시간이 다 되어 사라짐 (쓰러뜨린 것이 아님)</summary>
+        public void Vanish()
+        {
+            if (_dying) return;
+            _dying = true;
+            _velocity = Vector2.zero;
+            StopAllCoroutines();
+            StartCoroutine(DieRoutine(false));
+        }
+
+        IEnumerator DieRoutine(bool defeated)
+        {
+            OnDying();
+            _col.enabled = false;
+            if (body != null) body.color = Color.white;
+            if (defeated)
+                Defeated?.Invoke(this);
+            float len = Play("DIE");
+            yield return new WaitForSeconds(Mathf.Max(0.5f, len));
+            Destroy(gameObject);
+        }
+
+        /// <summary>쓰러지기 시작할 때 (잡은 플레이어 놓기, 결계 닫기 등)</summary>
+        protected virtual void OnDying()
+        {
+            if (Target != null && Target.HeldBy == transform)
+                Target.Release();
+        }
+
+        // ───── 움직임·그림 ─────
+
+        protected void Stop() { _velocity = Vector2.zero; }
+
+        /// <summary>to 쪽으로 간다. 플레이어를 쫓는데 건물에 막혀 있으면 원귀 길찾기(흐름장)를 따른다.</summary>
+        protected void MoveToward(Vector2 to, float speed)
+        {
+            Vector2 d = to - rb.position;
+            if (d.sqrMagnitude <= 0.0004f) { _velocity = Vector2.zero; return; }
+            var nav = EnemyNavigator.Instance;
+            bool chasingPlayer = Target != null && ((Vector2)Target.transform.position - to).sqrMagnitude < 0.01f;
+            if (nav != null && chasingPlayer && !nav.HasOpenPath(rb.position))
+                _velocity = nav.FlowDirection(rb.position) * speed;
+            else
+                _velocity = d.normalized * speed;
+        }
+
+        protected void SetVelocity(Vector2 v) { _velocity = v; }
+
+        /// <summary>그림은 왼쪽을 보고 그려져 있다 → 대상이 오른쪽이면 뒤집는다</summary>
+        protected void Face(Vector2 toward)
+        {
+            if (body != null && Mathf.Abs(toward.x - rb.position.x) > 0.05f)
+                body.flipX = toward.x > rb.position.x;
+        }
+
+        protected Vector2 FacingDir => body != null && body.flipX ? Vector2.right : Vector2.left;
+
+        /// <summary>상태 이름으로 바로 재생. 클립 길이(초)를 돌려준다.</summary>
+        protected float Play(string state, float speed = 1f)
+        {
+            if (animator == null)
+                return 0f;
+            animator.speed = speed;
+            animator.Play(state, 0, 0f);
+            animator.Update(0f);
+            var info = animator.GetCurrentAnimatorStateInfo(0);
+            return info.length / Mathf.Max(0.01f, speed);
+        }
+
+        protected float DistanceToPlayer => Target != null ? Vector2.Distance(rb.position, Target.transform.position) : float.MaxValue;
+
+        // ───── 공통 스킬 ─────
+
+        /// <summary>쫓아가다 사거리에 들어오면 부채꼴로 휘두른다</summary>
+        protected IEnumerator BasicAttack(float range, float arc, float damage, float windup, float recovery,
+                                          float knockback, float chaseSpeed, float giveUpSeconds)
+        {
+            Player p = Target;
+            if (p == null) yield break;
+
+            float chase = giveUpSeconds;
+            Play("WALK");
+            while (chase > 0f && Vector2.Distance(rb.position, p.transform.position) > range + p.Radius * 0.5f)
+            {
+                if (p.IsDead) { Stop(); yield break; }
+                Face(p.transform.position);
+                MoveToward(p.transform.position, chaseSpeed);
+                chase -= Time.deltaTime;
+                yield return null;
+            }
+            Stop();
+            if (chase <= 0f) yield break;
+
+            Vector2 dir = ((Vector2)p.transform.position - rb.position).normalized;
+            Face(p.transform.position);
+            GroundMarker.Sector(rb.position, dir, range, arc, windup);
+            float len = Play("ATK");
+            yield return new WaitForSeconds(windup);
+
+            FxPlayer.Play(slashFxFrames, rb.position + dir * range * 0.5f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 180f,
+                          FxScale(slashFxFrames, range), 0.06f, 20, dir.x > 0f);
+            if (!p.IsDead && InSector(p.transform.position, rb.position, dir, range + p.Radius, arc))
+            {
+                p.TakeDamage(damage);
+                if (knockback > 0f) p.Knockback(rb.position, knockback);
+            }
+            yield return new WaitForSeconds(Mathf.Max(recovery, len - windup));
+            Play("IDLE");
+        }
+
+        /// <summary>
+        /// 배지기: 붉은 원 예고 → 안에 있으면 잡아 돌린 뒤 내던진다 (제압).
+        /// </summary>
+        protected IEnumerator Grab(float windup, float range, float holdRadius, float rotations, float secondsPerTurn,
+                                   float throwDistance, float damage, float suppressSeconds)
+        {
+            Player p = Target;
+            if (p == null || p.IsDead) yield break;
+
+            Stop();
+            Face(p.transform.position);
+            GroundMarker.Circle(rb.position, range, windup);
+            Play("GRAB", 1f);
+            yield return new WaitForSeconds(windup);
+
+            if (p.IsDead || Vector2.Distance(rb.position, p.transform.position) > range + p.Radius)
+            {
+                Play("IDLE");
+                yield return new WaitForSeconds(0.4f);
+                yield break;
+            }
+
+            // 잡기: 배 앞에 붙이고 시계 방향으로 돈다
+            p.Suppress(suppressSeconds);
+            Play("HOLD");
+            float angle = Mathf.Atan2(p.transform.position.y - rb.position.y, p.transform.position.x - rb.position.x);
+            float total = Mathf.Max(0.1f, rotations * secondsPerTurn);
+            float t = 0f;
+            while (t < total)
+            {
+                if (p.IsDead) yield break;
+                t += Time.deltaTime;
+                float a = angle - rotations * Mathf.PI * 2f * Mathf.Clamp01(t / total); // 시계 방향
+                Vector2 offset = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * holdRadius;
+                p.Hold(transform, offset);
+                body.flipX = offset.x > 0f;
+                yield return null;
+            }
+
+            // 내려치기: 잡기 사거리 × 배수 거리로 던진다
+            Play("SLAM");
+            yield return new WaitForSeconds(0.3f);
+            Vector2 dir = (Vector2)p.transform.position - rb.position;
+            dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : FacingDir;
+            Vector2 land = rb.position + dir * throwDistance;
+            if (MapArea.Instance != null) land = MapArea.Instance.ClampInside(land);
+            p.ThrowTo(land);
+            p.Suppress(Mathf.Max(0.5f, suppressSeconds - total));
+            yield return new WaitForSeconds(0.2f);
+            p.TakeDamage(damage);
+            FxPlayer.Play(burstFxFrames, land, 0f, FxScale(burstFxFrames, 2f), 0.08f, 20);
+            yield return new WaitForSeconds(0.4f);
+            Play("IDLE");
+        }
+
+        /// <summary>이펙트 그림 폭이 width(유닛)가 되게 하는 배율 (그림 PPU가 바뀌어도 크기 유지)</summary>
+        protected static float FxScale(Sprite[] frames, float width)
+        {
+            if (frames == null || frames.Length == 0 || frames[0] == null) return 1f;
+            return width / Mathf.Max(0.01f, frames[0].bounds.size.x);
+        }
+
+        protected static bool InSector(Vector2 point, Vector2 center, Vector2 dir, float radius, float arc)
+        {
+            Vector2 to = point - center;
+            if (to.sqrMagnitude > radius * radius) return false;
+            return arc >= 360f || to.sqrMagnitude < 0.0001f || Vector2.Angle(dir, to) <= arc * 0.5f;
+        }
+    }
+}

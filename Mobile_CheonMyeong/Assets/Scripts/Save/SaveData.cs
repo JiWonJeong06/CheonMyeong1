@@ -1,0 +1,149 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+namespace CheonMyeong
+{
+    /// <summary>
+    /// 기기 안에 남기는 진행 기록: 엽전, 해금한 캐릭터, 선택한 캐릭터, 신내림 칸, 스토리 열람.
+    /// 개인정보는 넣지 않는다. Application.persistentDataPath/save.json 한 파일 (앱을 지우면 사라진다).
+    /// </summary>
+    [Serializable]
+    public class SaveData
+    {
+        public int version = 1;
+        public int yeopjeon;
+        public string selectedCharacter = "hayoung";
+        public List<string> unlockedCharacters = new List<string> { "hayoung" };
+        /// <summary>"캐릭터id:칸번호" 형태로 연 신내림 칸</summary>
+        public List<string> openedNodes = new List<string>();
+        /// <summary>클리어한 맵 id (스토리 보관함 열람 조건)</summary>
+        public List<string> clearedMaps = new List<string>();
+
+        const string FileName = "save.json";
+        static SaveData _current;
+
+        public static event Action Changed;
+
+        public static SaveData Current
+        {
+            get
+            {
+                if (_current == null)
+                    _current = Load();
+                return _current;
+            }
+        }
+
+        static string FilePath => Path.Combine(Application.persistentDataPath, FileName);
+
+        static SaveData Load()
+        {
+            try
+            {
+                if (File.Exists(FilePath))
+                {
+                    var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(FilePath));
+                    if (data != null)
+                    {
+                        data.Repair();
+                        return data;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("저장 파일을 읽지 못해 새로 시작합니다: " + e.Message);
+            }
+            var fresh = new SaveData();
+            fresh.Repair();
+            return fresh;
+        }
+
+        void Repair()
+        {
+            if (unlockedCharacters == null) unlockedCharacters = new List<string>();
+            if (!unlockedCharacters.Contains("hayoung")) unlockedCharacters.Add("hayoung");
+            if (openedNodes == null) openedNodes = new List<string>();
+            if (clearedMaps == null) clearedMaps = new List<string>();
+            if (string.IsNullOrEmpty(selectedCharacter)) selectedCharacter = "hayoung";
+            if (yeopjeon < 0) yeopjeon = 0;
+        }
+
+        public void Save()
+        {
+            try
+            {
+                string tmp = FilePath + ".tmp";
+                File.WriteAllText(tmp, JsonUtility.ToJson(this, true));
+                if (File.Exists(FilePath))
+                    File.Delete(FilePath);
+                File.Move(tmp, FilePath);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("저장하지 못했습니다: " + e.Message);
+            }
+            Changed?.Invoke();
+        }
+
+        public void AddYeopjeon(int amount)
+        {
+            if (amount <= 0) return;
+            yeopjeon += amount;
+            Save();
+        }
+
+        public bool TrySpend(int amount)
+        {
+            if (amount < 0 || yeopjeon < amount) return false;
+            yeopjeon -= amount;
+            Save();
+            return true;
+        }
+
+        public bool IsUnlocked(string characterId) => unlockedCharacters.Contains(characterId);
+        public bool IsNodeOpen(string characterId, int node) => openedNodes.Contains(characterId + ":" + node);
+        public bool IsMapCleared(string mapId) => clearedMaps.Contains(mapId);
+
+        public void Unlock(string characterId)
+        {
+            if (!unlockedCharacters.Contains(characterId)) unlockedCharacters.Add(characterId);
+            Save();
+        }
+
+        public void OpenNode(string characterId, int node)
+        {
+            string key = characterId + ":" + node;
+            if (!openedNodes.Contains(key)) openedNodes.Add(key);
+            Save();
+        }
+
+        public void MarkMapCleared(string mapId)
+        {
+            if (!clearedMaps.Contains(mapId)) clearedMaps.Add(mapId);
+            Save();
+        }
+
+        /// <summary>개발자 키 F3/F4: 엽전을 늘리거나 줄인다 (0 밑으로는 안 감)</summary>
+        public void DebugAdjustYeopjeon(int delta)
+        {
+            yeopjeon = Mathf.Max(0, yeopjeon + delta);
+            Save();
+        }
+
+        /// <summary>개발자 키 F8: 이 캐릭터의 신내림 칸을 모두 닫는다</summary>
+        public void DebugResetNodes(string characterId)
+        {
+            openedNodes.RemoveAll(k => k.StartsWith(characterId + ":"));
+            Save();
+        }
+
+        public void SelectCharacter(string characterId)
+        {
+            selectedCharacter = characterId;
+            Save();
+        }
+    }
+}

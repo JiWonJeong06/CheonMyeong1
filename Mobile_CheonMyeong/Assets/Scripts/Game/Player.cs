@@ -4,7 +4,7 @@ using UnityEngine;
 namespace CheonMyeong
 {
     /// <summary>
-    /// 플레이어 이동·체력·레벨업 보너스. 공격은 PlayerAttack이 한다.
+    /// 플레이어 이동·체력·레벨업 보너스·상태이상(밀려남·제압·중독·감속). 공격은 PlayerAttack이 한다.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     public class Player : MonoBehaviour
@@ -19,6 +19,10 @@ namespace CheonMyeong
         [SerializeField] bool artFacesLeft = true;
         [Tooltip("켜면 시작할 때 MapArea의 시작 위치로 옮긴다")]
         [SerializeField] bool useMapStartPoint = true;
+        [Tooltip("밀려나는 속도 (유닛/초)")]
+        [SerializeField, Min(1f)] float knockbackSpeed = 10f;
+        [Tooltip("맞은 뒤 다시 맞지 않는 시간 (초). 0이면 없음")]
+        [SerializeField, Min(0f)] float hurtInvulnerableSeconds = 0f;
 
         static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
         static readonly int IsDeadHash = Animator.StringToHash("IsDead");
@@ -26,6 +30,15 @@ namespace CheonMyeong
         Rigidbody2D _rb;
         CircleCollider2D _col;
         Vector2 _moveInput;
+        Vector2 _knockTarget;
+        float _knockLeft;
+        float _suppressLeft;
+        float _poisonLeft;
+        float _poisonTick;
+        float _poisonDamage;
+        float _invulnerableLeft;
+        float _dustSlowLeft;
+        float _dustSlow;
 
         public CharacterStats Stats => stats;
         public float Radius => _col != null ? _col.radius * Mathf.Abs(transform.lossyScale.x) : 0.5f;
@@ -38,9 +51,24 @@ namespace CheonMyeong
         public float AttackSpeedBonus { get; private set; }
         public float MoveSpeedBonus { get; private set; }
 
+        /// <summary>보스전 동안 주운 엽전 때문에 느려진 비율 (0~1). 보스가 정한다.</summary>
+        public float CoinSlow { get; set; }
+
         public float AttackPower => stats.attackPower * (1f + AttackPowerBonus);
         public float AttacksPerSecond => stats.attacksPerSecond * (1f + AttackSpeedBonus);
-        public float MoveSpeed => stats.moveSpeed * (1f + MoveSpeedBonus);
+        public float MoveSpeed => stats.moveSpeed * (1f + MoveSpeedBonus) * (1f - Mathf.Clamp01(CoinSlow)) * (1f - _dustSlow);
+
+        /// <summary>제압 중 (이동·공격 불가)</summary>
+        public bool IsSuppressed => _suppressLeft > 0f || HeldBy != null;
+        public bool IsPoisoned => _poisonLeft > 0f;
+        /// <summary>보스가 잡고 있으면 그 위치를 따라간다</summary>
+        public Transform HeldBy { get; private set; }
+        public Vector2 HeldOffset { get; set; }
+
+        /// <summary>정신병 결계: 이 원 안에서만 움직인다</summary>
+        public bool HasConfine { get; private set; }
+        Vector2 _confineCenter;
+        float _confineRadius;
 
         public event Action Died;
         public event Action HealthChanged;
@@ -60,10 +88,7 @@ namespace CheonMyeong
         void Start()
         {
             if (useMapStartPoint && MapArea.Instance != null)
-            {
-                transform.position = MapArea.Instance.StartPoint;
-                _rb.position = MapArea.Instance.StartPoint;
-            }
+                Teleport(MapArea.Instance.StartPoint);
         }
 
         void OnDestroy()
@@ -74,10 +99,30 @@ namespace CheonMyeong
 
         void Update()
         {
-            _moveInput = IsDead || joystick == null ? Vector2.zero : joystick.Direction;
+            bool canMove = !IsDead && !IsSuppressed && _knockLeft <= 0f;
+            _moveInput = canMove && joystick != null ? joystick.Direction : Vector2.zero;
             if (animator != null)
                 animator.SetBool(IsMovingHash, _moveInput.sqrMagnitude > 0.0001f);
             UpdateFacing();
+
+            float dt = Time.deltaTime;
+            if (_suppressLeft > 0f) _suppressLeft -= dt;
+            if (_invulnerableLeft > 0f) _invulnerableLeft -= dt;
+            if (_dustSlowLeft > 0f)
+            {
+                _dustSlowLeft -= dt;
+                if (_dustSlowLeft <= 0f) _dustSlow = 0f;
+            }
+            if (_poisonLeft > 0f && !IsDead)
+            {
+                _poisonLeft -= dt;
+                _poisonTick -= dt;
+                if (_poisonTick <= 0f)
+                {
+                    _poisonTick += 1f;
+                    TakeDamage(_poisonDamage, true);
+                }
+            }
         }
 
         void FixedUpdate()
@@ -87,10 +132,41 @@ namespace CheonMyeong
                 _rb.linearVelocity = Vector2.zero;
                 return;
             }
-            // 건물·나무 충돌에 막히도록 속도로 움직인다 (Rigidbody2D는 Dynamic)
-            _rb.linearVelocity = _moveInput * MoveSpeed;
-            if (MapArea.Instance != null && !MapArea.Instance.Contains(_rb.position))
-                _rb.position = MapArea.Instance.ClampInside(_rb.position);
+            if (HeldBy != null)
+            {
+                _rb.linearVelocity = Vector2.zero;
+                _rb.position = (Vector2)HeldBy.position + HeldOffset;
+                return;
+            }
+            if (_knockLeft > 0f)
+            {
+                _knockLeft -= Time.fixedDeltaTime;
+                Vector2 step = Vector2.MoveTowards(_rb.position, _knockTarget, knockbackSpeed * Time.fixedDeltaTime) - _rb.position;
+                _rb.linearVelocity = step / Time.fixedDeltaTime;
+                if (step.sqrMagnitude < 0.00001f) _knockLeft = 0f;
+            }
+            else
+            {
+                // 건물·나무 충돌에 막히도록 속도로 움직인다 (Rigidbody2D는 Dynamic)
+                _rb.linearVelocity = _moveInput * MoveSpeed;
+            }
+            KeepInside();
+        }
+
+        void KeepInside()
+        {
+            Vector2 p = _rb.position;
+            if (MapArea.Instance != null && !MapArea.Instance.Contains(p))
+                p = MapArea.Instance.ClampInside(p);
+            if (HasConfine)
+            {
+                Vector2 d = p - _confineCenter;
+                float max = Mathf.Max(0f, _confineRadius - Radius);
+                if (d.magnitude > max)
+                    p = _confineCenter + d.normalized * max;
+            }
+            if (p != _rb.position)
+                _rb.position = p;
         }
 
         void UpdateFacing()
@@ -104,19 +180,39 @@ namespace CheonMyeong
             spriteRenderer.flipX = artFacesLeft ? faceRight : !faceRight;
         }
 
-        public void TakeDamage(float amount)
+        public bool IsInvulnerable => _invulnerableLeft > 0f;
+
+        public void TakeDamage(float amount, bool ignoreInvulnerable = false)
         {
-            if (IsDead || amount <= 0f)
+            if (IsDead || amount <= 0f || DevCheats.GodMode)
+                return;
+            if (!ignoreInvulnerable && _invulnerableLeft > 0f)
                 return;
             Health = Mathf.Max(0f, Health - amount);
+            if (!ignoreInvulnerable && hurtInvulnerableSeconds > 0f)
+                _invulnerableLeft = hurtInvulnerableSeconds;
             HealthChanged?.Invoke();
             if (Health <= 0f)
-            {
-                IsDead = true;
-                if (animator != null)
-                    animator.SetBool(IsDeadHash, true);
-                Died?.Invoke();
-            }
+                Die();
+        }
+
+        /// <summary>즉사 (땅 꺼짐 가운데). 무적 중이면 막힌다.</summary>
+        public void Kill()
+        {
+            if (IsDead || _invulnerableLeft > 0f || DevCheats.GodMode)
+                return;
+            Health = 0f;
+            HealthChanged?.Invoke();
+            Die();
+        }
+
+        void Die()
+        {
+            IsDead = true;
+            Release();
+            if (animator != null)
+                animator.SetBool(IsDeadHash, true);
+            Died?.Invoke();
         }
 
         public void Heal(float amount)
@@ -125,6 +221,83 @@ namespace CheonMyeong
                 return;
             Health = Mathf.Min(MaxHealth, Health + amount);
             HealthChanged?.Invoke();
+        }
+
+        /// <summary>from에서 멀어지는 방향으로 distance만큼 밀려난다</summary>
+        public void Knockback(Vector2 from, float distance)
+        {
+            if (IsDead || HeldBy != null || distance <= 0f)
+                return;
+            Vector2 dir = _rb.position - from;
+            if (dir.sqrMagnitude < 0.0001f) dir = Vector2.down;
+            _knockTarget = _rb.position + dir.normalized * distance;
+            _knockLeft = distance / knockbackSpeed + 0.1f;
+        }
+
+        public void Suppress(float seconds)
+        {
+            _suppressLeft = Mathf.Max(_suppressLeft, seconds);
+        }
+
+        /// <summary>중독: 1초마다 damagePerTick, ticks번. 쌓이지 않고 남은 시간만 다시 채운다.</summary>
+        public void Poison(float damagePerTick, int ticks)
+        {
+            if (IsDead) return;
+            if (_poisonLeft <= 0f) _poisonTick = 1f;
+            _poisonDamage = damagePerTick;
+            _poisonLeft = ticks;
+        }
+
+        public void ApplyDustSlow(float ratio, float seconds)
+        {
+            _dustSlow = Mathf.Max(_dustSlow, Mathf.Clamp01(ratio));
+            _dustSlowLeft = Mathf.Max(_dustSlowLeft, seconds);
+        }
+
+        public void Hold(Transform holder, Vector2 offset)
+        {
+            HeldBy = holder;
+            HeldOffset = offset;
+            _knockLeft = 0f;
+        }
+
+        public void Release()
+        {
+            HeldBy = null;
+        }
+
+        /// <summary>내던지기: to 위치로 날아간다</summary>
+        public void ThrowTo(Vector2 to)
+        {
+            Release();
+            _knockTarget = to;
+            _knockLeft = Vector2.Distance(_rb.position, to) / knockbackSpeed + 0.1f;
+        }
+
+        public void Teleport(Vector2 to)
+        {
+            transform.position = to;
+            _rb.position = to;
+            _rb.linearVelocity = Vector2.zero;
+        }
+
+        /// <summary>이 충돌체와는 부딪히지 않는다 (원귀·보스가 플레이어를 막지 않게)</summary>
+        public void IgnoreCollisionWith(Collider2D other)
+        {
+            if (_col != null && other != null)
+                Physics2D.IgnoreCollision(_col, other, true);
+        }
+
+        public void SetConfine(Vector2 center, float radius)
+        {
+            HasConfine = true;
+            _confineCenter = center;
+            _confineRadius = radius;
+        }
+
+        public void ClearConfine()
+        {
+            HasConfine = false;
         }
 
         public void ApplyLevelUp(LevelUpOption option)

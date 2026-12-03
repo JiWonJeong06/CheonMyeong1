@@ -20,3 +20,8 @@ MonoBehaviour:
   deathDuration: 0.8333333
   expReward: 1
   grudgeWeight: 1
+  visualScale: 1
+  goldReward: 1
+  goldDropChance: 0.02
+  skill: 0
+  maxAlive: 0

@@ -5,20 +5,35 @@ using UnityEngine.SceneManagement;
 namespace CheonMyeong
 {
     /// <summary>
-    /// 한 판의 흐름: 준비 → 웨이브(75초) → 징 → 정비 → ... → 결과.
-    /// 원귀 소환, 영혼·경험치·레벨업, 원한 집계를 맡는다.
+    /// 한 판의 흐름: 준비 → 웨이브 1~4 → 5 중간 보스 → 6~10 → 최종전(억쇠 3분) → 결과.
+    /// 원귀 소환, 영혼·경험치·레벨업, 엽전, 원한(단계) 집계를 맡는다.
     /// </summary>
     public class GameManager : MonoBehaviour
     {
-        public enum Phase { Preparation, Wave, Intermission, LevelUp, Result }
+        public enum Phase { Preparation, Wave, Intermission, BossIntro, MidBoss, FinalBattle, LevelUp, Result }
+
+        public static GameManager Instance { get; private set; }
 
         [Header("데이터")]
         [SerializeField] WaveConfig waveConfig;
         [SerializeField] Soul soulPrefab;
+        [SerializeField] Coin coinPrefab;
+        [Tooltip("원귀가 떨구는 엽전 그림")]
+        [SerializeField] Sprite dropCoinSprite;
         [Tooltip("레벨업 때 보여 줄 선택지 (임시)")]
         [SerializeField] LevelUpOption[] levelUpOptions;
         [Tooltip("한 번에 보여 줄 선택지 수")]
         [SerializeField, Min(1)] int optionsPerLevelUp = 3;
+
+        [Header("보스")]
+        [SerializeField] EorinEoksoeBoss midBossPrefab;
+        [SerializeField] EoksoeBoss finalBossPrefab;
+        [Tooltip("보스가 플레이어에게서 얼마나 떨어진 곳에 나오는지 (유닛)")]
+        [SerializeField, Min(1)] float bossSpawnDistance = 5f;
+        [Tooltip("원귀 부르기에 섞이는 중형 원귀 (아귀·역귀)")]
+        [SerializeField] Enemy[] summonElitePrefabs;
+        [Tooltip("맵 이름 (클리어 기록·스토리 열람에 쓴다)")]
+        [SerializeField] string mapId = "dalbam";
 
         [Header("필요 영혼 = (기본 + 1차 × 레벨 + 2차 × 레벨²) × 배율  (기획서 10장)")]
         [SerializeField] float expBase = 20f;
@@ -35,11 +50,15 @@ namespace CheonMyeong
         [SerializeField] Transform spawnRoot;
         [Tooltip("원귀가 나타날 자리가 건물·나무와 겹치는지 볼 반지름 (유닛)")]
         [SerializeField, Min(0.05f)] float spawnClearRadius = 0.4f;
+        [Tooltip("로비 씬 이름")]
+        [SerializeField] string lobbyScene = "Lobby";
 
         readonly Dictionary<Enemy, Stack<Enemy>> _enemyPools = new Dictionary<Enemy, Stack<Enemy>>();
         readonly Stack<Soul> _soulPool = new Stack<Soul>();
         readonly List<Soul> _activeSouls = new List<Soul>();
+        readonly Stack<Coin> _coinPool = new Stack<Coin>();
         readonly List<LevelUpOption> _choiceBuffer = new List<LevelUpOption>();
+        readonly Collider2D[] _overlap = new Collider2D[4];
 
         Phase _phase;
         Phase _phaseBeforeLevelUp;
@@ -48,6 +67,9 @@ namespace CheonMyeong
         int _spawnedThisWave;
         float _spawnClock;
         int _pendingLevelUps;
+        Boss _boss;
+        float _coinSlowCap = 0.5f;
+        bool _finalNext;
 
         public Phase CurrentPhase => _phase;
         public int WaveNumber => _waveIndex + 1;
@@ -58,22 +80,61 @@ namespace CheonMyeong
         public int ExpToNext => ExpRequired(Level);
         public int Grudge { get; private set; }
         public int Kills { get; private set; }
+        /// <summary>이번 판에 주운 엽전</summary>
+        public int RunCoins { get; private set; }
+        public Boss CurrentBoss => _boss != null && !_boss.IsDefeated ? _boss : null;
+        public bool IsFinalBattle => _phase == Phase.FinalBattle || (_phase == Phase.LevelUp && _phaseBeforeLevelUp == Phase.FinalBattle);
+
+        /// <summary>원한 단계 0 맑음 · 1 짙음 · 2 한 · 3 폭주</summary>
+        public int GrudgeStage
+        {
+            get
+            {
+                int s = 0;
+                var t = waveConfig.grudgeStageThresholds;
+                for (int i = 0; t != null && i < t.Length; i++)
+                    if (Grudge >= t[i]) s = i + 1;
+                return Mathf.Clamp(s, 0, 3);
+            }
+        }
+
+        public string GrudgeStageName
+        {
+            get
+            {
+                var n = waveConfig.grudgeStageNames;
+                int s = GrudgeStage;
+                return n != null && s < n.Length ? n[s] : s.ToString();
+            }
+        }
+
+        void Awake()
+        {
+            Instance = this;
+        }
 
         void Start()
         {
             Time.timeScale = 1f;
+            Hittable.RealmActive = false;
             if (Player.Instance != null)
                 Player.Instance.Died += OnPlayerDied;
             if (levelUpPanel != null)
                 levelUpPanel.Chosen += OnLevelUpChosen;
             if (resultPanel != null)
+            {
                 resultPanel.RetryClicked += Retry;
+                resultPanel.LobbyClicked += GoLobby;
+            }
             SetPhase(Phase.Preparation, waveConfig.preparationSeconds);
         }
 
         void OnDestroy()
         {
             Time.timeScale = 1f;
+            Hittable.RealmActive = false;
+            if (Instance == this)
+                Instance = null;
         }
 
         void Update()
@@ -81,25 +142,49 @@ namespace CheonMyeong
             switch (_phase)
             {
                 case Phase.Preparation:
-                    _phaseTimer -= Time.deltaTime;
+                    _phaseTimer -= PhaseDelta;
                     if (_phaseTimer <= 0f)
                         StartWave(0);
                     break;
                 case Phase.Wave:
-                    _phaseTimer -= Time.deltaTime;
+                    _phaseTimer -= PhaseDelta;
                     UpdateSpawning();
                     if (_phaseTimer <= 0f)
                         EndWave();
                     break;
                 case Phase.Intermission:
-                    _phaseTimer -= Time.deltaTime;
+                    _phaseTimer -= PhaseDelta;
                     if (_phaseTimer <= 0f)
                         StartWave(_waveIndex + 1);
+                    break;
+                case Phase.BossIntro:
+                    _phaseTimer -= PhaseDelta;
+                    if (_phaseTimer <= 0f)
+                    {
+                        if (_finalNext) StartFinalBattle();
+                        else StartMidBoss();
+                    }
+                    break;
+                case Phase.MidBoss:
+                    _phaseTimer -= PhaseDelta;
+                    if (_phaseTimer <= 0f)
+                        EndMidBoss(false);
+                    break;
+                case Phase.FinalBattle:
+                    _phaseTimer -= PhaseDelta;
+                    if (_phaseTimer <= 0f)
+                    {
+                        if (_boss != null) _boss.Vanish();
+                        ShowResult(false);
+                    }
                     break;
             }
             if (hud != null)
                 hud.Refresh(this);
         }
+
+        /// <summary>단계 시간이 흐르는 양 (개발자 키 F1 배속 포함)</summary>
+        static float PhaseDelta => Time.deltaTime * DevCheats.TimerScale;
 
         void SetPhase(Phase phase, float seconds)
         {
@@ -114,6 +199,12 @@ namespace CheonMyeong
             _waveIndex = index;
             _spawnedThisWave = 0;
             _spawnClock = 0f;
+            if (waveConfig.waves[index].midBoss)
+            {
+                _finalNext = false;
+                SetPhase(Phase.BossIntro, waveConfig.bossIntroSeconds);
+                return;
+            }
             SetPhase(Phase.Wave, waveConfig.waveDurationSeconds);
         }
 
@@ -124,14 +215,14 @@ namespace CheonMyeong
                 return;
 
             float spawnWindow = Mathf.Max(1f, waveConfig.waveDurationSeconds - waveConfig.spawnEndsBeforeWaveEnd);
-            _spawnClock += Time.deltaTime;
+            _spawnClock += PhaseDelta;
             int shouldHave = Mathf.Min(wave.enemyCount, Mathf.CeilToInt(wave.enemyCount * Mathf.Clamp01(_spawnClock / spawnWindow)));
             while (_spawnedThisWave < shouldHave && Enemy.Active.Count < waveConfig.maxAliveEnemies)
             {
                 Enemy prefab = PickEnemy(wave);
                 if (prefab == null)
                     break;
-                SpawnEnemy(prefab);
+                SpawnEnemy(prefab, SpawnPosition());
                 _spawnedThisWave++;
             }
         }
@@ -142,38 +233,50 @@ namespace CheonMyeong
                 return null;
             float total = 0f;
             foreach (var s in wave.spawns)
-                if (s.prefab != null) total += s.weight;
+                if (s.prefab != null && !AtMaxAlive(s.prefab)) total += s.weight;
+            if (total <= 0f)
+                return null;
             float r = Random.value * total;
             foreach (var s in wave.spawns)
             {
-                if (s.prefab == null) continue;
+                if (s.prefab == null || AtMaxAlive(s.prefab)) continue;
                 r -= s.weight;
                 if (r <= 0f) return s.prefab;
             }
-            return wave.spawns[wave.spawns.Length - 1].prefab;
+            return null;
         }
 
-        void SpawnEnemy(Enemy prefab)
+        /// <summary>물귀신처럼 동시 최대 수가 정해진 종류가 이미 꽉 찼는지</summary>
+        bool AtMaxAlive(Enemy prefab)
+        {
+            int max = prefab.Stats != null ? prefab.Stats.maxAlive : 0;
+            if (max <= 0) return false;
+            int n = 0;
+            foreach (var e in Enemy.Active)
+                if (e.SourcePrefab == prefab && !e.IsDying) n++;
+            return n >= max;
+        }
+
+        Enemy SpawnEnemy(Enemy prefab, Vector2 position)
         {
             if (!_enemyPools.TryGetValue(prefab, out var pool))
                 _enemyPools[prefab] = pool = new Stack<Enemy>();
 
-            Enemy e;
-            if (pool.Count > 0)
-            {
+            Enemy e = null;
+            while (pool.Count > 0 && e == null)
                 e = pool.Pop();
-            }
-            else
+            if (e == null)
             {
                 e = Instantiate(prefab, spawnRoot);
                 e.SourcePrefab = prefab;
                 e.Died += OnEnemyDied;
             }
 
-            float growth = _waveIndex;
-            e.Spawn(SpawnPosition(),
+            float growth = Mathf.Max(0, _waveIndex);
+            e.Spawn(position,
                 1f + waveConfig.healthGrowthPerWave * growth,
                 1f + waveConfig.damageGrowthPerWave * growth);
+            return e;
         }
 
         Vector2 SpawnPosition()
@@ -182,9 +285,13 @@ namespace CheonMyeong
             float halfH = gameCamera != null ? gameCamera.orthographicSize : 5f;
             float halfW = gameCamera != null ? halfH * gameCamera.aspect : 2.8f;
             float radius = Mathf.Sqrt(halfW * halfW + halfH * halfH) + waveConfig.spawnScreenMargin;
-            MapArea map = MapArea.Instance;
+            return FreeSpotOnRing(center, radius);
+        }
 
-            // 화면 밖 + 맵 안 + 건물·나무와 겹치지 않는 곳을 몇 번 찾아본다
+        /// <summary>center 둘레 radius 원 위에서 맵 안 + 건물·나무와 겹치지 않는 곳</summary>
+        Vector2 FreeSpotOnRing(Vector2 center, float radius)
+        {
+            MapArea map = MapArea.Instance;
             Vector2 fallback = center;
             for (int i = 0; i < 8; i++)
             {
@@ -199,8 +306,6 @@ namespace CheonMyeong
             }
             return fallback;
         }
-
-        readonly Collider2D[] _overlap = new Collider2D[4];
 
         bool IsBlocked(Vector2 p)
         {
@@ -220,40 +325,186 @@ namespace CheonMyeong
             Kills++;
             if (e.Stats.expReward > 0)
                 SpawnSoul(e.transform.position, e.Stats.expReward);
+            if (e.Stats.goldReward > 0 && Random.value < e.Stats.goldDropChance)
+                for (int i = 0; i < e.Stats.goldReward; i++)
+                    SpawnCoin(e.transform.position, (Vector2)e.transform.position + Random.insideUnitCircle * 0.3f, 0f, 1,
+                              dropCoinSprite, 0f, 0f);
             ReturnEnemy(e);
         }
 
         void ReturnEnemy(Enemy e)
         {
             e.gameObject.SetActive(false);
-            if (e.SourcePrefab != null && _enemyPools.TryGetValue(e.SourcePrefab, out var pool))
+            if (e.SourcePrefab != null && _enemyPools.TryGetValue(e.SourcePrefab, out var pool) && !pool.Contains(e))
                 pool.Push(e);
+        }
+
+        /// <summary>살아 있는 원귀를 모두 거둔다. grudge면 원한으로 쌓는다.</summary>
+        void AbsorbAllEnemies(bool grudge)
+        {
+            for (int i = Enemy.Active.Count - 1; i >= 0; i--)
+            {
+                if (i >= Enemy.Active.Count) continue;
+                Enemy e = Enemy.Active[i];
+                if (grudge && !e.IsDying)
+                    Grudge += e.Stats.grudgeWeight;
+                e.Absorb();
+                ReturnEnemy(e);
+            }
         }
 
         /// <summary>징: 남은 원귀는 원한으로, 바닥 영혼은 자동 흡수, 체력 회복, 정비.</summary>
         void EndWave()
         {
-            for (int i = Enemy.Active.Count - 1; i >= 0; i--)
-            {
-                Enemy e = Enemy.Active[i];
-                if (!e.IsDying)
-                    Grudge += e.Stats.grudgeWeight;
-                e.Absorb();
-                ReturnEnemy(e);
-            }
+            AbsorbAllEnemies(true);
             foreach (var s in _activeSouls)
                 s.ForcePull();
-
-            if (Player.Instance != null)
-                Player.Instance.Heal(Player.Instance.MaxHealth * waveConfig.endOfWaveHealRatio);
-
-            if (_waveIndex + 1 >= waveConfig.waves.Length)
-                ShowResult(true);
-            else
-                SetPhase(Phase.Intermission, waveConfig.intermissionSeconds);
+            HealEndOfWave();
+            NextAfter();
         }
 
-        // ───── 영혼·레벨 ─────
+        void HealEndOfWave()
+        {
+            if (Player.Instance != null)
+                Player.Instance.Heal(Player.Instance.MaxHealth * waveConfig.endOfWaveHealRatio);
+        }
+
+        void NextAfter()
+        {
+            if (_waveIndex + 1 >= waveConfig.waves.Length)
+            {
+                _finalNext = true;
+                SetPhase(Phase.BossIntro, waveConfig.bossIntroSeconds);
+            }
+            else
+            {
+                SetPhase(Phase.Intermission, waveConfig.intermissionSeconds);
+            }
+        }
+
+        // ───── 보스 ─────
+
+        Vector2 BossSpawnPosition()
+        {
+            Vector2 center = Player.Instance != null ? (Vector2)Player.Instance.transform.position : Vector2.zero;
+            return FreeSpotOnRing(center, bossSpawnDistance);
+        }
+
+        void StartMidBoss()
+        {
+            SetPhase(Phase.MidBoss, waveConfig.waveDurationSeconds);
+            if (midBossPrefab == null) return;
+            var boss = Instantiate(midBossPrefab, BossSpawnPosition(), Quaternion.identity);
+            boss.Defeated += _ => EndMidBoss(true);
+            _boss = boss;
+        }
+
+        void EndMidBoss(bool defeated)
+        {
+            if (_phase != Phase.MidBoss)
+                return;
+            var kid = _boss as EorinEoksoeBoss;
+            if (defeated && kid != null)
+            {
+                RunCoins += kid.Stats.defeatGold;
+                SpawnSoul(kid.transform.position, kid.Stats.defeatSoul);
+            }
+            else
+            {
+                if (kid != null)
+                {
+                    Grudge += kid.Stats.failGrudge;
+                    kid.Vanish();
+                }
+            }
+            _boss = null;
+            foreach (var s in _activeSouls)
+                s.ForcePull();
+            HealEndOfWave();
+            NextAfter();
+        }
+
+        void StartFinalBattle()
+        {
+            AbsorbAllEnemies(false);
+            SetPhase(Phase.FinalBattle, waveConfig.finalBattleSeconds);
+            if (finalBossPrefab == null) return;
+            var boss = Instantiate(finalBossPrefab, BossSpawnPosition(), Quaternion.identity);
+            boss.Init(GrudgeStage);
+            boss.Defeated += _ => StartCoroutine(ClearAfterSeal());
+            _boss = boss;
+        }
+
+        System.Collections.IEnumerator ClearAfterSeal()
+        {
+            // 봉인 연출(DIE)을 잠깐 보여 주고 결과 창
+            float wait = 1.5f;
+            while (wait > 0f && _phase != Phase.Result)
+            {
+                if (_phase != Phase.LevelUp) wait -= Time.deltaTime;
+                yield return null;
+            }
+            ShowResult(true);
+        }
+
+        /// <summary>억쇠 원귀 부르기: 보스 둘레에 원귀를 불러낸다</summary>
+        public void SpawnSummon(int count, float eliteRatio, Vector2 center, float radius)
+        {
+            var wave = waveConfig.waves[Mathf.Clamp(_waveIndex, 0, waveConfig.waves.Length - 1)];
+            for (int i = 0; i < count; i++)
+            {
+                Enemy prefab = null;
+                if (summonElitePrefabs != null && summonElitePrefabs.Length > 0 && Random.value < eliteRatio)
+                    prefab = summonElitePrefabs[Random.Range(0, summonElitePrefabs.Length)];
+                if (prefab == null)
+                    prefab = PickNormal(wave);
+                if (prefab == null) continue;
+                float a = i / (float)Mathf.Max(1, count) * Mathf.PI * 2f;
+                Vector2 p = center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius;
+                if (MapArea.Instance != null) p = MapArea.Instance.ClampInside(p);
+                SpawnEnemy(prefab, p);
+            }
+        }
+
+        /// <summary>웨이브 목록에서 스킬 없는 일반 원귀만 고른다</summary>
+        Enemy PickNormal(WaveConfig.Wave wave)
+        {
+            float total = 0f;
+            foreach (var s in wave.spawns)
+                if (s.prefab != null && s.prefab.Stats.skill == EliteSkill.None) total += s.weight;
+            float r = Random.value * total;
+            foreach (var s in wave.spawns)
+            {
+                if (s.prefab == null || s.prefab.Stats.skill != EliteSkill.None) continue;
+                r -= s.weight;
+                if (r <= 0f) return s.prefab;
+            }
+            return null;
+        }
+
+        /// <summary>땅 꺼짐: 구덩이 안의 원귀가 같이 떨어진다</summary>
+        public void DropEnemiesInto(Vector2 center, float radius)
+        {
+            for (int i = Enemy.Active.Count - 1; i >= 0; i--)
+            {
+                if (i >= Enemy.Active.Count) continue;
+                Enemy e = Enemy.Active[i];
+                if (((Vector2)e.transform.position - center).sqrMagnitude <= radius * radius)
+                {
+                    e.Absorb();
+                    ReturnEnemy(e);
+                }
+            }
+        }
+
+        /// <summary>금 나와라 뚝딱 엽전</summary>
+        public void SpawnBossCoin(Vector2 from, Vector2 to, float flight, int value, Sprite sprite, float damageRatio, float slow, float slowCap)
+        {
+            _coinSlowCap = slowCap;
+            SpawnCoin(from, to, flight, value, sprite, damageRatio, slow);
+        }
+
+        // ───── 영혼·엽전·레벨 ─────
 
         void SpawnSoul(Vector2 position, int exp)
         {
@@ -262,12 +513,10 @@ namespace CheonMyeong
                 AddExp(exp);
                 return;
             }
-            Soul s;
-            if (_soulPool.Count > 0)
-            {
+            Soul s = null;
+            while (_soulPool.Count > 0 && s == null)
                 s = _soulPool.Pop();
-            }
-            else
+            if (s == null)
             {
                 s = Instantiate(soulPrefab, spawnRoot);
                 s.Collected += OnSoulCollected;
@@ -282,6 +531,36 @@ namespace CheonMyeong
             s.gameObject.SetActive(false);
             _activeSouls.Remove(s);
             _soulPool.Push(s);
+        }
+
+        void SpawnCoin(Vector2 from, Vector2 to, float flight, int value, Sprite sprite, float damageRatio, float slow)
+        {
+            if (coinPrefab == null)
+            {
+                RunCoins += value;
+                return;
+            }
+            Coin c = null;
+            while (_coinPool.Count > 0 && c == null)
+                c = _coinPool.Pop();
+            if (c == null)
+            {
+                c = Instantiate(coinPrefab, spawnRoot);
+                c.Collected += OnCoinCollected;
+            }
+            c.Spawn(from, to, flight, value, sprite, damageRatio, slow);
+        }
+
+        void OnCoinCollected(Coin c)
+        {
+            RunCoins += c.Value;
+            Player p = Player.Instance;
+            if (p != null && c.DamageRatio > 0f)
+                p.TakeDamage(p.Health * c.DamageRatio);
+            if (p != null && c.Slow > 0f)
+                p.CoinSlow = Mathf.Min(_coinSlowCap, p.CoinSlow + c.Slow);
+            c.gameObject.SetActive(false);
+            _coinPool.Push(c);
         }
 
         int ExpRequired(int fromLevel)
@@ -346,6 +625,53 @@ namespace CheonMyeong
             Time.timeScale = 1f;
         }
 
+        // ───── 개발자 키 (DevCheats) ─────
+
+        /// <summary>F2: 지금 단계를 바로 끝낸다 (웨이브 → 징, 보스 단계는 시간 끝과 같음)</summary>
+        public void DebugEndPhase()
+        {
+            if (_phase == Phase.LevelUp || _phase == Phase.Result) return;
+            _phaseTimer = 0f;
+        }
+
+        /// <summary>F5 / F10: 그 웨이브부터 시작 (남은 원귀·보스는 원한 없이 정리)</summary>
+        public void DebugSkipToWave(int waveNumber)
+        {
+            if (_phase == Phase.LevelUp || _phase == Phase.Result) return;
+            ClearForSkip();
+            StartWave(Mathf.Clamp(waveNumber - 1, 0, waveConfig.waves.Length - 1));
+        }
+
+        /// <summary>F11: 최종전으로</summary>
+        public void DebugSkipToFinal()
+        {
+            if (_phase == Phase.LevelUp || _phase == Phase.Result) return;
+            ClearForSkip();
+            _waveIndex = waveConfig.waves.Length - 1;
+            _finalNext = true;
+            SetPhase(Phase.BossIntro, 0.1f);
+        }
+
+        void ClearForSkip()
+        {
+            AbsorbAllEnemies(false);
+            if (_boss != null) Destroy(_boss.gameObject);
+            _boss = null;
+            Hittable.RealmActive = false;
+            if (Player.Instance != null) Player.Instance.ClearConfine();
+        }
+
+        /// <summary>F6: 즉시 레벨업 n번</summary>
+        public void DebugLevelUp(int n)
+        {
+            if (_phase == Phase.Result || n <= 0) return;
+            Exp = 0;
+            Level += n;
+            _pendingLevelUps += n;
+            if (_phase != Phase.LevelUp)
+                OpenLevelUp();
+        }
+
         // ───── 결과 ─────
 
         void OnPlayerDied()
@@ -361,15 +687,29 @@ namespace CheonMyeong
                 levelUpPanel.Hide();
             _phase = Phase.Result;
             _pendingLevelUps = 0;
+            Hittable.RealmActive = false;
             Time.timeScale = 0f;
+
+            int bonus = cleared ? waveConfig.clearRewardGold : 0;
+            int earned = RunCoins + bonus;
+            var save = SaveData.Current;
+            if (cleared) save.MarkMapCleared(mapId);
+            save.AddYeopjeon(earned);
+
             if (resultPanel != null)
-                resultPanel.Show(cleared, Mathf.Max(1, WaveNumber), WaveCount, Level, Kills, Grudge);
+                resultPanel.Show(cleared, Mathf.Max(1, WaveNumber), WaveCount, Level, Kills, Grudge, earned);
         }
 
         void Retry()
         {
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        void GoLobby()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(lobbyScene);
         }
     }
 }

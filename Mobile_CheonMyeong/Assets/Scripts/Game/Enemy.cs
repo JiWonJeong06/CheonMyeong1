@@ -1,23 +1,26 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace CheonMyeong
 {
     /// <summary>
-    /// 원귀: 플레이어를 쫓아가고, 닿으면 피해를 준다. 죽으면 영혼을 떨군다.
-    /// WaveManager가 풀(pool)에서 꺼내고 다시 넣는다.
+    /// 원귀: 플레이어를 쫓아가고, 닿으면 피해를 준다. 죽으면 영혼(가끔 엽전)을 떨군다.
+    /// GameManager가 풀(pool)에서 꺼내고 다시 넣는다. 중형 원귀는 EliteEnemy가 이 클래스를 넓힌다.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
-    public class Enemy : MonoBehaviour
+    public class Enemy : Hittable
     {
-        public static readonly List<Enemy> Active = new List<Enemy>();
+        /// <summary>살아 있는(켜져 있는) 원귀 목록. 보스는 들어가지 않는다.</summary>
+        public static readonly System.Collections.Generic.List<Enemy> Active = new System.Collections.Generic.List<Enemy>();
 
-        [SerializeField] EnemyStats stats;
-        [SerializeField] Animator animator;
-        [SerializeField] SpriteRenderer spriteRenderer;
+        protected override void OnEnable() { base.OnEnable(); Active.Add(this); }
+        protected override void OnDisable() { base.OnDisable(); Active.Remove(this); }
+
+        [SerializeField] protected EnemyStats stats;
+        [SerializeField] protected Animator animator;
+        [SerializeField] protected SpriteRenderer spriteRenderer;
         [Tooltip("원본 그림이 왼쪽을 보고 있으면 켠다")]
-        [SerializeField] bool artFacesLeft = true;
+        [SerializeField] protected bool artFacesLeft = true;
         [Header("맞았을 때 깜빡임")]
         [SerializeField] Color hitFlashColor = new Color(1f, 0.45f, 0.45f, 1f);
         [SerializeField, Min(0)] int hitFlashBlinkCount = 2;
@@ -25,52 +28,52 @@ namespace CheonMyeong
 
         static readonly int DieHash = Animator.StringToHash("Die");
 
-        Rigidbody2D _rb;
+        protected Rigidbody2D rb;
         CircleCollider2D _col;
         float _health;
-        float _damageMultiplier = 1f;
+        protected float damageMultiplier = 1f;
         float _contactTimer;
         float _deathTimer;
         float _flashTimer;
         Color _baseColor = Color.white;
+        bool _dying;
 
         public EnemyStats Stats => stats;
-        public bool IsDying { get; private set; }
-        public float Radius => _col.radius * Mathf.Abs(transform.lossyScale.x);
+        public override bool IsDying => _dying;
+        /// <summary>중형(스킬 있음) 1, 일반 0</summary>
+        public override int TargetPriority => stats != null && stats.skill != EliteSkill.None ? 1 : 0;
+        public override float Radius => _col.radius * Mathf.Abs(transform.lossyScale.x);
         public Enemy SourcePrefab { get; set; }
+        /// <summary>결계가 열린 동안 멈춰 있는지</summary>
+        protected bool Frozen => RealmActive;
 
         /// <summary>죽는 연출이 끝났을 때 (영혼 떨구기·풀에 돌려넣기)</summary>
         public event Action<Enemy> Died;
 
-        void Awake()
+        protected virtual void Awake()
         {
-            _rb = GetComponent<Rigidbody2D>();
+            rb = GetComponent<Rigidbody2D>();
             _col = GetComponent<CircleCollider2D>();
             if (spriteRenderer != null)
                 _baseColor = spriteRenderer.color;
+            float s = stats != null ? stats.visualScale : 1f;
+            transform.localScale = new Vector3(s, s, 1f);
+            // 플레이어는 원귀에게 막히지 않는다 (원귀끼리는 부딪힘)
+            if (Player.Instance != null)
+                Player.Instance.IgnoreCollisionWith(_col);
         }
 
-        void OnEnable()
-        {
-            Active.Add(this);
-        }
-
-        void OnDisable()
-        {
-            Active.Remove(this);
-        }
-
-        public void Spawn(Vector2 position, float healthMultiplier, float damageMultiplier)
+        public void Spawn(Vector2 position, float healthMultiplier, float damageMult)
         {
             transform.position = position;
-            _rb.position = position;
+            rb.position = position;
             _health = stats.maxHealth * healthMultiplier;
-            _damageMultiplier = damageMultiplier;
+            damageMultiplier = damageMult;
             _contactTimer = 0f;
             _flashTimer = 0f;
-            IsDying = false;
+            _dying = false;
             _col.enabled = true;
-            _rb.simulated = true;
+            rb.simulated = true;
             if (spriteRenderer != null)
                 spriteRenderer.color = _baseColor;
             gameObject.SetActive(true);
@@ -79,54 +82,96 @@ namespace CheonMyeong
                 animator.Rebind();
                 animator.Update(0f);
             }
+            OnSpawned();
         }
+
+        protected virtual void OnSpawned() { }
 
         void Update()
         {
-            if (IsDying)
+            if (_dying)
             {
                 _deathTimer -= Time.deltaTime;
+                TickDying();
                 if (_deathTimer <= 0f)
                     Died?.Invoke(this);
                 return;
             }
 
             UpdateFlash();
+            if (Frozen)
+                return;
 
             Player p = Player.Instance;
             if (p == null || p.IsDead)
                 return;
 
             Vector2 to = (Vector2)p.transform.position - (Vector2)transform.position;
-            if (spriteRenderer != null && Mathf.Abs(to.x) > 0.01f)
-                spriteRenderer.flipX = artFacesLeft ? to.x > 0f : to.x < 0f;
+            Face(to.x);
+            TickAlive(p, to);
 
             _contactTimer -= Time.deltaTime;
             float touch = Radius + p.Radius + 0.05f;
-            if (_contactTimer <= 0f && to.sqrMagnitude <= touch * touch)
+            if (CanContact && _contactTimer <= 0f && to.sqrMagnitude <= touch * touch)
             {
-                p.TakeDamage(stats.contactDamage * _damageMultiplier);
+                p.TakeDamage(stats.contactDamage * damageMultiplier);
                 _contactTimer = stats.contactDamageInterval;
+                OnContactHit(p);
             }
         }
+
+        protected void Face(float dx)
+        {
+            if (spriteRenderer != null && Mathf.Abs(dx) > 0.01f)
+                spriteRenderer.flipX = artFacesLeft ? dx > 0f : dx < 0f;
+        }
+
+        /// <summary>살아 있는 동안 매 프레임 (스킬·그림)</summary>
+        protected virtual void TickAlive(Player p, Vector2 toPlayer) { }
+        protected virtual void TickDying() { }
+        protected virtual void OnContactHit(Player p) { }
+        /// <summary>몸으로 부딪혀 피해를 줄 수 있는 상태인지</summary>
+        protected virtual bool CanContact => true;
 
         void FixedUpdate()
         {
-            if (IsDying)
+            if (_dying || Frozen)
+            {
+                rb.linearVelocity = Vector2.zero;
                 return;
+            }
             Player p = Player.Instance;
             if (p == null || p.IsDead)
             {
-                _rb.linearVelocity = Vector2.zero;
+                rb.linearVelocity = Vector2.zero;
                 return;
             }
-            Vector2 dir = ((Vector2)p.transform.position - _rb.position).normalized;
-            _rb.linearVelocity = dir * stats.moveSpeed;
+            rb.linearVelocity = DesiredVelocity(p);
         }
 
-        public void TakeDamage(float amount)
+        /// <summary>이번 물리 프레임에 움직일 속도. 기본은 플레이어 쪽으로 곧장.</summary>
+        protected virtual Vector2 DesiredVelocity(Player p)
         {
-            if (IsDying)
+            return Navigate(stats.moveSpeed, 0f);
+        }
+
+        /// <summary>공격 자리 쓰기 (자리를 받아 둘러싸기). 멀리서 던지는 역귀는 끈다.</summary>
+        public virtual bool UsesSlots => true;
+
+        /// <summary>길찾기로 움직일 속도. standOff > 0 이면 플레이어에게서 그 거리에서 멈춘다.</summary>
+        protected Vector2 Navigate(float speed, float standOff)
+        {
+            var nav = EnemyNavigator.Instance;
+            if (nav != null)
+                return nav.Steer(this, rb.position, speed, standOff);
+            Player p = Player.Instance;
+            Vector2 dir = p != null ? ((Vector2)p.transform.position - rb.position).normalized : Vector2.zero;
+            return dir * speed;
+        }
+
+        public override void TakeDamage(float amount)
+        {
+            if (_dying)
                 return;
             _health -= amount;
             _flashTimer = hitFlashBlinkCount * hitFlashBlinkInterval * 2f;
@@ -134,55 +179,36 @@ namespace CheonMyeong
                 BeginDeath();
         }
 
-        /// <summary>웨이브가 끝났을 때 영혼 없이 바로 없앤다.</summary>
+        /// <summary>웨이브가 끝났을 때·구덩이에 떨어졌을 때 영혼 없이 바로 없앤다.</summary>
         public void Absorb()
         {
-            IsDying = true;
+            _dying = true;
             gameObject.SetActive(false);
         }
 
         void BeginDeath()
         {
-            IsDying = true;
+            _dying = true;
             _deathTimer = stats.deathDuration;
-            _rb.linearVelocity = Vector2.zero;
-            _rb.simulated = false;
+            rb.linearVelocity = Vector2.zero;
+            rb.simulated = false;
             _col.enabled = false;
             if (spriteRenderer != null)
                 spriteRenderer.color = _baseColor;
             if (animator != null)
                 animator.SetTrigger(DieHash);
+            OnDeathBegin();
         }
+
+        protected virtual void OnDeathBegin() { }
 
         void UpdateFlash()
         {
-            if (spriteRenderer == null)
-                return;
-            if (_flashTimer <= 0f)
+            if (spriteRenderer == null || _flashTimer <= 0f)
                 return;
             _flashTimer -= Time.deltaTime;
             bool on = _flashTimer > 0f && Mathf.FloorToInt(_flashTimer / hitFlashBlinkInterval) % 2 == 1;
             spriteRenderer.color = on ? hitFlashColor : _baseColor;
-        }
-
-        /// <summary>center에서 maxDistance 안의 가장 가까운 살아 있는 원귀. 없으면 null.</summary>
-        public static Enemy FindNearest(Vector2 center, float maxDistance)
-        {
-            Enemy best = null;
-            float bestSq = maxDistance * maxDistance;
-            for (int i = 0; i < Active.Count; i++)
-            {
-                Enemy e = Active[i];
-                if (e.IsDying)
-                    continue;
-                float sq = ((Vector2)e.transform.position - center).sqrMagnitude;
-                if (sq <= bestSq)
-                {
-                    bestSq = sq;
-                    best = e;
-                }
-            }
-            return best;
         }
     }
 }

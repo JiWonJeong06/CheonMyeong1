@@ -1,0 +1,82 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace CheonMyeong
+{
+    /// <summary>
+    /// 플레이어가 노리고 때릴 수 있는 것 (원귀·보스) 의 공통 부분.
+    /// </summary>
+    public abstract class Hittable : MonoBehaviour
+    {
+        public static readonly List<Hittable> All = new List<Hittable>();
+
+        /// <summary>정신병 결계 중: 결계 밖 원귀를 멈추고 맞지 않게 한다</summary>
+        public static bool RealmActive;
+
+        public abstract float Radius { get; }
+        public abstract bool IsDying { get; }
+        /// <summary>원거리 공격이 노리지 못함 (물귀신 잠김)</summary>
+        public virtual bool HiddenFromRanged => false;
+        /// <summary>결계 안에 있어 결계가 열려 있어도 싸울 수 있음</summary>
+        public virtual bool InRealm => false;
+        public abstract void TakeDamage(float amount);
+
+        /// <summary>지금 맞을 수 있는지</summary>
+        public bool CanBeHit => !IsDying && (!RealmActive || InRealm);
+
+        protected virtual void OnEnable() { All.Add(this); }
+        protected virtual void OnDisable() { All.Remove(this); }
+
+        /// <summary>노림 우선 등급: 보스 2 · 중형 1 · 일반 0 (높을수록 먼저 노림)</summary>
+        public virtual int TargetPriority => 0;
+
+        /// <summary>
+        /// center에서 maxDistance 안에서 노릴 대상: 우선 등급이 높은 것, 같으면 가장 가까운 것. 없으면 null.
+        /// </summary>
+        public static Hittable FindBest(Vector2 center, float maxDistance, bool ranged = false)
+        {
+            Hittable best = null;
+            int bestPri = int.MinValue;
+            float bestSq = float.MaxValue;
+            for (int i = 0; i < All.Count; i++)
+            {
+                Hittable h = All[i];
+                if (!h.CanBeHit || (ranged && h.HiddenFromRanged))
+                    continue;
+                float reach = maxDistance + h.Radius;
+                float sq = ((Vector2)h.transform.position - center).sqrMagnitude;
+                if (sq > reach * reach)
+                    continue;
+                int pri = h.TargetPriority;
+                if (pri > bestPri || (pri == bestPri && sq < bestSq))
+                {
+                    bestPri = pri;
+                    bestSq = sq;
+                    best = h;
+                }
+            }
+            return best;
+        }
+
+        /// <summary>center에서 maxDistance 안의 가장 가까운 대상. 없으면 null.</summary>
+        public static Hittable FindNearest(Vector2 center, float maxDistance, bool ranged = false)
+        {
+            Hittable best = null;
+            float bestSq = float.MaxValue;
+            for (int i = 0; i < All.Count; i++)
+            {
+                Hittable h = All[i];
+                if (!h.CanBeHit || (ranged && h.HiddenFromRanged))
+                    continue;
+                float reach = maxDistance + h.Radius;
+                float sq = ((Vector2)h.transform.position - center).sqrMagnitude;
+                if (sq <= reach * reach && sq < bestSq)
+                {
+                    bestSq = sq;
+                    best = h;
+                }
+            }
+            return best;
+        }
+    }
+}

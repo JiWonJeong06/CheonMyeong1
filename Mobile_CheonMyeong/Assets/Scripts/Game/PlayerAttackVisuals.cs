@@ -3,7 +3,7 @@ using UnityEngine;
 namespace CheonMyeong
 {
     /// <summary>
-    /// 공격을 눈으로 보이게 한다: 사거리 고리, 지금 노리는 원귀 표시, 베기 이펙트.
+    /// 공격을 눈으로 보이게 한다: 사거리 고리, 지금 노리는 원귀 표시, 베는 방향 화살표, 베기 이펙트.
     /// 표시 오브젝트는 실행할 때 자식으로 만든다. 색·크기·켜고 끄기는 Inspector에서.
     /// </summary>
     [RequireComponent(typeof(PlayerAttack))]
@@ -19,7 +19,15 @@ namespace CheonMyeong
         [Tooltip("원귀 충돌 반지름보다 얼마나 크게 그릴지 (유닛)")]
         [SerializeField] float targetPadding = 0.15f;
         [Tooltip("원귀 발밑에서 얼마나 내려서 그릴지 (유닛)")]
-        [SerializeField] float targetYOffset = -0.3f;
+        [SerializeField] float targetYOffset = 0f;
+
+        [Header("베는 방향 화살표")]
+        [SerializeField] bool showArrow = true;
+        [SerializeField] Color arrowColor = new Color(1f, 0.85f, 0.3f, 0.9f);
+        [Tooltip("화살표를 사거리의 몇 배 거리에 그릴지")]
+        [SerializeField, Range(0f, 1.5f)] float arrowDistance = 0.75f;
+        [Tooltip("화살표 길이 (유닛)")]
+        [SerializeField, Min(0.1f)] float arrowLength = 0.6f;
 
         [Header("베기 이펙트 (원본 그림은 왼쪽을 향함)")]
         [SerializeField] Sprite[] slashFrames;
@@ -30,6 +38,8 @@ namespace CheonMyeong
         [Tooltip("캐릭터에서 앞으로 사거리의 몇 배만큼 띄울지")]
         [SerializeField, Range(0f, 1f)] float forwardOffset = 0.5f;
         [SerializeField] int effectSortingOrder = 20;
+        [Tooltip("베기 이펙트를 발밑에서 얼마나 올려 그릴지 (유닛). 캐릭터 위치는 발밑이다")]
+        [SerializeField] float effectYOffset = 0.6f;
 
         const int Ppu = 64;
 
@@ -37,6 +47,8 @@ namespace CheonMyeong
         SpriteRenderer _rangeRenderer;
         SpriteRenderer _targetRenderer;
         SpriteRenderer _slashRenderer;
+        SpriteRenderer _arrowRenderer;
+        static Sprite _arrowSprite;
         float _rangeBuiltFor = -1f;
         float _targetBuiltFor = -1f;
         float _slashTime = -1f;
@@ -47,6 +59,8 @@ namespace CheonMyeong
             _rangeRenderer = MakeChild("RangeRing", -5);
             _targetRenderer = MakeChild("TargetMarker", -5);
             _slashRenderer = MakeChild("SlashEffect", effectSortingOrder);
+            _arrowRenderer = MakeChild("AimArrow", -4);
+            _arrowRenderer.sprite = ArrowSprite();
             _targetRenderer.transform.SetParent(null, false);
             _slashRenderer.enabled = false;
         }
@@ -82,6 +96,7 @@ namespace CheonMyeong
         {
             UpdateRange();
             UpdateTarget();
+            UpdateArrow();
             UpdateSlash();
         }
 
@@ -101,8 +116,8 @@ namespace CheonMyeong
 
         void UpdateTarget()
         {
-            Enemy t = _attack.CurrentTarget;
-            bool on = showTarget && t != null && !t.IsDying;
+            Hittable t = _attack.CurrentTarget;
+            bool on = showTarget && t != null && t.CanBeHit;
             _targetRenderer.enabled = on;
             if (!on)
                 return;
@@ -116,6 +131,44 @@ namespace CheonMyeong
             _targetRenderer.transform.position = t.transform.position + new Vector3(0f, targetYOffset, 0f);
         }
 
+        void UpdateArrow()
+        {
+            bool on = showArrow && _attack.HasAim && _attack.Range > 0f;
+            _arrowRenderer.enabled = on;
+            if (!on)
+                return;
+            Vector2 dir = _attack.AimDirection;
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            Transform t = _arrowRenderer.transform;
+            t.localPosition = dir * (_attack.Range * arrowDistance);
+            t.localRotation = Quaternion.Euler(0f, 0f, angle);
+            float s = arrowLength / Mathf.Max(0.01f, _arrowRenderer.sprite.bounds.size.x);
+            t.localScale = new Vector3(s, s, 1f);
+            _arrowRenderer.color = arrowColor;
+        }
+
+        /// <summary>오른쪽을 가리키는 도트 화살표 (16×16)</summary>
+        static Sprite ArrowSprite()
+        {
+            if (_arrowSprite != null)
+                return _arrowSprite;
+            const int n = 16;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    int dy = Mathf.Abs(y * 2 + 1 - n) / 2;          // 가운데 줄에서 떨어진 칸 수
+                    bool head = x >= 8 && dy <= 15 - x;               // 오른쪽 삼각형
+                    bool shaft = x < 8 && x >= 1 && dy <= 1;          // 왼쪽 막대
+                    px[y * n + x] = head || shaft ? new Color32(255, 255, 255, 255) : new Color32(0, 0, 0, 0);
+                }
+            tex.SetPixels32(px);
+            tex.Apply(false, true);
+            _arrowSprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 64f);
+            return _arrowSprite;
+        }
+
         void OnSlashed(Vector2 dir, float range)
         {
             if (slashFrames == null || slashFrames.Length == 0 || slashFrames[0] == null)
@@ -126,7 +179,7 @@ namespace CheonMyeong
 
             Transform t = _slashRenderer.transform;
             float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 180f; // 원본 앞쪽 = 왼쪽
-            t.localPosition = dir * (range * forwardOffset);
+            t.localPosition = (Vector3)(dir * (range * forwardOffset)) + new Vector3(0f, effectYOffset, 0f);
             t.localRotation = Quaternion.Euler(0f, 0f, angle);
             float h = slashFrames[0].bounds.size.y;
             float scale = h > 0.0001f ? range * 2f * sizeToRange / h : 1f;
