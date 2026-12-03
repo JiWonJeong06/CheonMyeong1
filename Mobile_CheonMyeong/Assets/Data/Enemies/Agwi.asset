@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: "\uC544\uADC0"
   visualScale: 1.8
   maxHealth: 320
-  moveSpeed: 2.25
+  moveSpeed: 1.8
   contactDamage: 12
   contactDamageInterval: 1
   deathDuration: 0.6

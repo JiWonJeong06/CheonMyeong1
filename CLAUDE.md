@@ -40,7 +40,7 @@
   - 거리·속도는 PC 값 그대로 (맵 기준 유닛, 맵 PPU는 PC도 64였음).
   - 공격 표시(PlayerAttackVisuals): 사거리 고리, 노리는 원귀 빨간 고리, 하영 베기 이펙트(PC EFFECT 9프레임, 50ms).
 - 2026-12-03 보스·로비 구현 (Unity에서 실행 확인 전):
-  - 흐름: Title(터치) → Lobby(마당 + 건물 4개) → 출격(맵·캐릭터 선택) → Loading → Game → 결과(다시 하기 / 로비로).
+  - 흐름: Title(터치) → Lobby(탭 5개 화면, 2026-12-03 개편) → 시작 → Loading → Game → 결과(다시 하기 / 로비로).
   - Game: 웨이브 10개 (5 = 어린 억쇠), 최종전 억쇠 3분. 중형 원귀 3종(EliteEnemy, 프레임 애니메이션), 엽전(Coin), 원한 단계 HUD, 보스 체력 바.
   - 보스 스크립트 `Assets/Scripts/Game/Boss` (Boss 공통 + EorinEoksoeBoss + EoksoeBoss), 예고 표시 GroundMarker, 이펙트 FxPlayer. 데이터 `Assets/Data/Bosses`.
   - 저장 `SaveData` (persistentDataPath/save.json), 캐릭터 목록 `Assets/Data/Characters/CharacterCatalog.asset` (PC 값 복사, 하영만 playable).
@@ -135,6 +135,20 @@
   - 자동 정지: 앱을 나가거나(홈·전화) 화면을 잃으면 창이 열린다. 안드로이드 뒤로 가기(Escape)로 창을 열고 닫는다. 레벨업 고르는 중·결과 창에서는 열지 않는다.
   - 소리 설정은 save.json의 `bgmOn`·`sfxOn`에 저장. 아직 게임에 소리를 내는 코드가 없어서, 소리를 넣을 때 이 값을 따르게 한다.
 - 2026-12-03: 앱 아이콘 = 하영 초상화(Portrait-Sheet_0) + 한지색 배경 #F3E8CB (사용자 선택). `Assets/Art/Icon/AppIcon/`: AppIcon_Background·AppIcon_Foreground(적응형 아이콘 두 겹, 432px, 얼굴 ×4 = 256px로 안전 영역 안) + AppIcon(일반·둥근 아이콘). Player Settings Android 아이콘 18칸에 모두 넣었다. Play 스토어용 512px 아이콘은 나중에 따로.
+- 2026-12-03 폰 테스트 뒤 개편 (사용자 선택, 위의 로비·마당 결정을 바꿈):
+  - 로비 = 탕탕특공대식. 마당·건물 4개·아바타·로비 조이스틱은 씬에서 지웠다 (마당 그림 파일 `Art/Lobby`는 남김). 스크립트 LobbyController·LobbyBuilding·ChoiceMapScreen·RecruitScreen 삭제.
+  - 화면: 위 줄(초상화·이름·엽전) + 좌우로 밀어 넘기는 5개 화면 + 아래 탭 5개 [상점 | 영웅 | 시작 | 스토리 | Coming Soon], 처음은 시작. (`LobbyPager`, `LobbyHome`)
+  - 상점: 화면만 ("준비 중" 칸 6개). **인앱 결제는 수익 모델을 정한 뒤** (Play 결제 SDK·법적 표시 필요, 사용자 확인 전에는 만들지 않음).
+  - 영웅(`HeroScreen`): 8명 해금(엽전)·출전 고르기, 기본 공격·스탯 표시, 신내림 버튼(스킬트리 창). 레벨업은 버튼 자리만(준비 중) — 올릴 스탯·비용은 증강·스킬트리 개편 때 같이 정한다.
+  - 시작(`StartPage`): 맵 카드(< > 로 고르기, 달밤의 폐장터만 열림) + 고른 캐릭터 도트 + 큰 적색 시작 버튼. 스토리: 스토리 보관함 6칸 + 컷신. Coming Soon: 안내 글.
+  - 게임·로비 UI Canvas를 **Screen Space - Overlay**로 바꿨다 (UI 떨림 줄이기, 위 Screen Space - Camera 결정을 Game·Lobby에서 바꿈). Title·Loading은 그대로.
+  - 초당 60장 고정 (`AppBoot`, 안드로이드 기본 30장이 끊김·눈 피로의 원인). 끌기로 보는 거리를 화면 밀도에 맞춤 (0.06인치, 누름이 끌기로 바뀌는 것 방지).
+  - 원귀·보스 Rigidbody2D 보간(Interpolate) 켬.
+  - 이동 속도 0.8배: 캐릭터 8명·원귀 6종·보스 2종 데이터 값을 직접 바꿈 (하영 5 → 4). 스킬 속도(돌진 등)는 그대로.
+  - 맵 조명(Game Global Light 2D): 밝기 0.65, 달빛 색 (0.78, 0.84, 1).
+  - 발밑 그림자: `Art/Char/Shadow.png`(도트 타원 48×16, PPU 100), 하영·원귀·보스 프리팹 자식 Shadow (검정 35%, 정렬 -50 = 바닥 위·서 있는 것 아래). 너비 일반 0.6 · 억쇠 0.9 · 어린 억쇠 0.55.
+  - 타격감 (`HitFeedback`, Game 씬 GameManager에 붙음, 값은 Inspector): 맞으면 0.07초 하얗게 번쩍(셰이더 `Shaders/SpriteHitFlash` = URP Sprite-Lit-Default + 번쩍임, 재질 `Materials/HitFlash`), 데미지 숫자(치명타는 크고 노랗게), 일반 원귀 맞을 때마다 0.1칸 밀림, 치명타 0.04초 멈춤(0.25초 간격) + 화면 흔들림 0.08, 보스 때릴 때 약한 흔들림 0.04. 옛 붉은 깜빡임은 뺐다.
+  - 남은 문제: "다른 버튼이 눌림"은 어느 화면인지 사용자에게 확인 필요. 소리가 아직 없어 타격음 없음.
 - 2026-12-02: 작업 방식은 지금처럼 Claude가 파일을 직접 고친다. Unity와 Claude Code를 잇는 MCP 연결 도구는 지금 쓰지 않는다 (나중에 다시 검토할 수 있음). Unity는 켜 둬도 되지만, ProjectSettings를 고칠 때는 먼저 꺼 달라고 한다. 열린 씬을 고치면 사용자에게 Unity에서 Reload를 누르라고 알린다.
 
 ## 3. 사용자 요구 (원문)

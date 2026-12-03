@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Eoksoe
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.EoksoeStats
   displayName: "\uC5B5\uC1E0"
+  moveSpeed: 2

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.CharacterStats
   displayName: "\uBC15\uADDC\uD601"
   maxHealth: 170
-  moveSpeed: 4.5
+  moveSpeed: 3.6
   attackStyle: 1
   attackPower: 43
   attacksPerSecond: 0.9

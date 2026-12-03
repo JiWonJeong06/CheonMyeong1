@@ -21,10 +21,6 @@ namespace CheonMyeong
         [SerializeField] protected SpriteRenderer spriteRenderer;
         [Tooltip("원본 그림이 왼쪽을 보고 있으면 켠다")]
         [SerializeField] protected bool artFacesLeft = true;
-        [Header("맞았을 때 깜빡임")]
-        [SerializeField] Color hitFlashColor = new Color(1f, 0.45f, 0.45f, 1f);
-        [SerializeField, Min(0)] int hitFlashBlinkCount = 2;
-        [SerializeField, Min(0.01f)] float hitFlashBlinkInterval = 0.08f;
 
         static readonly int DieHash = Animator.StringToHash("Die");
 
@@ -35,6 +31,7 @@ namespace CheonMyeong
         float _contactTimer;
         float _deathTimer;
         float _flashTimer;
+        Material _baseMaterial;
         Color _baseColor = Color.white;
         bool _dying;
 
@@ -55,7 +52,10 @@ namespace CheonMyeong
             rb = GetComponent<Rigidbody2D>();
             _col = GetComponent<CircleCollider2D>();
             if (spriteRenderer != null)
+            {
                 _baseColor = spriteRenderer.color;
+                _baseMaterial = spriteRenderer.sharedMaterial;
+            }
             float s = stats != null ? stats.visualScale : 1f;
             transform.localScale = new Vector3(s, s, 1f);
             // 플레이어는 원귀에게 막히지 않는다 (원귀끼리는 부딪힘)
@@ -71,6 +71,7 @@ namespace CheonMyeong
             damageMultiplier = damageMult;
             _contactTimer = 0f;
             _flashTimer = 0f;
+            SetFlash(false);
             _knockLeft = 0f;
             _dying = false;
             _col.enabled = true;
@@ -195,7 +196,8 @@ namespace CheonMyeong
             if (_dying)
                 return;
             _health -= amount;
-            _flashTimer = hitFlashBlinkCount * hitFlashBlinkInterval * 2f;
+            _flashTimer = HitFeedback.Instance != null ? HitFeedback.Instance.FlashSeconds : 0f;
+            if (_flashTimer > 0f) SetFlash(true);
             if (_health <= 0f)
                 BeginDeath();
         }
@@ -216,6 +218,8 @@ namespace CheonMyeong
             _col.enabled = false;
             if (spriteRenderer != null)
                 spriteRenderer.color = _baseColor;
+            _flashTimer = 0f;
+            SetFlash(false);
             if (animator != null)
                 animator.SetTrigger(DieHash);
             OnDeathBegin();
@@ -223,13 +227,21 @@ namespace CheonMyeong
 
         protected virtual void OnDeathBegin() { }
 
+        /// <summary>맞은 순간 잠깐 하얗게 (번쩍임 재질로 바꿨다가 되돌림)</summary>
         void UpdateFlash()
         {
-            if (spriteRenderer == null || _flashTimer <= 0f)
+            if (_flashTimer <= 0f)
                 return;
-            _flashTimer -= Time.deltaTime;
-            bool on = _flashTimer > 0f && Mathf.FloorToInt(_flashTimer / hitFlashBlinkInterval) % 2 == 1;
-            spriteRenderer.color = on ? hitFlashColor : _baseColor;
+            _flashTimer -= Time.unscaledDeltaTime;
+            if (_flashTimer <= 0f)
+                SetFlash(false);
+        }
+
+        void SetFlash(bool on)
+        {
+            if (spriteRenderer == null) return;
+            Material m = on && HitFeedback.Instance != null ? HitFeedback.Instance.FlashMaterial : null;
+            spriteRenderer.sharedMaterial = m != null ? m : _baseMaterial;
         }
     }
 }

@@ -17,22 +17,49 @@ namespace CheonMyeong
 
         Camera _cam;
         Vector3 _velocity;
+        Vector3 _base;
+        bool _hasBase;
+        static CameraFollow _main;
+        float _shakeAmp, _shakeLeft, _shakeDur;
 
         void Awake()
         {
             _cam = GetComponent<Camera>();
+            _main = this;
+        }
+
+        void OnDestroy() { if (_main == this) _main = null; }
+
+        /// <summary>화면 흔들림 (세기 = 유닛, 이미 흔들리는 중이면 센 쪽을 쓴다). 멈춤 중에도 흔들린다.</summary>
+        public static void Shake(float amplitude, float seconds)
+        {
+            if (_main == null || amplitude <= 0f || seconds <= 0f) return;
+            if (_main._shakeLeft > 0f && _main._shakeAmp * (_main._shakeLeft / _main._shakeDur) >= amplitude) return;
+            _main._shakeAmp = amplitude;
+            _main._shakeDur = _main._shakeLeft = seconds;
         }
 
         void LateUpdate()
         {
             if (target == null)
                 return;
-            Vector3 goal = new Vector3(target.position.x, target.position.y, transform.position.z);
+            if (!_hasBase) { _base = transform.position; _hasBase = true; }
+            Vector3 goal = new Vector3(target.position.x, target.position.y, _base.z);
             if (clampToMap && MapArea.Instance != null)
                 goal = Clamp(goal, MapArea.Instance.CameraArea);
-            transform.position = smoothTime <= 0f
+            _base = smoothTime <= 0f
                 ? goal
-                : Vector3.SmoothDamp(transform.position, goal, ref _velocity, smoothTime);
+                : Vector3.SmoothDamp(_base, goal, ref _velocity, smoothTime);
+            Vector3 pos = _base;
+            if (_shakeLeft > 0f)
+            {
+                _shakeLeft -= Time.unscaledDeltaTime;
+                float a = _shakeAmp * Mathf.Clamp01(_shakeLeft / _shakeDur);
+                pos += (Vector3)(Random.insideUnitCircle * a);
+                if (clampToMap && MapArea.Instance != null)
+                    pos = Clamp(pos, MapArea.Instance.CameraArea);
+            }
+            transform.position = pos;
         }
 
         Vector3 Clamp(Vector3 p, Rect area)

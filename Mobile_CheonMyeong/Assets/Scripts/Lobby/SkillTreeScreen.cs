@@ -57,6 +57,15 @@ namespace CheonMyeong
         }
 
         void OnEnable() { Refresh(); }
+
+        /// <summary>영웅 화면에서 그 캐릭터의 신내림을 연다</summary>
+        public void Open(int characterIndex)
+        {
+            _char = Mathf.Max(0, characterIndex);
+            _node = 0;
+            gameObject.SetActive(true);
+            Refresh();
+        }
         void OnDisable() { FocusedCharacterId = null; }
 
         CharacterCatalog.CharacterEntry Current =>
@@ -103,7 +112,7 @@ namespace CheonMyeong
             int cost = node != null ? node.cost : 0;
             string label;
             bool can = false;
-            if (!owned) label = "모집에서 먼저 해금";
+            if (!owned) label = "영웅에서 먼저 해금";
             else if (state == SinnaerimRules.State.Open) label = "열림";
             else if (state == SinnaerimRules.State.BranchLocked) label = "다른 갈래를 골랐음";
             else if (state == SinnaerimRules.State.NeedsPrevious) label = "앞 칸을 먼저 열기";

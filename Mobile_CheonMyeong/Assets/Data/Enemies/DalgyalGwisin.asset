@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.EnemyStats
   displayName: "\uB2EC\uAC40\uADC0\uC2E0"
   maxHealth: 10
-  moveSpeed: 3.3333333
+  moveSpeed: 2.6667
   contactDamage: 8
   contactDamageInterval: 1
   deathDuration: 0.6666667

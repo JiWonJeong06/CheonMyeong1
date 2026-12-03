@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: EorinEoksoe
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.KidBossStats
   displayName: "\uC5B4\uB9B0 \uC5B5\uC1E0"
+  moveSpeed: 2.1333

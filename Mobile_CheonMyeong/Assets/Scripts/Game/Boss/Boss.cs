@@ -23,13 +23,13 @@ namespace CheonMyeong
         [SerializeField] protected float hopsPerSecond = 3f;
         [SerializeField] protected Sprite[] slashFxFrames;
         [SerializeField] protected Sprite[] burstFxFrames;
-        [SerializeField] Color hitFlashColor = new Color(1f, 0.55f, 0.55f, 1f);
 
         protected Rigidbody2D rb;
         CircleCollider2D _col;
         Vector2 _velocity;
         float _hopTime;
         float _flash;
+        Material _bodyMaterial;
         bool _dying;
         bool _inRealm;
 
@@ -58,6 +58,15 @@ namespace CheonMyeong
                 Player.Instance.IgnoreCollisionWith(_col);
         }
 
+        /// <summary>맞은 순간 잠깐 하얗게 (번쩍임 재질로 바꿨다가 되돌림)</summary>
+        void SetFlash(bool on)
+        {
+            if (body == null) return;
+            if (_bodyMaterial == null) _bodyMaterial = body.sharedMaterial;
+            Material m = on && HitFeedback.Instance != null ? HitFeedback.Instance.FlashMaterial : null;
+            body.sharedMaterial = m != null ? m : _bodyMaterial;
+        }
+
         protected virtual void Start()
         {
             StartCoroutine(Brain());
@@ -69,9 +78,8 @@ namespace CheonMyeong
         {
             if (_flash > 0f)
             {
-                _flash -= Time.deltaTime;
-                if (body != null)
-                    body.color = _flash > 0f && Mathf.FloorToInt(_flash / 0.06f) % 2 == 0 ? hitFlashColor : Color.white;
+                _flash -= Time.unscaledDeltaTime;
+                if (_flash <= 0f) SetFlash(false);
             }
             if (visual != null)
             {
@@ -124,7 +132,8 @@ namespace CheonMyeong
             if (_dying || amount <= 0f)
                 return;
             Health = Mathf.Max(0f, Health - amount);
-            _flash = 0.24f;
+            _flash = HitFeedback.Instance != null ? HitFeedback.Instance.FlashSeconds : 0f;
+            if (_flash > 0f) SetFlash(true);
             if (Health <= 0f)
             {
                 _dying = true;

@@ -211,10 +211,12 @@ namespace CheonMyeong
         {
             var s = owner.Stats;
             float dmg = owner.AttackPower;
-            if (Random.value < s.critChance) dmg *= s.critMultiplier;
+            bool crit = Random.value < s.critChance;
+            if (crit) dmg *= s.critMultiplier;
             h.TakeDamage(dmg);
             if (s.knockback > 0f && h is Enemy e)
                 e.Knockback(from, s.knockback);
+            HitFeedback.OnPlayerHit(h, from, dmg, crit);
         }
 
         void OnDrawGizmosSelected()

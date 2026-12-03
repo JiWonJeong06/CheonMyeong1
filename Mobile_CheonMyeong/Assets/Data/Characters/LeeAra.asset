@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.CharacterStats
   displayName: "\uC774\uC544\uB77C"
   maxHealth: 85
-  moveSpeed: 5.25
+  moveSpeed: 4.2
   attackStyle: 2
   attackPower: 27
   attacksPerSecond: 1.37
