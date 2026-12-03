@@ -11,7 +11,12 @@ namespace CheonMyeong
     {
         public static Player Instance { get; private set; }
 
+        [Tooltip("캐릭터 목록. 있으면 로비에서 고른 캐릭터의 스탯·그림으로 시작한다")]
+        [SerializeField] CharacterCatalog catalog;
+        [Tooltip("목록이 없거나 고른 캐릭터에 스탯이 없을 때 쓰는 스탯")]
         [SerializeField] CharacterStats stats;
+        [Tooltip("그림을 프레임으로 넘기는 부품. 있으면 Animator 대신 이것을 쓴다")]
+        [SerializeField] CharacterFrames frames;
         [SerializeField] FloatingJoystick joystick;
         [SerializeField] Animator animator;
         [SerializeField] SpriteRenderer spriteRenderer;
@@ -41,6 +46,9 @@ namespace CheonMyeong
         float _dustSlow;
 
         public CharacterStats Stats => stats;
+        /// <summary>지금 플레이하는 캐릭터 (목록이 없으면 null)</summary>
+        public CharacterCatalog.CharacterEntry Character { get; private set; }
+        public CharacterFrames Frames => frames;
         public float Radius => _col != null ? _col.radius * Mathf.Abs(transform.lossyScale.x) : 0.5f;
         public float MaxHealth => stats.maxHealth;
         public float Health { get; private set; }
@@ -82,6 +90,17 @@ namespace CheonMyeong
             Instance = this;
             _rb = GetComponent<Rigidbody2D>();
             _col = GetComponent<CircleCollider2D>();
+            if (catalog != null)
+            {
+                Character = catalog.Selected;
+                if (Character != null && Character.stats != null)
+                    stats = Character.stats;
+            }
+            if (frames != null && Character != null)
+            {
+                frames.SetCharacter(Character);
+                if (animator != null) animator.enabled = false; // 프레임 방식으로 그린다
+            }
             Health = stats.maxHealth;
         }
 
@@ -101,8 +120,9 @@ namespace CheonMyeong
         {
             bool canMove = !IsDead && !IsSuppressed && _knockLeft <= 0f;
             _moveInput = canMove && joystick != null ? joystick.Direction : Vector2.zero;
-            if (animator != null)
-                animator.SetBool(IsMovingHash, _moveInput.sqrMagnitude > 0.0001f);
+            bool moving = _moveInput.sqrMagnitude > 0.0001f;
+            if (UsesFrames) frames.SetMoving(moving);
+            else if (animator != null) animator.SetBool(IsMovingHash, moving);
             UpdateFacing();
 
             float dt = Time.deltaTime;
@@ -181,6 +201,7 @@ namespace CheonMyeong
         }
 
         public bool IsInvulnerable => _invulnerableLeft > 0f;
+        bool UsesFrames => frames != null && Character != null;
 
         public void TakeDamage(float amount, bool ignoreInvulnerable = false)
         {
@@ -210,8 +231,8 @@ namespace CheonMyeong
         {
             IsDead = true;
             Release();
-            if (animator != null)
-                animator.SetBool(IsDeadHash, true);
+            if (UsesFrames) frames.SetDead();
+            else if (animator != null) animator.SetBool(IsDeadHash, true);
             Died?.Invoke();
         }
 

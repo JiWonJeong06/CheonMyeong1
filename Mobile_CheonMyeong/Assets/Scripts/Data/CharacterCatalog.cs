@@ -43,9 +43,33 @@ namespace CheonMyeong
             [TextArea] public string[] exclusiveDescriptions = Array.Empty<string>();
             public string quote;
             public SinnaerimNode[] sinnaerim = Array.Empty<SinnaerimNode>();
+
+            [Header("게임")]
+            [Tooltip("이 캐릭터로 플레이할 때 쓰는 스탯")]
+            public CharacterStats stats;
+            [Tooltip("공격 동작 그림")]
+            public Sprite[] atkFrames = Array.Empty<Sprite>();
+            [Tooltip("쓰러짐 그림")]
+            public Sprite[] dieFrames = Array.Empty<Sprite>();
+            [Tooltip("근접 베기·찌르기 이펙트 (원본 그림은 왼쪽을 향함)")]
+            public Sprite[] effectFrames = Array.Empty<Sprite>();
+            [Tooltip("원거리 투사체 그림 (원본 그림은 왼쪽을 향함)")]
+            public Sprite projectileSprite;
         }
 
         public CharacterEntry[] characters = Array.Empty<CharacterEntry>();
+
+        /// <summary>지금 고른 캐릭터 (없으면 첫 캐릭터)</summary>
+        public CharacterEntry Selected
+        {
+            get
+            {
+                var c = FindById(SaveData.Current.selectedCharacter);
+                if (c == null || !IsOwned(c) || !c.playable)
+                    c = characters.Length > 0 ? characters[0] : null;
+                return c;
+            }
+        }
 
         public CharacterEntry FindById(string id)
         {

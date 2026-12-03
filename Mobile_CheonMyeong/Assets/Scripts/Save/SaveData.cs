@@ -20,6 +20,9 @@ namespace CheonMyeong
         public List<string> openedNodes = new List<string>();
         /// <summary>클리어한 맵 id (스토리 보관함 열람 조건)</summary>
         public List<string> clearedMaps = new List<string>();
+        /// <summary>소리 설정 (일시정지 창)</summary>
+        public bool bgmOn = true;
+        public bool sfxOn = true;
 
         const string FileName = "save.json";
         static SaveData _current;
@@ -139,6 +142,9 @@ namespace CheonMyeong
             openedNodes.RemoveAll(k => k.StartsWith(characterId + ":"));
             Save();
         }
+
+        public void SetBgm(bool on) { bgmOn = on; Save(); }
+        public void SetSfx(bool on) { sfxOn = on; Save(); }
 
         public void SelectCharacter(string characterId)
         {

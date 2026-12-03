@@ -71,6 +71,7 @@ namespace CheonMyeong
             damageMultiplier = damageMult;
             _contactTimer = 0f;
             _flashTimer = 0f;
+            _knockLeft = 0f;
             _dying = false;
             _col.enabled = true;
             rb.simulated = true;
@@ -146,7 +147,27 @@ namespace CheonMyeong
                 rb.linearVelocity = Vector2.zero;
                 return;
             }
+            if (_knockLeft > 0f)
+            {
+                _knockLeft -= Time.fixedDeltaTime;
+                rb.linearVelocity = _knockVelocity;
+                return;
+            }
             rb.linearVelocity = DesiredVelocity(p);
+        }
+
+        Vector2 _knockVelocity;
+        float _knockLeft;
+        const float KnockSpeed = 10f;
+
+        /// <summary>from에서 멀어지는 쪽으로 distance만큼 밀려난다 (심여레 부채 바람 등)</summary>
+        public void Knockback(Vector2 from, float distance)
+        {
+            if (IsDying || distance <= 0f) return;
+            Vector2 d = (Vector2)transform.position - from;
+            if (d.sqrMagnitude < 0.0001f) d = UnityEngine.Random.insideUnitCircle;
+            _knockVelocity = d.normalized * KnockSpeed;
+            _knockLeft = distance / KnockSpeed;
         }
 
         /// <summary>이번 물리 프레임에 움직일 속도. 기본은 플레이어 쪽으로 곧장.</summary>

@@ -15,12 +15,25 @@ MonoBehaviour:
   displayName: "\uD558\uC601"
   maxHealth: 150
   moveSpeed: 5
+  attackStyle: 0
   attackPower: 20
   attacksPerSecond: 0.8
   attackRange: 2
   attackArcDegrees: 90
+  attackNearWidth: 0.8
+  singleTarget: 0
+  meleePierce: 0
   critChance: 0.05
   critMultiplier: 1.5
+  knockback: 0
+  projectileCount: 1
+  projectileSpeed: 8
+  autoTargets: 0
+  homingDegreesPerSecond: 0
+  projectilePierce: 0
+  projectileSpinDegreesPerSecond: 0
+  projectileRadius: 0.3
+  projectileScale: 1
   atkFrameCount: 9
   hitFrame: 7
   pickupRadius: 0.55

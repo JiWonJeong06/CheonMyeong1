@@ -11,6 +11,8 @@ namespace CheonMyeong
     {
         [Header("사거리 고리")]
         [SerializeField] bool showRange = true;
+        [Tooltip("사거리가 이보다 길면 고리를 그리지 않는다 (원거리 캐릭터는 화면보다 커서)")]
+        [SerializeField, Min(0.5f)] float maxRingRadius = 4f;
         [SerializeField] Color rangeColor = new Color(1f, 1f, 1f, 0.25f);
 
         [Header("노리는 원귀 표시")]
@@ -65,6 +67,14 @@ namespace CheonMyeong
             _slashRenderer.enabled = false;
         }
 
+        void Start()
+        {
+            // 고른 캐릭터의 이펙트 그림을 쓴다 (원거리는 투사체가 곧 공격 표시라 없음)
+            var player = GetComponent<Player>();
+            if (player != null && player.Character != null)
+                slashFrames = player.Character.effectFrames;
+        }
+
         void OnEnable()
         {
             if (_attack != null)
@@ -103,7 +113,7 @@ namespace CheonMyeong
         void UpdateRange()
         {
             float range = _attack.Range;
-            _rangeRenderer.enabled = showRange && range > 0f;
+            _rangeRenderer.enabled = showRange && range > 0f && range <= maxRingRadius;
             if (!_rangeRenderer.enabled)
                 return;
             if (!Mathf.Approximately(range, _rangeBuiltFor))
@@ -181,8 +191,20 @@ namespace CheonMyeong
             float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 180f; // 원본 앞쪽 = 왼쪽
             t.localPosition = (Vector3)(dir * (range * forwardOffset)) + new Vector3(0f, effectYOffset, 0f);
             t.localRotation = Quaternion.Euler(0f, 0f, angle);
-            float h = slashFrames[0].bounds.size.y;
-            float scale = h > 0.0001f ? range * 2f * sizeToRange / h : 1f;
+            var player = GetComponent<Player>();
+            bool thrust = player != null && player.Stats != null && player.Stats.attackStyle == AttackStyle.MeleeThrust;
+            float scale;
+            if (thrust)
+            {
+                // 찌르기 그림은 길고 가늘다 → 길이(가로)를 사거리에 맞추고 같은 배율
+                float w = slashFrames[0].bounds.size.x;
+                scale = w > 0.0001f ? range / w : 1f;
+            }
+            else
+            {
+                float h = slashFrames[0].bounds.size.y;
+                scale = h > 0.0001f ? range * 2f * sizeToRange / h : 1f;
+            }
             t.localScale = new Vector3(scale, scale, 1f);
             _slashRenderer.flipY = dir.x > 0f; // 오른쪽을 볼 때 위아래가 뒤집히지 않게
 

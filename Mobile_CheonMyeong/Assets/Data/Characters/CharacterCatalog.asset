@@ -15,6 +15,7 @@ MonoBehaviour:
   characters:
   - characterId: hayoung
     playable: 1
+    stats: {fileID: 11400000, guid: 9b851937c46c47b48ac7332c10bf671e, type: 2}
     displayName: "\uD558\uC601"
     weaponCaption: "\uC0AC\uC778\uAC80 \xB7 \uADFC\uC811 \xB7 \uB2E4\uC218"
     isUnlocked: 1
@@ -141,6 +142,8 @@ MonoBehaviour:
       selfEffect: "30\uCD08\uB9C8\uB2E4 \uC55E\uC73C\uB85C 3\uCE78 \uBED7\uB294 \uC77C\uC12C (\uD53C\uD574 300%)"
       allyEffect: "\uB3D9\uB8CC\uAC00 6\uCE78 \uC548\uC774\uBA74 \uCFE8\uD0C0\uC784 24\uCD08 \xB7 \uAC80\uAE30 \uC0C1\uD0DC\uBA74 \uC77C\uC12C \uAE38\uC774 8\uCE78"
   - characterId: hanjuwon
+    playable: 1
+    stats: {fileID: 11400000, guid: 227c24dc341b41349461c0b4ff8e0ac5, type: 2}
     displayName: "\uD55C\uC8FC\uC6D0"
     weaponCaption: "\uBD80\uC801 \xB7 \uC6D0\uAC70\uB9AC \xB7 2\uB9C8\uB9AC"
     isUnlocked: 0
@@ -250,6 +253,8 @@ MonoBehaviour:
       selfEffect: "25\uCD08\uB9C8\uB2E4 \uD654\uBA74 \uC548 \uC6D0\uADC0 10\uB9C8\uB9AC\uC5D0 \uBD80\uC801 (\uD53C\uD574 200%) \xB7 \uB9DE\uC740 \uC6D0\uADC0\uC5D0 \uC8FC\uC0AC \uB099\uC778"
       allyEffect: "\uB3D9\uB8CC\uAC00 6\uCE78 \uC548\uC774\uBA74 \uB3D9\uB8CC \uC8FC\uBCC0 \uC6D0\uADC0\uBD80\uD130 \uB9DE\uD798"
   - characterId: parkgyuhyeok
+    playable: 1
+    stats: {fileID: 11400000, guid: 72ccf7af871540aebe2687e68b1ee7b7, type: 2}
     displayName: "\uBC15\uADDC\uD601"
     weaponCaption: "\uC0BC\uC9C0\uCC3D \xB7 \uADFC\uC811 \xB7 \uB2E8\uC77C"
     isUnlocked: 0
@@ -370,6 +375,8 @@ MonoBehaviour:
       selfEffect: "30\uCD08\uB9C8\uB2E4 5\uCD08\uAC04 \uACF5\uACA9\uB825 +30% \xB7 \uC8FC\uBCC0 4\uCE78 \uC6D0\uADC0\uAC00 \uB098\uB97C \uB178\uB9BC"
       allyEffect: "\uADF8\uB3D9\uC548 \uB3D9\uB8CC \uBC1B\uB294 \uD53C\uD574 -20%"
   - characterId: leeara
+    playable: 1
+    stats: {fileID: 11400000, guid: 90e1c9f25596451daaf6a2760e9c4741, type: 2}
     displayName: "\uC774\uC544\uB77C"
     weaponCaption: "\uC2E0\uCE7C \xB7 \uC6D0\uAC70\uB9AC \xB7 \uB2E8\uC77C"
     isUnlocked: 0
@@ -476,6 +483,8 @@ MonoBehaviour:
       selfEffect: "20\uCD08\uB9C8\uB2E4 \uB2E4\uC74C 5\uBC88\uC758 \uACF5\uACA9\uC774 \uBC18\uB4DC\uC2DC \uCE58\uBA85\uD0C0"
       allyEffect: "\uBC1C\uB3D9 \uC911 6\uCE78 \uC548 \uB3D9\uB8CC \uCE58\uBA85\uD0C0 \uD655\uB960 +10%"
   - characterId: choihwanjo
+    playable: 1
+    stats: {fileID: 11400000, guid: a94f1db47ed04d3c864a8dd2d1cfbd88, type: 2}
     displayName: "\uCD5C\uD658\uC870"
     weaponCaption: "\uD65C \xB7 \uC6D0\uAC70\uB9AC \xB7 \uB2E8\uC77C"
     isUnlocked: 0
@@ -584,6 +593,8 @@ MonoBehaviour:
       selfEffect: "30\uCD08\uB9C8\uB2E4 \uD654\uBA74 \uB05D\uAE4C\uC9C0 \uAFF0\uB6AB\uB294 \uD654\uC0B4 (\uD53C\uD574 400%, \uAD00\uD1B5 \uBB34\uC81C\uD55C)"
       allyEffect: "\uD654\uC0B4\uC774 \uC9C0\uB098\uAC04 \uC6D0\uADC0, \uB3D9\uB8CC \uD53C\uD574 +15% (3\uCD08)"
   - characterId: sinjihyeon
+    playable: 1
+    stats: {fileID: 11400000, guid: 84d4d4f9a2b744d18d24c06d599455f1, type: 2}
     displayName: "\uC2E0\uC9C0\uD604"
     weaponCaption: "\uACE1\uB3C4 \xB7 \uADFC\uC811 \xB7 \uB2E4\uC218"
     isUnlocked: 0
@@ -712,6 +723,8 @@ MonoBehaviour:
       selfEffect: "20\uCD08\uB9C8\uB2E4 \uC55E\uC73C\uB85C 4\uCE78 \uBC00\uACE0 \uB098\uAC00\uBA70 \uBCB0 (\uD53C\uD574 200%, 1\uCE78 \uBC00\uCE68)"
       allyEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 3\uCD08\uAC04 \uB3D9\uB8CC \uBC1B\uB294 \uD53C\uD574 -20%"
   - characterId: imhun
+    playable: 1
+    stats: {fileID: 11400000, guid: e80a95ebfd2c4530b35bcb6496a80378, type: 2}
     displayName: "\uC784\uD6C8"
     weaponCaption: "\uCC3D \xB7 \uADFC\uC811 \xB7 \uB2E8\uC77C"
     isUnlocked: 0
@@ -841,6 +854,8 @@ MonoBehaviour:
       selfEffect: "\uB3D9\uB8CC \uCCB4\uB825 30% \uC774\uD558\uBA74 \uB3D9\uB8CC \uC606\uC73C\uB85C \uC21C\uAC04\uC774\uB3D9, \uC8FC\uBCC0 3\uCE78 \uBC00\uCCD0\uB0C4 (40\uCD08\uB9C8\uB2E4)"
       allyEffect: "\uC774\uB3D9 \uC9C1\uD6C4 \uB3D9\uB8CC 2\uCD08 \uBB34\uC801"
   - characterId: simyeore
+    playable: 1
+    stats: {fileID: 11400000, guid: 05be3fc1037f47bab2d0e9ccd273061b, type: 2}
     displayName: "\uC2EC\uC5EC\uB808"
     weaponCaption: "\uBD80\uCC44 \xB7 \uC6D0\uAC70\uB9AC \xB7 \uB2E4\uC218 \xB7 \uB109\uBC31"
     isUnlocked: 0

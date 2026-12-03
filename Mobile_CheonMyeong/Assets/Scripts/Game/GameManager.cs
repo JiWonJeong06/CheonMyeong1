@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace CheonMyeong
@@ -46,6 +47,9 @@ namespace CheonMyeong
         [SerializeField] GameHud hud;
         [SerializeField] LevelUpPanel levelUpPanel;
         [SerializeField] ResultPanel resultPanel;
+        [SerializeField] PausePanel pausePanel;
+        [Tooltip("HUD 오른쪽 위 일시정지 버튼")]
+        [SerializeField] UnityEngine.UI.Button pauseButton;
         [Tooltip("원귀·영혼을 모아 둘 부모 (Hierarchy 정리용)")]
         [SerializeField] Transform spawnRoot;
         [Tooltip("원귀가 나타날 자리가 건물·나무와 겹치는지 볼 반지름 (유닛)")]
@@ -70,8 +74,11 @@ namespace CheonMyeong
         Boss _boss;
         float _coinSlowCap = 0.5f;
         bool _finalNext;
+        bool _paused;
+        bool _leaving;
 
         public Phase CurrentPhase => _phase;
+        public bool IsPaused => _paused;
         public int WaveNumber => _waveIndex + 1;
         public int WaveCount => waveConfig.waves.Length;
         public float PhaseTimeLeft => _phaseTimer;
@@ -129,12 +136,21 @@ namespace CheonMyeong
                 resultPanel.RetryClicked += Retry;
                 resultPanel.LobbyClicked += GoLobby;
             }
+            if (pausePanel != null)
+            {
+                pausePanel.ResumeClicked += Resume;
+                pausePanel.RetryClicked += () => QuitRun(true);
+                pausePanel.LobbyClicked += () => QuitRun(false);
+            }
+            if (pauseButton != null)
+                pauseButton.onClick.AddListener(Pause);
             SetPhase(Phase.Preparation, waveConfig.preparationSeconds);
         }
 
         void OnDestroy()
         {
             Time.timeScale = 1f;
+            AudioListener.pause = false;
             Hittable.RealmActive = false;
             if (Instance == this)
                 Instance = null;
@@ -142,6 +158,15 @@ namespace CheonMyeong
 
         void Update()
         {
+            // 안드로이드 뒤로 가기 = Escape 키: 일시정지 창을 열고 닫는다
+            var kb = Keyboard.current;
+            if (kb != null && kb.escapeKey.wasPressedThisFrame)
+            {
+                if (_paused) Resume();
+                else Pause();
+            }
+            if (_paused)
+                return;
             switch (_phase)
             {
                 case Phase.Preparation:
@@ -628,19 +653,65 @@ namespace CheonMyeong
             Time.timeScale = 1f;
         }
 
+        // ───── 일시정지 ─────
+
+        /// <summary>앱이 뒤로 가거나(홈·전화) 화면을 잃으면 자동으로 멈춘다</summary>
+        void OnApplicationPause(bool paused)
+        {
+            if (paused) Pause();
+        }
+
+        void OnApplicationFocus(bool focus)
+        {
+            if (!focus) Pause();
+        }
+
+        /// <summary>일시정지 창을 연다. 레벨업 고르는 중·결과 창에서는 열지 않는다.</summary>
+        public void Pause()
+        {
+            if (_paused || _leaving || _phase == Phase.LevelUp || _phase == Phase.Result || pausePanel == null)
+                return;
+            _paused = true;
+            Time.timeScale = 0f;
+            AudioListener.pause = true;
+            pausePanel.Show(RunCoins);
+        }
+
+        public void Resume()
+        {
+            if (!_paused || _leaving)
+                return;
+            _paused = false;
+            pausePanel.Hide();
+            AudioListener.pause = false;
+            Time.timeScale = 1f;
+        }
+
+        /// <summary>판을 포기한다 (다시 하기 / 로비로). 쓰러졌을 때처럼 이번 판에 주운 엽전은 받는다.</summary>
+        void QuitRun(bool retry)
+        {
+            if (_leaving || _phase == Phase.Result)
+                return;
+            _leaving = true;
+            SaveData.Current.AddYeopjeon(RunCoins);
+            AudioListener.pause = false;
+            if (retry) Retry();
+            else GoLobby();
+        }
+
         // ───── 개발자 키 (DevCheats) ─────
 
         /// <summary>F2: 지금 단계를 바로 끝낸다 (웨이브 → 징, 보스 단계는 시간 끝과 같음)</summary>
         public void DebugEndPhase()
         {
-            if (_phase == Phase.LevelUp || _phase == Phase.Result) return;
+            if (_phase == Phase.LevelUp || _phase == Phase.Result || _paused) return;
             _phaseTimer = 0f;
         }
 
         /// <summary>F5 / F10: 그 웨이브부터 시작 (남은 원귀·보스는 원한 없이 정리)</summary>
         public void DebugSkipToWave(int waveNumber)
         {
-            if (_phase == Phase.LevelUp || _phase == Phase.Result) return;
+            if (_phase == Phase.LevelUp || _phase == Phase.Result || _paused) return;
             ClearForSkip();
             StartWave(Mathf.Clamp(waveNumber - 1, 0, waveConfig.waves.Length - 1));
         }
@@ -648,7 +719,7 @@ namespace CheonMyeong
         /// <summary>F11: 최종전으로</summary>
         public void DebugSkipToFinal()
         {
-            if (_phase == Phase.LevelUp || _phase == Phase.Result) return;
+            if (_phase == Phase.LevelUp || _phase == Phase.Result || _paused) return;
             ClearForSkip();
             _waveIndex = waveConfig.waves.Length - 1;
             _finalNext = true;
@@ -667,7 +738,7 @@ namespace CheonMyeong
         /// <summary>F6: 즉시 레벨업 n번</summary>
         public void DebugLevelUp(int n)
         {
-            if (_phase == Phase.Result || n <= 0) return;
+            if (_phase == Phase.Result || _paused || n <= 0) return;
             Exp = 0;
             Level += n;
             _pendingLevelUps += n;

@@ -53,6 +53,8 @@ namespace CheonMyeong
         [SerializeField] TMP_Text levelText;
         [SerializeField] TMP_Text grudgeText;
         [SerializeField] TMP_Text coinText;
+        [Tooltip("고른 캐릭터 초상화")]
+        [SerializeField] Image portraitImage;
         [SerializeField] Fill health = new Fill();
         [SerializeField] Fill exp = new Fill();
 
@@ -74,6 +76,7 @@ namespace CheonMyeong
         [SerializeField] BossFrame kidFrame;
 
         Boss _shownBoss;
+        bool _portraitSet;
 
         public void Refresh(GameManager gm)
         {
@@ -101,6 +104,11 @@ namespace CheonMyeong
             if (coinText != null) coinText.text = $"{gm.RunCoins}";
 
             var p = Player.Instance;
+            if (!_portraitSet && p != null && portraitImage != null)
+            {
+                _portraitSet = true;
+                if (p.Character != null && p.Character.portrait != null) portraitImage.sprite = p.Character.portrait;
+            }
             if (p != null) health.Set(p.Health / Mathf.Max(1f, p.MaxHealth));
             exp.Set((float)gm.Exp / Mathf.Max(1, gm.ExpToNext));
             RefreshGrudge(gm);

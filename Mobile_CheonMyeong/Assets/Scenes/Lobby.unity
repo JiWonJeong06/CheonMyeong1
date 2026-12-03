@@ -1473,6 +1473,7 @@ GameObject:
   - component: {fileID: 820000045}
   - component: {fileID: 820000046}
   - component: {fileID: 820000047}
+  - component: {fileID: 900000301}
   m_Layer: 0
   m_Name: Avatar
   m_TagString: Untagged
@@ -1846,6 +1847,8 @@ MonoBehaviour:
   avatar: {fileID: 820000046}
   avatarAnimator: {fileID: 820000045}
   avatarRenderer: {fileID: 820000044}
+  avatarFrames: {fileID: 900000301}
+  portraitImage: {fileID: 840000011}
   joystick: {fileID: 820000060}
   moveSpeed: 5
   walkArea:
@@ -20215,3 +20218,17 @@ MonoBehaviour:
   m_isRichText: 1
   m_isOrthographic: 1
   m_margin: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &900000301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 820000042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10a5fe38d1ba3d4448cbe0a13af3594e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.CharacterFrames
+  target: {fileID: 820000044}
+  idleSpeedScale: 0.6

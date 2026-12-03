@@ -14,6 +14,10 @@ namespace CheonMyeong
         [SerializeField] Rigidbody2D avatar;
         [SerializeField] Animator avatarAnimator;
         [SerializeField] SpriteRenderer avatarRenderer;
+        [Tooltip("고른 캐릭터 그림으로 걷게 한다 (있으면 Animator 대신)")]
+        [SerializeField] CharacterFrames avatarFrames;
+        [Tooltip("위쪽 초상화")]
+        [SerializeField] Image portraitImage;
         [SerializeField] FloatingJoystick joystick;
         [SerializeField, Min(0.1f)] float moveSpeed = 5f;
         [Tooltip("캐릭터가 다닐 수 있는 범위 (월드)")]
@@ -39,6 +43,7 @@ namespace CheonMyeong
         [SerializeField] GameObject storyStorageScreen;
 
         static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
+        string _shownCharacter;
 
         LobbyBuilding _near;
         Vector2 _input;
@@ -66,7 +71,9 @@ namespace CheonMyeong
         void Update()
         {
             _input = !ScreenOpen && joystick != null ? joystick.Direction : Vector2.zero;
-            if (avatarAnimator != null) avatarAnimator.SetBool(IsMovingHash, _input.sqrMagnitude > 0.0001f);
+            bool moving = _input.sqrMagnitude > 0.0001f;
+            if (avatarFrames != null && _shownCharacter != null) avatarFrames.SetMoving(moving);
+            else if (avatarAnimator != null) avatarAnimator.SetBool(IsMovingHash, moving);
             if (avatarRenderer != null && Mathf.Abs(_input.x) > 0.01f) avatarRenderer.flipX = _input.x > 0f; // 그림은 왼쪽을 봄
 
             // 가장 가까운 건물
@@ -115,11 +122,16 @@ namespace CheonMyeong
         void RefreshTop()
         {
             var save = SaveData.Current;
-            if (yeopjeonText != null) yeopjeonText.text = $"엽전 {save.yeopjeon}";
-            if (characterText != null)
+            if (yeopjeonText != null) yeopjeonText.text = $"{save.yeopjeon}";
+            var c = catalog != null ? catalog.Selected : null;
+            if (characterText != null) characterText.text = c != null ? c.displayName : save.selectedCharacter;
+            if (c == null || c.characterId == _shownCharacter) return;
+            _shownCharacter = c.characterId;
+            if (portraitImage != null && c.portrait != null) portraitImage.sprite = c.portrait;
+            if (avatarFrames != null)
             {
-                var c = catalog != null ? catalog.FindById(save.selectedCharacter) : null;
-                characterText.text = c != null ? c.displayName : save.selectedCharacter;
+                avatarFrames.SetCharacter(c);
+                if (avatarAnimator != null) avatarAnimator.enabled = false;
             }
         }
 
