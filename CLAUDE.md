@@ -134,6 +134,7 @@
   - 포기(다시 하기·로비로)해도 이번 판에 주운 엽전은 받는다 (쓰러졌을 때와 같음, 클리어 보너스는 없음).
   - 자동 정지: 앱을 나가거나(홈·전화) 화면을 잃으면 창이 열린다. 안드로이드 뒤로 가기(Escape)로 창을 열고 닫는다. 레벨업 고르는 중·결과 창에서는 열지 않는다.
   - 소리 설정은 save.json의 `bgmOn`·`sfxOn`에 저장. 아직 게임에 소리를 내는 코드가 없어서, 소리를 넣을 때 이 값을 따르게 한다.
+- 2026-12-03: 앱 아이콘 = 하영 초상화(Portrait-Sheet_0) + 한지색 배경 #F3E8CB (사용자 선택). `Assets/Art/Icon/AppIcon/`: AppIcon_Background·AppIcon_Foreground(적응형 아이콘 두 겹, 432px, 얼굴 ×4 = 256px로 안전 영역 안) + AppIcon(일반·둥근 아이콘). Player Settings Android 아이콘 18칸에 모두 넣었다. Play 스토어용 512px 아이콘은 나중에 따로.
 - 2026-12-02: 작업 방식은 지금처럼 Claude가 파일을 직접 고친다. Unity와 Claude Code를 잇는 MCP 연결 도구는 지금 쓰지 않는다 (나중에 다시 검토할 수 있음). Unity는 켜 둬도 되지만, ProjectSettings를 고칠 때는 먼저 꺼 달라고 한다. 열린 씬을 고치면 사용자에게 Unity에서 Reload를 누르라고 알린다.
 
 ## 3. 사용자 요구 (원문)
