@@ -221,8 +221,8 @@ namespace CheonMyeong
         {
             var s = owner.Stats;
             float dmg = owner.AttackPower * ratio;
-            bool crit = Random.value < s.critChance;
-            if (crit) dmg *= s.critMultiplier;
+            bool crit = Random.value < owner.CritChance;
+            if (crit) dmg *= owner.CritMultiplier;
             var passive = owner.Passive;
             if (passive != null) dmg *= passive.DamageMultiplier(h);
             h.TakeDamage(dmg);

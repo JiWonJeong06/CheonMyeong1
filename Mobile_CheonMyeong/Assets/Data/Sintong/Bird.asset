@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 148b7b03de26467188bc25c1fef87541, type: 3}
+  m_Name: Bird
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.SintongData
+  displayName: "\uC19F\uB300 \uC0C8"
+  icon: {fileID: -9101743858571923290, guid: 9994af95a0d3ff64ca2221cc7032b722, type: 3}
+  levelDescriptions:
+  - "\uC19F\uB300 \uC0C8\uAC00 \uB530\uB77C\uB2E4\uB2C8\uBA70 1.2\uCD08\uB9C8\uB2E4 \uAE43\uD138\uC744 \uC3DC\uB2E4. \uACF5\uACA9\uB825\uC758 35%"
+  - "1.0\uCD08\uB9C8\uB2E4 \uC3E8"
+  - "\uAE43\uD138 \uD53C\uD574 45%"
+  - "\uC0C8 2\uB9C8\uB9AC"
+  - "0.8\uCD08\uB9C8\uB2E4 \uC3E8"
+  - "\uBD09\uD669: \uAE43\uD138 5\uAC08\uB798, \uD53C\uD574 60%"
+  kind: 0
+  ownerCharacterId: 
+  stat: 0
+  perLevel: 0
+  statMaxLevel: 5
+  behavior: 3
+  usesProjectileCount: 0
+  levels:
+  - cooldown: 0
+    damage: 0.35
+    count: 1
+    radius: 0
+    duration: 0
+    interval: 1.2
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 0
+    damage: 0.35
+    count: 1
+    radius: 0
+    duration: 0
+    interval: 1.0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 0
+    damage: 0.45
+    count: 1
+    radius: 0
+    duration: 0
+    interval: 1.0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 0
+    damage: 0.45
+    count: 2
+    radius: 0
+    duration: 0
+    interval: 1.0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 0
+    damage: 0.45
+    count: 2
+    radius: 0
+    duration: 0
+    interval: 0.8
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 0
+    damage: 0.6
+    count: 2
+    radius: 0
+    duration: 0
+    interval: 0.8
+    subCount: 5
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  range: 6
+  speed: 9
+  hitRadius: 0.3
+  spriteScale: 1
+  sprite: {fileID: -4829977050213278274, guid: a36422786d6e4833881ae26467e81d96, type: 3}
+  sprite2: {fileID: -2311165465637060032, guid: a36422786d6e4833881ae26467e81d96, type: 3}
+  burstSprite: {fileID: 0}

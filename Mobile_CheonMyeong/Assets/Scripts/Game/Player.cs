@@ -53,24 +53,29 @@ namespace CheonMyeong
         public HeroStatValues Base { get; private set; }
         /// <summary>고유 패시브 (없으면 null)</summary>
         public PlayerPassive Passive { get; private set; }
+        /// <summary>판 안에서 고른 신통력 (없으면 null)</summary>
+        public PlayerSintong Sintong { get; private set; }
         public float Radius => _col != null ? _col.radius * Mathf.Abs(transform.lossyScale.x) : 0.5f;
-        public float MaxHealth => Base.maxHealth;
+        public float MaxHealth => Base.maxHealth * (1f + S(SintongStat.MaxHealth));
         public float Health { get; private set; }
         public bool IsDead { get; private set; }
 
-        // 레벨업으로 붙는 보너스 (0.1 = +10%)
-        public float AttackPowerBonus { get; private set; }
-        public float AttackSpeedBonus { get; private set; }
-        public float MoveSpeedBonus { get; private set; }
+        /// <summary>스탯 신통력 합 (없으면 0)</summary>
+        float S(SintongStat s) => Sintong != null ? Sintong.Stat(s) : 0f;
 
         /// <summary>보스전 동안 주운 엽전 때문에 느려진 비율 (0~1). 보스가 정한다.</summary>
         public float CoinSlow { get; set; }
 
-        public float AttackPower => Base.attackPower * (1f + AttackPowerBonus);
-        public float AttacksPerSecond => Base.attacksPerSecond * (1f + AttackSpeedBonus);
-        /// <summary>영혼을 줍는 거리 (심여레 패시브 포함)</summary>
-        public float PickupRadius => stats.pickupRadius * (Passive != null ? Passive.PickupMultiplier : 1f);
-        public float MoveSpeed => stats.moveSpeed * (1f + MoveSpeedBonus) * (1f - Mathf.Clamp01(CoinSlow)) * (1f - _dustSlow);
+        public float AttackPower => Base.attackPower * (1f + S(SintongStat.AttackPower));
+        /// <summary>초당 기본 공격 수 (공격 속도 신통력은 기본 공격에만)</summary>
+        public float AttacksPerSecond => Base.attacksPerSecond * (1f + S(SintongStat.AttackSpeed));
+        /// <summary>영혼을 줍는 거리 (심여레 패시브 · 줍는 거리 신통력 포함)</summary>
+        public float PickupRadius => stats.pickupRadius * (Passive != null ? Passive.PickupMultiplier : 1f) * (1f + S(SintongStat.PickupRange));
+        public float CritChance => Mathf.Clamp01(stats.critChance + S(SintongStat.CritChance));
+        public float CritMultiplier => stats.critMultiplier + S(SintongStat.CritDamage);
+        /// <summary>영혼 획득량 배율</summary>
+        public float SoulGainMultiplier => 1f + S(SintongStat.SoulGain);
+        public float MoveSpeed => stats.moveSpeed * (1f + S(SintongStat.MoveSpeed)) * (1f - Mathf.Clamp01(CoinSlow)) * (1f - _dustSlow);
 
         /// <summary>제압 중 (이동·공격 불가)</summary>
         public bool IsSuppressed => _suppressLeft > 0f || HeldBy != null;
@@ -110,6 +115,7 @@ namespace CheonMyeong
             int level = catalog != null && Character != null ? catalog.LevelOf(Character) : 1;
             Base = HeroStatValues.Compute(stats, catalog != null ? catalog.growth : null, level);
             Passive = GetComponent<PlayerPassive>();
+            Sintong = GetComponent<PlayerSintong>();
             if (Passive != null)
                 Passive.Setup(this, catalog != null && catalog.growth != null ? catalog.growth.PassiveStage(level) : 1);
             Health = MaxHealth;
@@ -215,7 +221,7 @@ namespace CheonMyeong
         bool UsesFrames => frames != null && Character != null;
 
         /// <summary>방어력 (받는 피해 × 100 / (100 + 방어력))</summary>
-        public float Defense => Mathf.Max(0f, Base.defense + (Passive != null ? Passive.DefenseBonus : 0f));
+        public float Defense => Mathf.Max(0f, Base.defense + S(SintongStat.Defense) + (Passive != null ? Passive.DefenseBonus : 0f));
 
         /// <param name="ignoreInvulnerable">독처럼 무적 시간을 무시하는 피해</param>
         /// <param name="ignoreDefense">지금 체력의 % 피해처럼 방어력을 무시하는 피해 (억쇠 엽전)</param>
@@ -341,14 +347,5 @@ namespace CheonMyeong
             HasConfine = false;
         }
 
-        public void ApplyLevelUp(LevelUpOption option)
-        {
-            switch (option.stat)
-            {
-                case LevelUpStat.AttackPower: AttackPowerBonus += option.amount; break;
-                case LevelUpStat.AttackSpeed: AttackSpeedBonus += option.amount; break;
-                case LevelUpStat.MoveSpeed: MoveSpeedBonus += option.amount; break;
-            }
-        }
     }
 }

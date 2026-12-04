@@ -7,8 +7,8 @@ using UnityEngine.UI;
 namespace CheonMyeong
 {
     /// <summary>
-    /// 레벨업 선택 창. 세로로 긴 부적 카드(가로로 나란히)를 눌러 선택지 하나를 고른다. 버튼 수만큼 선택지를 보여 준다.
-    /// 카드: 아이콘 / 이름 / 설명 / 단계 글(신통력 단계 자리, 임시 카드에는 숨김).
+    /// 레벨업 선택 창. 세로로 긴 부적 카드(가로로 나란히)를 눌러 신통력 하나를 고른다. 리롤 없음.
+    /// 카드: 아이콘 / 이름 / 설명(다음 단계) / 단계 글(새로 얻음 · Lv.n → n+1 · 각성). 아래 글: 지금 칸 현황.
     /// </summary>
     public class LevelUpPanel : MonoBehaviour
     {
@@ -16,12 +16,19 @@ namespace CheonMyeong
         [SerializeField] Button[] optionButtons;
         [SerializeField] TMP_Text[] optionLabels;
         [SerializeField] TMP_Text[] optionDescriptions;
-        [Tooltip("신통력 단계 (Lv.1 → 2) 자리. 임시 카드에서는 숨긴다")]
+        [Tooltip("신통력 단계 (새로 얻음 · Lv.1 → 2 · 각성)")]
         [SerializeField] TMP_Text[] optionLevels;
+        [SerializeField] Image[] optionIcons;
+        [Tooltip("카드 위아래 띠 (각성 카드는 금색)")]
+        [SerializeField] Image[] optionBands;
+        [SerializeField] Color bandColor = new Color(0.71f, 0.17f, 0.23f, 1f);
+        [SerializeField] Color awakenBandColor = new Color(0.95f, 0.75f, 0.25f, 1f);
+        [Tooltip("아래 안내 (칸 현황)")]
+        [SerializeField] TMP_Text noteText;
 
-        readonly List<LevelUpOption> _shown = new List<LevelUpOption>();
+        readonly List<SintongChoice> _shown = new List<SintongChoice>();
 
-        public event Action<LevelUpOption> Chosen;
+        public event Action<SintongChoice> Chosen;
 
         void Awake()
         {
@@ -33,7 +40,7 @@ namespace CheonMyeong
             gameObject.SetActive(false);
         }
 
-        public void Show(int level, IReadOnlyList<LevelUpOption> options)
+        public void Show(int level, IReadOnlyList<SintongChoice> options, string note)
         {
             _shown.Clear();
             _shown.AddRange(options);
@@ -44,13 +51,27 @@ namespace CheonMyeong
                 bool has = i < _shown.Count;
                 optionButtons[i].gameObject.SetActive(has);
                 if (!has) continue;
+                var c = _shown[i];
+                var d = c.data;
                 if (i < optionLabels.Length && optionLabels[i] != null)
-                    optionLabels[i].text = _shown[i].label;
+                    optionLabels[i].text = c.IsAwakening ? d.displayName + " 각성" : d.displayName;
                 if (optionDescriptions != null && i < optionDescriptions.Length && optionDescriptions[i] != null)
-                    optionDescriptions[i].text = _shown[i].description;
+                    optionDescriptions[i].text = d.Description(c.toLevel);
                 if (optionLevels != null && i < optionLevels.Length && optionLevels[i] != null)
-                    optionLevels[i].gameObject.SetActive(false);
+                {
+                    optionLevels[i].gameObject.SetActive(true);
+                    optionLevels[i].text = c.IsNew ? "새로 얻음" : c.IsAwakening ? "각성!" : $"Lv.{c.fromLevel} → {c.toLevel}";
+                }
+                if (optionIcons != null && i < optionIcons.Length && optionIcons[i] != null)
+                {
+                    optionIcons[i].sprite = d.icon;
+                    optionIcons[i].enabled = d.icon != null;
+                }
+                if (optionBands != null)
+                    for (int b = i * 2; b < i * 2 + 2 && b < optionBands.Length; b++)
+                        if (optionBands[b] != null) optionBands[b].color = c.IsAwakening ? awakenBandColor : bandColor;
             }
+            if (noteText != null) noteText.text = note;
             gameObject.SetActive(true);
         }
 

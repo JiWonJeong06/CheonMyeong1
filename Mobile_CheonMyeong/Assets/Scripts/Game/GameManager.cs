@@ -21,9 +21,7 @@ namespace CheonMyeong
         [SerializeField] Coin coinPrefab;
         [Tooltip("원귀가 떨구는 엽전 그림")]
         [SerializeField] Sprite dropCoinSprite;
-        [Tooltip("레벨업 때 보여 줄 선택지 (임시)")]
-        [SerializeField] LevelUpOption[] levelUpOptions;
-        [Tooltip("한 번에 보여 줄 선택지 수")]
+        [Tooltip("레벨업 때 보여 줄 신통력 카드 수 (목록은 Player의 PlayerSintong)")]
         [SerializeField, Min(1)] int optionsPerLevelUp = 3;
 
         [Header("보스")]
@@ -66,7 +64,10 @@ namespace CheonMyeong
         readonly Stack<Soul> _soulPool = new Stack<Soul>();
         readonly List<Soul> _activeSouls = new List<Soul>();
         readonly Stack<Coin> _coinPool = new Stack<Coin>();
-        readonly List<LevelUpOption> _choiceBuffer = new List<LevelUpOption>();
+        readonly List<SintongChoice> _choiceBuffer = new List<SintongChoice>();
+        float _expCarry;
+        [Tooltip("칸이 다 차서 레벨업 대신 회복할 때 글자 색")]
+        [SerializeField] Color healTextColor = new Color(0.5f, 1f, 0.55f, 1f);
         readonly Collider2D[] _overlap = new Collider2D[4];
 
         Phase _phase;
@@ -645,7 +646,7 @@ namespace CheonMyeong
         void OnSoulCollected(Soul s)
         {
             Sound.Play(Sfx.Soul, PickupPitch());
-            AddExp(s.Exp);
+            AddExp(SoulExp(s.Exp));
             SoulCollected?.Invoke();
             s.gameObject.SetActive(false);
             _activeSouls.Remove(s);
@@ -700,6 +701,16 @@ namespace CheonMyeong
             return Mathf.Max(1, Mathf.RoundToInt(raw));
         }
 
+        /// <summary>영혼 획득량 신통력을 반영한 경험치 (소수는 모아 둠)</summary>
+        int SoulExp(int baseExp)
+        {
+            float mult = Player.Instance != null ? Player.Instance.SoulGainMultiplier : 1f;
+            float g = baseExp * mult + _expCarry;
+            int n = Mathf.FloorToInt(g);
+            _expCarry = g - n;
+            return n;
+        }
+
         void AddExp(int amount)
         {
             if (_phase == Phase.Result)
@@ -717,44 +728,51 @@ namespace CheonMyeong
 
         void OpenLevelUp()
         {
-            if (levelUpPanel == null || levelUpOptions == null || levelUpOptions.Length == 0)
+            Player player = Player.Instance;
+            PlayerSintong sintong = player != null ? player.Sintong : null;
+            if (levelUpPanel == null || sintong == null)
             {
                 _pendingLevelUps = 0;
                 return;
             }
+            // 칸이 다 차고 고를 카드가 없으면 체력을 조금 회복하고 넘어간다
+            while (_pendingLevelUps > 0)
+            {
+                sintong.BuildChoices(optionsPerLevelUp, _choiceBuffer);
+                if (_choiceBuffer.Count > 0) break;
+                _pendingLevelUps--;
+                float heal = player.MaxHealth * (sintong.Catalog != null ? sintong.Catalog.fullHealRatio : 0.1f);
+                player.Heal(heal);
+                HitFeedback.ShowText(player.transform.position, $"+{Mathf.RoundToInt(heal)}", healTextColor);
+                Sound.Play(Sfx.BellRise);
+            }
+            if (_pendingLevelUps <= 0)
+                return;
             _phaseBeforeLevelUp = _phase;
             _phase = Phase.LevelUp;
             Time.timeScale = 0f;
-
-            _choiceBuffer.Clear();
-            _choiceBuffer.AddRange(levelUpOptions);
-            for (int i = 0; i < _choiceBuffer.Count; i++)
-            {
-                int j = Random.Range(i, _choiceBuffer.Count);
-                (_choiceBuffer[i], _choiceBuffer[j]) = (_choiceBuffer[j], _choiceBuffer[i]);
-            }
-            int count = Mathf.Min(optionsPerLevelUp, _choiceBuffer.Count);
-            _choiceBuffer.RemoveRange(count, _choiceBuffer.Count - count);
-            levelUpPanel.Show(Level, _choiceBuffer);
+            int count = _choiceBuffer.Count;
+            levelUpPanel.Show(Level, _choiceBuffer, sintong.Summary);
             SoundManager.SetMuffled("levelup", true);
             Sound.Play(Sfx.BellRise);
             Sound.Repeat(Sfx.PaperFlip, count, 0.12f);
         }
 
-        void OnLevelUpChosen(LevelUpOption option)
+        void OnLevelUpChosen(SintongChoice choice)
         {
             if (_phase != Phase.LevelUp)
                 return;
-            if (Player.Instance != null && option != null)
-                Player.Instance.ApplyLevelUp(option);
+            if (Player.Instance != null && Player.Instance.Sintong != null)
+                Player.Instance.Sintong.Apply(choice);
             Sound.Play(Sfx.PaperFlip);
             Sound.Play(Sfx.PaperBurn, 1f, 0.6f);
             _pendingLevelUps--;
+            _phase = _phaseBeforeLevelUp;
             if (_pendingLevelUps > 0)
             {
-                _phase = _phaseBeforeLevelUp;
                 OpenLevelUp();
-                return;
+                if (_phase == Phase.LevelUp)
+                    return;
             }
             levelUpPanel.Hide();
             SoundManager.SetMuffled("levelup", false);

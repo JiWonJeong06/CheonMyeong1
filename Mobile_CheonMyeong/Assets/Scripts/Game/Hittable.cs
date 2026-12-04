@@ -37,6 +37,16 @@ namespace CheonMyeong
         /// <summary>표시용 색 (한주원 낙인 등). on = false면 원래 색으로.</summary>
         public virtual void SetTint(bool on, Color tint) { }
 
+        /// <summary>보스는 기절·묶기·멈춤 대신 같은 시간 동안 이만큼 느려진다 (SintongCatalog에서 정함)</summary>
+        public static float BossControlSlow = 0.3f;
+
+        /// <summary>기절: 움직이지도 공격하지도 못함</summary>
+        public virtual void Stun(float seconds) { }
+        /// <summary>묶기·멈춤: 움직이지 못함</summary>
+        public virtual void Root(float seconds) { }
+        /// <summary>느려짐: 이동 속도 -ratio (여러 개면 센 것)</summary>
+        public virtual void Slow(float ratio, float seconds) { }
+
         /// <summary>지금 맞을 수 있는지</summary>
         public bool CanBeHit => !IsDying && (!RealmActive || InRealm);
 

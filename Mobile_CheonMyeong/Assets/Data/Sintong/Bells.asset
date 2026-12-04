@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 148b7b03de26467188bc25c1fef87541, type: 3}
+  m_Name: Bells
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.SintongData
+  displayName: "\uC624\uBC29 \uBC29\uC6B8"
+  icon: {fileID: -433307629796242932, guid: 9994af95a0d3ff64ca2221cc7032b722, type: 3}
+  levelDescriptions:
+  - "\uBC29\uC6B8 2\uAC1C\uAC00 4\uCD08 \uB3D9\uC548 \uB458\uB808\uB97C \uB3C8\uB2E4. \uB2FF\uC73C\uBA74 \uACF5\uACA9\uB825\uC758 30%"
+  - "\uBC29\uC6B8 3\uAC1C"
+  - "\uD53C\uD574 40%"
+  - "\uBC29\uC6B8 4\uAC1C"
+  - "\uBC29\uC6B8 5\uAC1C, \uD53C\uD574 50%"
+  - "\uBC29\uC6B8 \uC18C\uB9AC: \uC0AC\uB77C\uC9C0\uC9C0 \uC54A\uACE0 \uACC4\uC18D \uB3CC\uACE0, \uB2FF\uC73C\uBA74 0.5\uCD08 \uAE30\uC808"
+  kind: 0
+  ownerCharacterId: 
+  stat: 0
+  perLevel: 0
+  statMaxLevel: 5
+  behavior: 2
+  usesProjectileCount: 0
+  levels:
+  - cooldown: 3
+    damage: 0.3
+    count: 2
+    radius: 1.5
+    duration: 4
+    interval: 0.5
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 3
+    damage: 0.3
+    count: 3
+    radius: 1.5
+    duration: 4
+    interval: 0.5
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 3
+    damage: 0.4
+    count: 3
+    radius: 1.5
+    duration: 4
+    interval: 0.5
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 3
+    damage: 0.4
+    count: 4
+    radius: 1.5
+    duration: 4
+    interval: 0.5
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 3
+    damage: 0.5
+    count: 5
+    radius: 1.5
+    duration: 4
+    interval: 0.5
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 3
+    damage: 0.5
+    count: 5
+    radius: 1.5
+    duration: 4
+    interval: 0.5
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0.5
+    slow: 0
+  range: 5
+  speed: 180
+  hitRadius: 0.35
+  spriteScale: 1
+  sprite: {fileID: -4951035573500637683, guid: a36422786d6e4833881ae26467e81d96, type: 3}
+  sprite2: {fileID: 0}
+  burstSprite: {fileID: 0}

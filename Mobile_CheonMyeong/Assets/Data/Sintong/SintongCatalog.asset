@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8a5d46e619445ceabf40584357d951b, type: 3}
+  m_Name: SintongCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.SintongCatalog
+  all:
+  - {fileID: 11400000, guid: 6c2ab8a92ed948329f07967b0805b605, type: 2}
+  - {fileID: 11400000, guid: 2d8a7cbfeb1e48efbf4bde1b9b4983ee, type: 2}
+  - {fileID: 11400000, guid: eefbca2f2cac40579459e2631d2c4360, type: 2}
+  - {fileID: 11400000, guid: 727d82006bbb4bd081ff0278aa8bc0ff, type: 2}
+  - {fileID: 11400000, guid: 0bdbc2544b044231a076c21e78a13137, type: 2}
+  - {fileID: 11400000, guid: 9358642c5a0f46ee9256f1cbf88ded87, type: 2}
+  - {fileID: 11400000, guid: 3431df9dff1f465ebf292ccf8994ce9a, type: 2}
+  - {fileID: 11400000, guid: bd620c2122514dafb21efd6616f4d4df, type: 2}
+  - {fileID: 11400000, guid: ba6cd4ffe1a54e63880ccb5eaaee6e94, type: 2}
+  - {fileID: 11400000, guid: b945d1fd66c246608b92fed059ac9367, type: 2}
+  - {fileID: 11400000, guid: 434fbb37b68646059da430d4ce9ad7af, type: 2}
+  - {fileID: 11400000, guid: a7fc356d851047148372a64cd90136c8, type: 2}
+  - {fileID: 11400000, guid: 2777c8749f334c37ac0eabb3104b0a04, type: 2}
+  - {fileID: 11400000, guid: d64d9b8718c849aca4a2c78c37f7cdd9, type: 2}
+  - {fileID: 11400000, guid: 6635fb7ec3ba486b9120f9b1a07ca034, type: 2}
+  - {fileID: 11400000, guid: 90d74ff94a0445998e9f63c75df9c4fa, type: 2}
+  - {fileID: 11400000, guid: 40d28541645f4620af80f61bffff8669, type: 2}
+  - {fileID: 11400000, guid: 53ee6a8758994554bccd7c476ea3f070, type: 2}
+  - {fileID: 11400000, guid: e9ce9b596deb4ebca817e234797dac45, type: 2}
+  - {fileID: 11400000, guid: 20e64580567a4255b538b045fe8f604a, type: 2}
+  - {fileID: 11400000, guid: 0d38e3a08cf043149939617557e620b9, type: 2}
+  - {fileID: 11400000, guid: 0950df05713745bda23842ac301d7b12, type: 2}
+  - {fileID: 11400000, guid: 1c11eda98b6f4f7896c859982f937b70, type: 2}
+  attackSlots: 6
+  statSlots: 6
+  fullHealRatio: 0.1
+  bossControlSlow: 0.3

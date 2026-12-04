@@ -110,7 +110,7 @@ namespace CheonMyeong
 
         void FixedUpdate()
         {
-            rb.linearVelocity = _dying ? Vector2.zero : _velocity;
+            rb.linearVelocity = _dying ? Vector2.zero : _velocity * (1f - (Time.time < _slowUntil ? _slowRatio : 0f));
             if (MapArea.Instance != null && !MapArea.Instance.Contains(rb.position))
                 rb.position = MapArea.Instance.ClampInside(rb.position);
             if (_inRealm)
@@ -143,6 +143,17 @@ namespace CheonMyeong
         }
 
         public override float HealthRatio => MaxHealth > 0f ? Mathf.Clamp01(Health / MaxHealth) : 0f;
+
+        // 보스는 기절·묶기가 걸리지 않고 잠깐 느려지기만 한다
+        float _slowUntil, _slowRatio;
+        public override void Stun(float seconds) { Slow(BossControlSlow, seconds); }
+        public override void Root(float seconds) { Slow(BossControlSlow, seconds); }
+        public override void Slow(float ratio, float seconds)
+        {
+            if (ratio <= 0f || seconds <= 0f) return;
+            if (Time.time >= _slowUntil || ratio >= _slowRatio) _slowRatio = Mathf.Clamp01(ratio);
+            _slowUntil = Mathf.Max(_slowUntil, Time.time + seconds);
+        }
 
         public override void SetTint(bool on, Color tint)
         {

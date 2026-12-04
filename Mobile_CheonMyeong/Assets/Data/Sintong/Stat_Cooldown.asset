@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 148b7b03de26467188bc25c1fef87541, type: 3}
+  m_Name: Stat_Cooldown
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.SintongData
+  displayName: "\uC7AC\uC0AC\uC6A9 \uB300\uAE30 \uAC10\uC18C"
+  icon: {fileID: -670582034780674663, guid: 9994af95a0d3ff64ca2221cc7032b722, type: 3}
+  levelDescriptions:
+  - "\uACF5\uACA9 \uC2E0\uD1B5\uB825 \uC7AC\uC0AC\uC6A9 \uB300\uAE30 -5% (\uD569\uACC4)"
+  - "\uACF5\uACA9 \uC2E0\uD1B5\uB825 \uC7AC\uC0AC\uC6A9 \uB300\uAE30 -10% (\uD569\uACC4)"
+  - "\uACF5\uACA9 \uC2E0\uD1B5\uB825 \uC7AC\uC0AC\uC6A9 \uB300\uAE30 -15% (\uD569\uACC4)"
+  - "\uACF5\uACA9 \uC2E0\uD1B5\uB825 \uC7AC\uC0AC\uC6A9 \uB300\uAE30 -20% (\uD569\uACC4)"
+  - "\uACF5\uACA9 \uC2E0\uD1B5\uB825 \uC7AC\uC0AC\uC6A9 \uB300\uAE30 -25% (\uD569\uACC4)"
+  kind: 1
+  ownerCharacterId: 
+  stat: 10
+  perLevel: 0.05
+  statMaxLevel: 5
+  behavior: 0
+  usesProjectileCount: 0
+  levels: []
+  range: 5
+  speed: 8
+  hitRadius: 0.35
+  spriteScale: 1
+  sprite: {fileID: 0}
+  sprite2: {fileID: 0}
+  burstSprite: {fileID: 0}

@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 148b7b03de26467188bc25c1fef87541, type: 3}
+  m_Name: Jegi
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.SintongData
+  displayName: "\uC81C\uAE30"
+  icon: {fileID: 7434339470995831080, guid: 9994af95a0d3ff64ca2221cc7032b722, type: 3}
+  levelDescriptions:
+  - "\uC81C\uAE30\uAC00 3\uCD08 \uB3D9\uC548 \uCD5C\uB300 6\uBC88 \uD295\uAE34\uB2E4. \uB2FF\uC73C\uBA74 \uACF5\uACA9\uB825\uC758 50%"
+  - "\uC81C\uAE30 +1\uAC1C"
+  - "\uCD5C\uB300 9\uBC88 \uD295\uAE40"
+  - "\uC81C\uAE30 +1\uAC1C"
+  - "\uD53C\uD574 70%"
+  - "\uC81C\uAE30\uC655: \uD295\uAE38 \uB54C\uB9C8\uB2E4 \uD3ED\uBC1C 40% (\uBC18\uC9C0\uB984 0.8)"
+  kind: 0
+  ownerCharacterId: 
+  stat: 0
+  perLevel: 0
+  statMaxLevel: 5
+  behavior: 8
+  usesProjectileCount: 1
+  levels:
+  - cooldown: 4
+    damage: 0.5
+    count: 1
+    radius: 0
+    duration: 3
+    interval: 0
+    subCount: 6
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 4
+    damage: 0.5
+    count: 2
+    radius: 0
+    duration: 3
+    interval: 0
+    subCount: 6
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 4
+    damage: 0.5
+    count: 2
+    radius: 0
+    duration: 3
+    interval: 0
+    subCount: 9
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 4
+    damage: 0.5
+    count: 3
+    radius: 0
+    duration: 3
+    interval: 0
+    subCount: 9
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 4
+    damage: 0.7
+    count: 3
+    radius: 0
+    duration: 3
+    interval: 0
+    subCount: 9
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+  - cooldown: 4
+    damage: 0.7
+    count: 3
+    radius: 0
+    duration: 3
+    interval: 0
+    subCount: 9
+    bonusDamage: 0.4
+    bonusRadius: 0.8
+    control: 0
+    slow: 0
+  range: 6
+  speed: 6
+  hitRadius: 0.35
+  spriteScale: 1
+  sprite: {fileID: -8974716395950295370, guid: a36422786d6e4833881ae26467e81d96, type: 3}
+  sprite2: {fileID: 0}
+  burstSprite: {fileID: 8744901005619618943, guid: a36422786d6e4833881ae26467e81d96, type: 3}

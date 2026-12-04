@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 148b7b03de26467188bc25c1fef87541, type: 3}
+  m_Name: Stat_SoulGain
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.SintongData
+  displayName: "\uC601\uD63C \uD68D\uB4DD\uB7C9"
+  icon: {fileID: -7680671915173169783, guid: 9994af95a0d3ff64ca2221cc7032b722, type: 3}
+  levelDescriptions:
+  - "\uC601\uD63C \uACBD\uD5D8\uCE58 +8% (\uD569\uACC4)"
+  - "\uC601\uD63C \uACBD\uD5D8\uCE58 +16% (\uD569\uACC4)"
+  - "\uC601\uD63C \uACBD\uD5D8\uCE58 +24% (\uD569\uACC4)"
+  - "\uC601\uD63C \uACBD\uD5D8\uCE58 +32% (\uD569\uACC4)"
+  - "\uC601\uD63C \uACBD\uD5D8\uCE58 +40% (\uD569\uACC4)"
+  kind: 1
+  ownerCharacterId: 
+  stat: 9
+  perLevel: 0.08
+  statMaxLevel: 5
+  behavior: 0
+  usesProjectileCount: 0
+  levels: []
+  range: 5
+  speed: 8
+  hitRadius: 0.35
+  spriteScale: 1
+  sprite: {fileID: 0}
+  sprite2: {fileID: 0}
+  burstSprite: {fileID: 0}

@@ -28,6 +28,7 @@ namespace CheonMyeong
         CircleCollider2D _col;
         float _health;
         float _maxHealth = 1f;
+        float _stunUntil, _rootUntil, _slowUntil, _slowRatio;
         protected float damageMultiplier = 1f;
         float _contactTimer;
         float _deathTimer;
@@ -80,6 +81,8 @@ namespace CheonMyeong
             _health = stats.maxHealth * healthMultiplier;
             _maxHealth = Mathf.Max(1f, _health);
             ResetPassiveMarks();
+            _stunUntil = _rootUntil = _slowUntil = 0f;
+            _slowRatio = 0f;
             damageMultiplier = damageMult;
             _contactTimer = 0f;
             _flashTimer = 0f;
@@ -116,6 +119,8 @@ namespace CheonMyeong
             UpdateFlash();
             if (Frozen)
                 return;
+            if (IsStunned)
+                return; // 기절: 스킬·몸 닿기도 멈춤
 
             Player p = Player.Instance;
             if (p == null || p.IsDead)
@@ -167,7 +172,12 @@ namespace CheonMyeong
                 rb.linearVelocity = _knockVelocity;
                 return;
             }
-            rb.linearVelocity = DesiredVelocity(p);
+            if (IsStunned || Time.time < _rootUntil)
+            {
+                rb.linearVelocity = Vector2.zero;
+                return;
+            }
+            rb.linearVelocity = DesiredVelocity(p) * (1f - SlowNow);
             // 물·맵 테두리를 통과하므로 맵 밖으로는 범위로 막는다
             if (MapArea.Instance != null && !MapArea.Instance.Contains(rb.position))
                 rb.position = MapArea.Instance.ClampInside(rb.position);
@@ -208,6 +218,26 @@ namespace CheonMyeong
         }
 
         public override float HealthRatio => Mathf.Clamp01(_health / _maxHealth);
+
+        protected bool IsStunned => Time.time < _stunUntil;
+        float SlowNow => Time.time < _slowUntil ? _slowRatio : 0f;
+
+        public override void Stun(float seconds)
+        {
+            if (!_dying && seconds > 0f) _stunUntil = Mathf.Max(_stunUntil, Time.time + seconds);
+        }
+
+        public override void Root(float seconds)
+        {
+            if (!_dying && seconds > 0f) _rootUntil = Mathf.Max(_rootUntil, Time.time + seconds);
+        }
+
+        public override void Slow(float ratio, float seconds)
+        {
+            if (_dying || ratio <= 0f || seconds <= 0f) return;
+            if (Time.time >= _slowUntil || ratio >= _slowRatio) _slowRatio = Mathf.Clamp01(ratio);
+            _slowUntil = Mathf.Max(_slowUntil, Time.time + seconds);
+        }
 
         public override void SetTint(bool on, Color tint)
         {

@@ -145,9 +145,35 @@ namespace CheonMyeong
             if (Mathf.Approximately(Time.timeScale, slow)) Time.timeScale = 1f;
         }
 
+        /// <summary>머리 위에 글자를 잠깐 띄운다 (회복 등)</summary>
+        public static void ShowText(Vector2 at, string text, Color color)
+        {
+            var f = Instance;
+            if (f == null || f.font == null) return;
+            var t = f.TakeNumber();
+            t.text = text;
+            t.fontSize = f.numberSize;
+            t.color = color;
+            Vector3 p = new Vector3(at.x, at.y + f.numberHeight, 0f);
+            t.transform.position = p;
+            f.StartCoroutine(f.NumberRoutine(t, p, f.numberPop, 1f));
+        }
+
         void ShowNumber(Vector2 at, float damage, bool crit)
         {
             if (font == null) return;
+            TextMeshPro t = TakeNumber();
+            int n = Mathf.Max(1, Mathf.RoundToInt(damage));
+            t.text = crit ? n + "!" : n.ToString();
+            t.fontSize = crit ? critNumberSize : numberSize;
+            t.color = crit ? critNumberColor : numberColor;
+            Vector3 p = new Vector3(at.x + Random.Range(-0.15f, 0.15f), at.y + numberHeight, 0f);
+            t.transform.position = p;
+            StartCoroutine(NumberRoutine(t, p, crit ? critNumberPop : numberPop, crit ? 1.4f : 1f));
+        }
+
+        TextMeshPro TakeNumber()
+        {
             TextMeshPro t = null;
             while (_pool.Count > 0 && t == null) t = _pool.Pop();
             if (t == null)
@@ -168,13 +194,7 @@ namespace CheonMyeong
                 t.sortingOrder = numberSortingOrder;
             }
             t.gameObject.SetActive(true);
-            int n = Mathf.Max(1, Mathf.RoundToInt(damage));
-            t.text = crit ? n + "!" : n.ToString();
-            t.fontSize = crit ? critNumberSize : numberSize;
-            t.color = crit ? critNumberColor : numberColor;
-            Vector3 p = new Vector3(at.x + Random.Range(-0.15f, 0.15f), at.y + numberHeight, 0f);
-            t.transform.position = p;
-            StartCoroutine(NumberRoutine(t, p, crit ? critNumberPop : numberPop, crit ? 1.4f : 1f));
+            return t;
         }
 
         IEnumerator NumberRoutine(TextMeshPro t, Vector3 start, float pop, float rise)

@@ -885,6 +885,7 @@ GameObject:
   - component: {fileID: 800000116}
   - component: {fileID: 900000201}
   - component: {fileID: 900000601}
+  - component: {fileID: 900000602}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1149,10 +1150,6 @@ MonoBehaviour:
   soulPrefab: {fileID: 2004, guid: c28f9f2aa12c4f68a0aa87080f608b7f, type: 3}
   coinPrefab: {fileID: 3004, guid: 9e3b5074593b4b4d8e318b29203ee965, type: 3}
   dropCoinSprite: {fileID: 1558044085, guid: 6808df36642d23a4c81413ca109fabc3, type: 3}
-  levelUpOptions:
-  - {fileID: 11400000, guid: 879dcf2a38a546dc83b3e9d3ccc923ed, type: 2}
-  - {fileID: 11400000, guid: 32c0b41a787a49769d60a34df8afb7ab, type: 2}
-  - {fileID: 11400000, guid: aa78f7c065a64625a763e86a8f3d873b, type: 2}
   optionsPerLevelUp: 3
   midBossPrefab: {fileID: 5005, guid: 7e242f866a684ea59c3650ca1d7dbeaf, type: 3}
   finalBossPrefab: {fileID: 5005, guid: 4d80d72fb5c74cddafa2e344cde59edd, type: 3}
@@ -4540,6 +4537,14 @@ MonoBehaviour:
   - {fileID: 880000178}
   - {fileID: 880000207}
   - {fileID: 880000236}
+  optionIcons:
+  - {fileID: 880000166}
+  - {fileID: 880000195}
+  - {fileID: 880000224}
+  optionBands: []
+  bandColor: {r: 0.71, g: 0.17, b: 0.23, a: 1}
+  awakenBandColor: {r: 0.95, g: 0.75, b: 0.25, a: 1}
+  noteText: {fileID: 880000240}
 --- !u!1 &880000146
 GameObject:
   m_ObjectHideFlags: 0
@@ -6708,7 +6713,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC2E0\uD1B5\uB825\u00B7\uC99D\uAC15\uC740 \uAC1C\uD3B8 \uB4A4 \uC774 \uC790\uB9AC\uC5D0 \uB4E4\uC5B4\uAC10"
+  m_text: "공격 0/6 · 스탯 0/6"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1ac8abf8c08c48889c9ee525bf527c29, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 1ac8abf8c08c48889c9ee525bf527c29, type: 2}
@@ -11721,3 +11726,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.PlayerPassive
   markTint: {r: 1, g: 0.55, b: 0.55, a: 1}
+--- !u!114 &900000602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800000108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3897c2f1de15425aa653395a78e4862e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.PlayerSintong
+  catalog: {fileID: 11400000, guid: f37ad4c9369d42069beb77767d214006, type: 2}
