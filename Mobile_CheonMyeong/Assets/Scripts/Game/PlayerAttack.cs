@@ -33,7 +33,7 @@ namespace CheonMyeong
 
         /// <summary>지금 노리는 대상 (없으면 null)</summary>
         public Hittable CurrentTarget { get; private set; }
-        public float Range => _player != null && _player.Stats != null ? _player.Stats.attackRange : 0f;
+        public float Range => _player != null ? _player.AttackRange : 0f;
         public Vector2 AimDirection { get; private set; } = Vector2.left;
         public bool HasAim => CurrentTarget != null || _hitTimer >= 0f;
         bool Ranged => _player.Stats.IsRanged;
@@ -66,7 +66,7 @@ namespace CheonMyeong
             if (animator != null && animator.enabled)
                 animator.SetFloat(AttackSpeedHash, attackClip != null ? attackClip.length / interval : 1f);
 
-            Hittable target = Hittable.FindBest(Center, s.attackRange, Ranged);
+            Hittable target = Hittable.FindBest(Center, _player.AttackRange, Ranged);
             CurrentTarget = target;
             if (_hitTimer >= 0f)
             {
@@ -108,7 +108,7 @@ namespace CheonMyeong
         void Resolve()
         {
             var s = _player.Stats;
-            Hittable now = Hittable.FindBest(Center, s.attackRange, Ranged);
+            Hittable now = Hittable.FindBest(Center, _player.AttackRange, Ranged);
             if (now != null) _attackDir = DirTo(now);
             AimDirection = _attackDir;
             if (_player.Character != null) SoundManager.PlayClip(_player.Character.attackSound);
@@ -127,7 +127,7 @@ namespace CheonMyeong
             var s = _player.Stats;
             Vector2 center = Center;
             float halfArc = s.attackArcDegrees * 0.5f;
-            Slashed?.Invoke(_attackDir, s.attackRange);
+            Slashed?.Invoke(_attackDir, _player.AttackRange);
             var list = Hittable.All;
             for (int i = list.Count - 1; i >= 0; i--)
             {
@@ -136,7 +136,7 @@ namespace CheonMyeong
                 if (e == null || !e.CanBeHit) continue;
                 Vector2 to = (Vector2)e.transform.position - center;
                 float dist = to.magnitude;
-                if (dist > s.attackRange + e.Radius) continue;
+                if (dist > _player.AttackRange + e.Radius) continue;
                 if (s.attackArcDegrees < 360f && dist > 0.001f && Vector2.Angle(_attackDir, to) > halfArc) continue;
                 ApplyHit(_player, e, center);
             }
@@ -147,14 +147,14 @@ namespace CheonMyeong
         {
             var s = _player.Stats;
             Vector2 center = Center;
-            Slashed?.Invoke(_attackDir, s.attackRange);
+            Slashed?.Invoke(_attackDir, _player.AttackRange);
             _candidates.Clear();
             foreach (var e in Hittable.All)
             {
                 if (e == null || !e.CanBeHit) continue;
                 Vector2 to = (Vector2)e.transform.position - center;
                 float along = Vector2.Dot(to, _attackDir);
-                if (along < -e.Radius || along > s.attackRange + e.Radius) continue;
+                if (along < -e.Radius || along > _player.AttackRange + e.Radius) continue;
                 float side = Mathf.Abs(to.x * _attackDir.y - to.y * _attackDir.x);
                 if (side > s.attackNearWidth * 0.5f + e.Radius) continue;
                 _candidates.Add(e);
@@ -177,7 +177,7 @@ namespace CheonMyeong
             if (s.autoTargets > 0)
             {
                 // 투사체마다 다른 적을 노린다 (강한 적부터)
-                CollectTargets(s.autoTargets, s.attackRange);
+                CollectTargets(s.autoTargets, _player.AttackRange);
                 for (int i = 0; i < count; i++)
                 {
                     Hittable t = _candidates.Count > 0 ? _candidates[i % _candidates.Count] : aim;
@@ -231,6 +231,7 @@ namespace CheonMyeong
                 e.Knockback(from, s.knockback);
             HitFeedback.OnPlayerHit(h, from, dmg, crit);
             if (passive != null) passive.AfterHit(h);
+            if (owner.Sinnaerim != null) owner.Sinnaerim.OnHit(h);
         }
 
         void OnDrawGizmosSelected()
@@ -238,7 +239,7 @@ namespace CheonMyeong
             if (_player == null) _player = GetComponent<Player>();
             if (_player == null || _player.Stats == null) return;
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(Center, _player.Stats.attackRange);
+            Gizmos.DrawWireSphere(Center, _player.AttackRange);
         }
     }
 }

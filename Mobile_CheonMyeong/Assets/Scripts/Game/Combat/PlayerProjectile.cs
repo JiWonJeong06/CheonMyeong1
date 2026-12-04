@@ -15,6 +15,8 @@ namespace CheonMyeong
         Vector2 _dir;
         float _speed, _travelLeft, _radius, _homing, _spin, _angle;
         int _pierceLeft;
+        int _bounceLeft;
+        float _bounceRange;
         float _ratio = 1f;
         bool _basic = true;
         Hittable _target;
@@ -27,7 +29,10 @@ namespace CheonMyeong
             var s = owner.Stats;
             var p = Take(owner, sprite, from, dir, s.projectileScale);
             p._speed = s.projectileSpeed;
-            p._travelLeft = s.attackRange + 1f;
+            p._travelLeft = owner.AttackRange + 1f;
+            var bounce = owner.Sinnaerim != null ? owner.Sinnaerim.BasicBounce : null; // 이아라 신내림
+            p._bounceLeft = bounce != null ? Mathf.Max(0, bounce.count) : 0;
+            p._bounceRange = bounce != null ? bounce.range : 0f;
             p._radius = s.projectileRadius;
             p._homing = s.homingDegreesPerSecond;
             p._spin = s.projectileSpinDegreesPerSecond;
@@ -53,6 +58,7 @@ namespace CheonMyeong
             p._target = null;
             p._ratio = ratio;
             p._basic = false;
+            p._bounceLeft = 0;
             p.ApplyRotation();
         }
 
@@ -103,12 +109,38 @@ namespace CheonMyeong
                 if (h == null || !h.CanBeHit || h.HiddenFromRanged || _hit.Contains(h)) continue;
                 float r = _radius + h.Radius;
                 if (((Vector2)h.transform.position - (Vector2)transform.position).sqrMagnitude > r * r) continue;
+                // 최환조 신내림: 꿰뚫을 때마다 피해 + (기본 공격만)
+                float ramp = _basic && _owner.Sinnaerim != null ? _owner.Sinnaerim.PierceRamp * _hit.Count : 0f;
                 _hit.Add(h);
-                PlayerAttack.ApplyHit(_owner, h, transform.position, _ratio, _basic);
+                PlayerAttack.ApplyHit(_owner, h, transform.position, _ratio * (1f + ramp), _basic);
+                if (_bounceLeft > 0 && Bounce()) return;  // 이아라 신내림: 다른 원귀로 튕김
                 if (_pierceLeft < 0) continue;            // -1: 끝까지 꿰뚫음
                 if (_pierceLeft-- <= 0) { End(); return; }
             }
             if (_travelLeft <= 0f) End();
+        }
+
+        /// <summary>가까운 다른 원귀로 방향을 바꾼다 (없으면 false)</summary>
+        bool Bounce()
+        {
+            Hittable next = null;
+            float best = float.MaxValue;
+            Vector2 at = transform.position;
+            var list = Hittable.All;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var h = list[i];
+                if (h == null || !h.CanBeHit || h.HiddenFromRanged || _hit.Contains(h)) continue;
+                float r = _bounceRange + h.Radius;
+                float sq = ((Vector2)h.transform.position - at).sqrMagnitude;
+                if (sq <= r * r && sq < best) { best = sq; next = h; }
+            }
+            if (next == null) return false;
+            _bounceLeft--;
+            _dir = ((Vector2)next.transform.position - at).normalized;
+            _target = next;
+            _travelLeft = _bounceRange + 1f;
+            return true;
         }
 
         void ApplyRotation()

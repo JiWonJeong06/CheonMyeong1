@@ -123,6 +123,19 @@ namespace CheonMyeong
             }
         }
 
+        /// <summary>관문: 이 캐릭터의 전용 공격 신통력 중 아직 없는 것 count장 (순서대로)</summary>
+        public void BuildGateChoices(int count, List<SintongChoice> result)
+        {
+            result.Clear();
+            if (catalog == null || _attacks.Count >= catalog.attackSlots) return;
+            foreach (var d in catalog.all)
+            {
+                if (result.Count >= count) break;
+                if (d == null || d.kind != SintongKind.Attack || string.IsNullOrEmpty(d.ownerCharacterId) || !Allowed(d) || Find(d) != null) continue;
+                result.Add(new SintongChoice { data = d, fromLevel = 0, toLevel = 1 });
+            }
+        }
+
         public void Apply(SintongChoice c)
         {
             if (c.data == null) return;

@@ -886,6 +886,7 @@ GameObject:
   - component: {fileID: 900000201}
   - component: {fileID: 900000601}
   - component: {fileID: 900000602}
+  - component: {fileID: 900000603}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -11739,3 +11740,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.PlayerSintong
   catalog: {fileID: 11400000, guid: f37ad4c9369d42069beb77767d214006, type: 2}
+--- !u!114 &900000603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800000108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9829f44f20542b684eea5d26c4cbb63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.PlayerSinnaerim

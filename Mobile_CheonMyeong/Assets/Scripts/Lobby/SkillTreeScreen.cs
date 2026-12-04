@@ -6,7 +6,7 @@ namespace CheonMyeong
 {
     /// <summary>
     /// 신내림 (스킬트리): 캐릭터별 11칸을 엽전으로 연다. 규칙은 SinnaerimRules (PC와 같음).
-    /// 개편 예정이라 지금은 열기·저장만 하고 게임 효과는 없다.
+    /// 효과는 판 안에서 PlayerSinnaerim이 적용한다 (성장 개편 4단계).
     /// 영웅 화면에서 고른 영웅의 트리를 보여 준다 (캐릭터 탭·엽전 표시는 선택: 비워 두면 안 씀).
     /// 칸 그래프는 아래(기본)→위(각성)로, 위아래로 스크롤한다.
     /// </summary>
@@ -90,7 +90,7 @@ namespace CheonMyeong
                     characterTabLabels[i].text = (i == _char ? "<u>" : "") + catalog.characters[i].displayName + (i == _char ? "</u>" : "");
             }
             if (yeopjeonText != null) yeopjeonText.text = $"엽전 {save.yeopjeon}";
-            if (noticeText != null) noticeText.text = "신내림은 개편 예정이라 지금은 게임에 효과가 없습니다.";
+            if (noticeText != null) noticeText.text = "갈래(선봉·수호·유격)와 택1은 하나만 열 수 있습니다. 각성은 판 안에서 30초마다 저절로 나갑니다.";
 
             var c = Current;
             if (c == null) return;
@@ -111,15 +111,17 @@ namespace CheonMyeong
             var state = SinnaerimRules.StateOf(c.characterId, _node);
             var node = _node < c.sinnaerim.Length ? c.sinnaerim[_node] : null;
             string title = node != null ? node.nodeName : SinnaerimRules.SlotNames[_node];
-            string effect = $"나: {(node != null ? node.selfEffect : "-")}\n동료: {(node != null ? node.allyEffect : "-")}";
+            string effect = node != null ? node.selfEffect : "-";
+            // 이름이 칸 종류 이름과 같으면 (아직 무당식 이름이 없는 칸) 괄호를 붙이지 않는다
+            bool sameName = title == SinnaerimRules.SlotNames[_node];
             if (nodeNameText != null)
             {
-                nodeNameText.text = $"{title}  <size=10>({SinnaerimRules.SlotNames[_node]})</size>";
+                nodeNameText.text = sameName ? title : $"{title}  <size=10>({SinnaerimRules.SlotNames[_node]})</size>";
                 if (detailText != null) detailText.text = effect;
             }
             else if (detailText != null)
             {
-                detailText.text = $"<b>{title}</b>  <size=11>({SinnaerimRules.SlotNames[_node]})</size>\n" + effect;
+                detailText.text = (sameName ? $"<b>{title}</b>\n" : $"<b>{title}</b>  <size=11>({SinnaerimRules.SlotNames[_node]})</size>\n") + effect;
             }
             int cost = node != null ? node.cost : 0;
             string label;

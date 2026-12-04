@@ -95,7 +95,7 @@ namespace CheonMyeong
         public int Grudge { get; private set; }
         public int Kills { get; private set; }
         /// <summary>원귀를 처치했을 때 (고유 패시브가 씀)</summary>
-        public event System.Action EnemyKilled;
+        public event System.Action<Enemy> EnemyKilled;
         /// <summary>영혼을 주웠을 때 (고유 패시브가 씀)</summary>
         public event System.Action SoulCollected;
         /// <summary>이번 판에 주운 엽전</summary>
@@ -147,6 +147,27 @@ namespace CheonMyeong
             if (!_held) return;
             _held = false;
             Time.timeScale = 1f;
+            OpenGate();
+        }
+
+        // ───── 관문 (신내림): 판을 시작할 때 전용 신통력 카드 ─────
+        bool _gateChoosing;
+
+        void OpenGate()
+        {
+            var p = Player.Instance;
+            if (p == null || p.Sinnaerim == null || !p.Sinnaerim.GateOpen || p.Sintong == null || levelUpPanel == null) return;
+            int n = p.Sinnaerim.Config != null ? p.Sinnaerim.Config.gateCardCount : 2;
+            p.Sintong.BuildGateChoices(n, _choiceBuffer);
+            if (_choiceBuffer.Count == 0) return;
+            _gateChoosing = true;
+            _phaseBeforeLevelUp = _phase;
+            _phase = Phase.LevelUp;
+            Time.timeScale = 0f;
+            levelUpPanel.Show(Level, _choiceBuffer, "고른 신통력을 1단계로 들고 시작합니다", "관문 · 신통력을 고르세요");
+            SoundManager.SetMuffled("levelup", true);
+            Sound.Play(Sfx.BellRise);
+            Sound.Repeat(Sfx.PaperFlip, _choiceBuffer.Count, 0.12f);
         }
 
         void Start()
@@ -178,6 +199,8 @@ namespace CheonMyeong
                 _held = true;
                 Time.timeScale = 0f;
             }
+            else
+                OpenGate();
         }
 
         void OnDestroy()
@@ -414,7 +437,7 @@ namespace CheonMyeong
         void OnEnemyDied(Enemy e)
         {
             Kills++;
-            EnemyKilled?.Invoke();
+            EnemyKilled?.Invoke(e);
             Sound.Play(Sfx.Exorcise, e.TargetPriority > 0 ? 0.85f : 1f);
             if (e.Stats.expReward > 0)
                 SpawnSoul(e.transform.position, e.Stats.expReward);
@@ -766,6 +789,16 @@ namespace CheonMyeong
                 Player.Instance.Sintong.Apply(choice);
             Sound.Play(Sfx.PaperFlip);
             Sound.Play(Sfx.PaperBurn, 1f, 0.6f);
+            if (_gateChoosing)
+            {
+                _gateChoosing = false;
+                _phase = _phaseBeforeLevelUp;
+                if (_pendingLevelUps > 0) { OpenLevelUp(); if (_phase == Phase.LevelUp) return; }
+                levelUpPanel.Hide();
+                SoundManager.SetMuffled("levelup", false);
+                Time.timeScale = 1f;
+                return;
+            }
             _pendingLevelUps--;
             _phase = _phaseBeforeLevelUp;
             if (_pendingLevelUps > 0)

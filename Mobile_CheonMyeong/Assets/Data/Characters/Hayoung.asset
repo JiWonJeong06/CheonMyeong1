@@ -59,3 +59,59 @@ MonoBehaviour:
   passiveShotSpeed: 10
   passiveShotRadius: 0.5
   passiveShotScale: 0.7
+  sinBasic:
+    kind: 1
+    amount: 0.05
+    amount2: 0
+    chance: 0
+    radius: 0
+    range: 0
+    seconds: 0
+    interval: 0
+    count: 0
+    slow: 0
+    cooldown: 0
+    sprite: {fileID: 0}
+    spriteScale: 1
+  sinChoiceA:
+    kind: 5
+    amount: 0.08
+    amount2: 0
+    chance: 0
+    radius: 0
+    range: 0
+    seconds: 0
+    interval: 0
+    count: 0
+    slow: 0
+    cooldown: 0
+    sprite: {fileID: 0}
+    spriteScale: 1
+  sinChoiceB:
+    kind: 12
+    amount: 0.3
+    amount2: 0
+    chance: 0
+    radius: 0
+    range: 12
+    seconds: 0
+    interval: 0
+    count: 0
+    slow: 0
+    cooldown: 0
+    sprite: {fileID: 0}
+    spriteScale: 1
+  sinAwaken:
+    kind: 20
+    amount: 3.0
+    amount2: 0
+    chance: 0
+    radius: 0.6
+    range: 5
+    seconds: 1
+    interval: 0
+    count: 0
+    slow: 0.5
+    cooldown: 0
+    sprite: {fileID: 4266029267608003835, guid: 8ae2ade20b8e57347a401d20f490368f, type: 3}
+    spriteScale: 1.2

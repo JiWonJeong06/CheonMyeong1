@@ -92,7 +92,8 @@ namespace CheonMyeong
             get
             {
                 if (Kind != PassiveKind.LowHealthDefense || _player == null) return 0f;
-                return _player.Health <= _player.MaxHealth * Values.threshold ? Values.amount : 0f;
+                float th = Values.threshold + (Sin != null ? Sin.PassiveThresholdBonus : 0f); // 박규혁 신내림
+                return _player.Health <= _player.MaxHealth * th ? Values.amount : 0f;
             }
         }
 
@@ -109,7 +110,7 @@ namespace CheonMyeong
             switch (Kind)
             {
                 case PassiveKind.HighHealthBonus:
-                    return h.HealthRatio >= Values.threshold ? 1f + Values.amount : 1f;
+                    return h.HealthRatio >= Values.threshold ? 1f + Values.amount + (Sin != null ? Sin.PassiveDamageBonus : 0f) : 1f;
                 case PassiveKind.EliteBonus:
                     return h.TargetPriority > 0 ? 1f + Values.amount : 1f;
                 case PassiveKind.Mark:
@@ -125,7 +126,17 @@ namespace CheonMyeong
             h.passiveHits++;
             if (h.passiveHits < Mathf.Max(1, Values.count)) return;
             h.passiveHits = 0;
-            h.passiveMarkUntil = Time.time + Values.seconds;
+            ForceMark(h);
+        }
+
+        PlayerSinnaerim Sin => _player != null ? _player.Sinnaerim : null;
+
+        /// <summary>한주원: 바로 낙인을 건다 (신내림 각성). 신내림 택1 B면 시간이 길어진다.</summary>
+        public void ForceMark(Hittable h)
+        {
+            if (Kind != PassiveKind.Mark || h == null || h.IsDying) return;
+            var ext = Sin != null ? Sin.MarkExtend : null;
+            h.passiveMarkUntil = Time.time + Values.seconds + (ext != null ? ext.seconds : 0f);
             h.SetTint(true, markTint);
             if (!_marked.Contains(h)) _marked.Add(h);
         }
@@ -142,23 +153,35 @@ namespace CheonMyeong
             var s = _player.Stats;
             Sprite sprite = _player.Character != null ? _player.Character.passiveSprite : null;
             Vector2 from = _attack != null ? _attack.ShotOrigin : (Vector2)transform.position;
+            // 하영 신내림 택1 B: 칼바람 피해 +, 쏠 때 치명타가 뜨면 하나 더
+            var boost = Sin != null ? Sin.KalbaramBoost : null;
+            float ratio = Values.amount * (1f + (boost != null ? boost.amount : 0f));
             PlayerProjectile.LaunchShot(_player, sprite, from, dir, s.passiveShotSpeed, s.passiveShotRange,
-                                        s.passiveShotRadius, s.passiveShotScale, -1, Values.amount);
+                                        s.passiveShotRadius, s.passiveShotScale, -1, ratio);
+            if (boost != null && Random.value < _player.CritChance)
+            {
+                Vector2 d2 = Quaternion.Euler(0f, 0f, boost.range) * dir;
+                PlayerProjectile.LaunchShot(_player, sprite, from, d2, s.passiveShotSpeed, s.passiveShotRange,
+                                            s.passiveShotRadius, s.passiveShotScale, -1, ratio);
+            }
         }
 
         /// <summary>신지현: 원귀 N마리 처치마다 최대 체력의 %만큼 회복</summary>
-        void OnEnemyKilled()
+        void OnEnemyKilled(Enemy e)
         {
+            if (Sin != null) Sin.OnEnemyKilled(e);
             if (Kind != PassiveKind.KillHeal || _player == null) return;
             _killCount++;
             if (_killCount < Mathf.Max(1, Values.count)) return;
             _killCount = 0;
             _player.Heal(_player.MaxHealth * Values.amount);
+            if (Sin != null) Sin.OnPassiveHeal(); // 신지현 신내림
         }
 
         /// <summary>심여레: 영혼을 주울 때 최대 체력의 %만큼 회복</summary>
         void OnSoulCollected()
         {
+            if (Sin != null) Sin.OnSoulCollected();
             if (Kind != PassiveKind.SoulHeal || _player == null) return;
             _player.Heal(_player.MaxHealth * Values.amount2);
         }

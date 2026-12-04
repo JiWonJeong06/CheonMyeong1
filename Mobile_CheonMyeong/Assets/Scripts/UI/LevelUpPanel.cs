@@ -27,6 +27,9 @@ namespace CheonMyeong
         [SerializeField] TMP_Text noteText;
 
         readonly List<SintongChoice> _shown = new List<SintongChoice>();
+        // 씬에 놓인 카드 x 위치 (카드가 2장 · 1장일 때 가운데로 모으는 기준)
+        float[] _baseX;
+        float _centerX, _spacing;
 
         public event Action<SintongChoice> Chosen;
 
@@ -40,17 +43,18 @@ namespace CheonMyeong
             gameObject.SetActive(false);
         }
 
-        public void Show(int level, IReadOnlyList<SintongChoice> options, string note)
+        public void Show(int level, IReadOnlyList<SintongChoice> options, string note, string title = null)
         {
             _shown.Clear();
             _shown.AddRange(options);
             if (titleText != null)
-                titleText.text = "레벨업! 하나를 고르세요";
+                titleText.text = string.IsNullOrEmpty(title) ? "레벨업! 하나를 고르세요" : title;
             for (int i = 0; i < optionButtons.Length; i++)
             {
                 bool has = i < _shown.Count;
                 optionButtons[i].gameObject.SetActive(has);
                 if (!has) continue;
+                PlaceCard(i, Mathf.Min(_shown.Count, optionButtons.Length));
                 var c = _shown[i];
                 var d = c.data;
                 if (i < optionLabels.Length && optionLabels[i] != null)
@@ -73,6 +77,28 @@ namespace CheonMyeong
             }
             if (noteText != null) noteText.text = note;
             gameObject.SetActive(true);
+        }
+
+        /// <summary>보이는 카드 수에 맞춰 가운데 정렬 (간격은 씬에 놓인 카드 간격 그대로)</summary>
+        void PlaceCard(int i, int shownCount)
+        {
+            if (_baseX == null)
+            {
+                int n = optionButtons.Length;
+                _baseX = new float[n];
+                float sum = 0f;
+                for (int k = 0; k < n; k++)
+                {
+                    _baseX[k] = ((RectTransform)optionButtons[k].transform).anchoredPosition.x;
+                    sum += _baseX[k];
+                }
+                _centerX = n > 0 ? sum / n : 0f;
+                _spacing = n > 1 ? (_baseX[n - 1] - _baseX[0]) / (n - 1) : 0f;
+            }
+            var rt = (RectTransform)optionButtons[i].transform;
+            Vector2 pos = rt.anchoredPosition;
+            pos.x = _centerX + (i - (shownCount - 1) * 0.5f) * _spacing;
+            rt.anchoredPosition = pos;
         }
 
         public void Hide()

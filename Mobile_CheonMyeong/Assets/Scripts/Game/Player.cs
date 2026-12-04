@@ -57,8 +57,11 @@ namespace CheonMyeong
         public PlayerPassive Passive { get; private set; }
         /// <summary>판 안에서 고른 신통력 (없으면 null)</summary>
         public PlayerSintong Sintong { get; private set; }
+        /// <summary>로비에서 연 신내림 (없으면 null)</summary>
+        public PlayerSinnaerim Sinnaerim { get; private set; }
+        public CharacterCatalog Catalog => catalog;
         public float Radius => _col != null ? _col.radius * Mathf.Abs(transform.lossyScale.x) : 0.5f;
-        public float MaxHealth => Base.maxHealth * (1f + S(SintongStat.MaxHealth));
+        public float MaxHealth => Base.maxHealth * (1f + S(SintongStat.MaxHealth) + (Sinnaerim != null ? Sinnaerim.MaxHealthBonus : 0f));
         public float Health { get; private set; }
         public bool IsDead { get; private set; }
         /// <summary>신통력 돌진 중 (조이스틱 이동 멈춤)</summary>
@@ -74,16 +77,20 @@ namespace CheonMyeong
         /// <summary>보스전 동안 주운 엽전 때문에 느려진 비율 (0~1). 보스가 정한다.</summary>
         public float CoinSlow { get; set; }
 
-        public float AttackPower => Base.attackPower * (1f + S(SintongStat.AttackPower));
+        public float AttackPower => Base.attackPower * (1f + S(SintongStat.AttackPower) + (Sinnaerim != null ? Sinnaerim.AttackPowerBonus : 0f))
+                                    * (Sinnaerim != null ? Sinnaerim.AttackPowerStackMultiplier : 1f);
         /// <summary>초당 기본 공격 수 (공격 속도 신통력은 기본 공격에만)</summary>
-        public float AttacksPerSecond => Base.attacksPerSecond * (1f + S(SintongStat.AttackSpeed));
+        public float AttacksPerSecond => Base.attacksPerSecond * (1f + S(SintongStat.AttackSpeed) + (Sinnaerim != null ? Sinnaerim.AttackSpeedBonus : 0f));
+        /// <summary>기본 공격 사거리 (신내림 포함)</summary>
+        public float AttackRange => stats == null ? 0f
+            : (stats.attackRange + (Sinnaerim != null ? Sinnaerim.AttackRangeFlat : 0f)) * (1f + (Sinnaerim != null ? Sinnaerim.AttackRangePercent : 0f));
         /// <summary>영혼을 줍는 거리 (심여레 패시브 · 줍는 거리 신통력 포함)</summary>
         public float PickupRadius => stats.pickupRadius * (Passive != null ? Passive.PickupMultiplier : 1f) * (1f + S(SintongStat.PickupRange));
-        public float CritChance => Mathf.Clamp01(stats.critChance + S(SintongStat.CritChance));
-        public float CritMultiplier => stats.critMultiplier + S(SintongStat.CritDamage);
+        public float CritChance => Mathf.Clamp01(stats.critChance + S(SintongStat.CritChance) + (Sinnaerim != null ? Sinnaerim.CritChanceBonus : 0f));
+        public float CritMultiplier => stats.critMultiplier + S(SintongStat.CritDamage) + (Sinnaerim != null ? Sinnaerim.CritDamageBonus : 0f);
         /// <summary>영혼 획득량 배율</summary>
-        public float SoulGainMultiplier => 1f + S(SintongStat.SoulGain);
-        public float MoveSpeed => stats.moveSpeed * (1f + S(SintongStat.MoveSpeed)) * (1f - Mathf.Clamp01(CoinSlow)) * (1f - _dustSlow);
+        public float SoulGainMultiplier => 1f + S(SintongStat.SoulGain) + (Sinnaerim != null ? Sinnaerim.SoulGainBonus : 0f);
+        public float MoveSpeed => stats.moveSpeed * (1f + S(SintongStat.MoveSpeed) + (Sinnaerim != null ? Sinnaerim.MoveSpeedBonus : 0f)) * (1f - Mathf.Clamp01(CoinSlow)) * (1f - _dustSlow);
 
         /// <summary>제압 중 (이동·공격 불가)</summary>
         public bool IsSuppressed => _suppressLeft > 0f || HeldBy != null;
@@ -124,6 +131,9 @@ namespace CheonMyeong
             Base = HeroStatValues.Compute(stats, catalog != null ? catalog.growth : null, level);
             Passive = GetComponent<PlayerPassive>();
             Sintong = GetComponent<PlayerSintong>();
+            Sinnaerim = GetComponent<PlayerSinnaerim>();
+            if (Sinnaerim != null)
+                Sinnaerim.Setup(this, catalog != null ? catalog.sinnaerimConfig : null);
             if (Passive != null)
                 Passive.Setup(this, catalog != null && catalog.growth != null ? catalog.growth.PassiveStage(level) : 1);
             Health = MaxHealth;
@@ -255,7 +265,10 @@ namespace CheonMyeong
         bool UsesFrames => frames != null && Character != null;
 
         /// <summary>방어력 (받는 피해 × 100 / (100 + 방어력))</summary>
-        public float Defense => Mathf.Max(0f, Base.defense + S(SintongStat.Defense) + (Passive != null ? Passive.DefenseBonus : 0f));
+        public float Defense => Mathf.Max(0f, Base.defense + S(SintongStat.Defense) + (Passive != null ? Passive.DefenseBonus : 0f)
+                                             + (Sinnaerim != null ? Sinnaerim.DefenseBonus : 0f));
+        /// <summary>신내림 수호 2 보호막 (없으면 0)</summary>
+        public float Shield => Sinnaerim != null ? Sinnaerim.Shield : 0f;
 
         /// <param name="ignoreInvulnerable">독처럼 무적 시간을 무시하는 피해</param>
         /// <param name="ignoreDefense">지금 체력의 % 피해처럼 방어력을 무시하는 피해 (억쇠 엽전)</param>
@@ -267,6 +280,12 @@ namespace CheonMyeong
                 return;
             if (!ignoreDefense)
                 amount = amount * 100f / (100f + Defense);
+            if (Sinnaerim != null)
+            {
+                amount = Sinnaerim.AbsorbShield(amount);
+                if (!ignoreInvulnerable) Sinnaerim.OnDamaged(); // 독은 제외
+            }
+            if (amount <= 0f) { HealthChanged?.Invoke(); return; }
             Health = Mathf.Max(0f, Health - amount);
             if (!ignoreInvulnerable && hurtInvulnerableSeconds > 0f)
                 _invulnerableLeft = hurtInvulnerableSeconds;

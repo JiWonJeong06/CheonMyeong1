@@ -106,47 +106,36 @@ MonoBehaviour:
     - nodeName: "\uB0A0 \uC120 \uC0AC\uC778\uAC80"
       cost: 100
       selfEffect: "\uACF5\uACA9\uB825 +5%"
-      allyEffect: "\uCD5C\uB300 \uCCB4\uB825 +5%"
     - nodeName: "\uC55E\uC7A5\uC11C\uB294 \uCE7C"
       cost: 200
       selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +10%"
-      allyEffect: "\uB0B4 \uC8FC\uBCC0 3\uCE78 \uC6D0\uADC0\uB294 \uB098\uB97C \uBA3C\uC800 \uB178\uB9BC"
     - nodeName: "\uC55E\uC7A5\uC11C\uB294 \uCE7C 2"
       cost: 300
-      selfEffect: "\uD638\uC2E0\uBD80 +1\uD68C"
-      allyEffect: "\uB0B4\uAC00 \uB9DE\uC73C\uBA74 \uB3D9\uB8CC \uACF5\uACA9\uB825 +3% (3\uCD08)"
-    - nodeName: "\uACC1\uC744 \uC9C0\uD0A4\uB294 \uCE7C"
+      selfEffect: "\uBC29\uC5B4\uB825 +10"
+    - nodeName: "\uC9C0\uD0A4\uB294 \uCE7C"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uACF5\uACA9\uB825 +8%"
-      allyEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uB3D9\uB8CC \uBC1B\uB294 \uD53C\uD574 -5%"
-    - nodeName: "\uACC1\uC744 \uC9C0\uD0A4\uB294 \uCE7C 2"
+      selfEffect: "\uCD08\uB2F9 \uCCB4\uB825 \uC7AC\uC0DD (\uCD5C\uB300 \uCCB4\uB825\uC758 0.2%)"
+    - nodeName: "\uC9C0\uD0A4\uB294 \uCE7C 2"
       cost: 300
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uC7AC\uC0DD \uCD5C\uB300 \uCCB4\uB825 0.2%/\uCD08"
-      allyEffect: "\uB3D9\uB8CC \uCCB4\uB825 \uC7AC\uC0DD \uCD5C\uB300 \uCCB4\uB825 0.15%/\uCD08"
+      selfEffect: "25\uCD08\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825 10%\uB9CC\uD07C \uBCF4\uD638\uB9C9"
     - nodeName: "\uB530\uB85C \uBCA0\uB294 \uCE7C"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC\uC640 10\uCE78 \uC774\uC0C1 \uB5A8\uC5B4\uC9C0\uBA74 \uC774\uC18D +10%"
-      allyEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uB3D9\uB8CC\uB3C4 \uAC19\uC740 \uD6A8\uACFC"
+      selfEffect: "\uC774\uB3D9 \uC18D\uB3C4 +8%"
     - nodeName: "\uB530\uB85C \uBCA0\uB294 \uCE7C 2"
       cost: 300
-      selfEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uACF5\uACA9 \uC18D\uB3C4 +8%"
-      allyEffect: "\uB0B4\uAC00 \uC8FC\uC6B4 \uC601\uD63C +5%"
-    - nodeName: "\uC804\uC6A9 \uC2E0\uD1B5\uB825 \uC2DC\uC791"
+      selfEffect: "\uACF5\uACA9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uAD00\uBB38"
       cost: 500
-      selfEffect: "\uAC80\uAE30 \xB7 \uACC4\uD68D\uB300\uB85C \uC911 \uD558\uB098\uB97C Lv1\uB85C \uB4E4\uACE0 \uC2DC\uC791"
-      allyEffect: "-"
+      selfEffect: "\uD310\uC744 \uC2DC\uC791\uD560 \uB54C \uC804\uC6A9 \uC2E0\uD1B5\uB825 \uCE74\uB4DC 2\uC7A5\uC774 \uB098\uC624\uACE0, \uD558\uB098\uB97C \uACE8\uB77C 1\uB2E8\uACC4\uB85C \uB4E4\uACE0 \uC2DC\uC791"
     - nodeName: "\uC815\uD655\uD55C \uBCA0\uAE30"
       cost: 700
-      selfEffect: "\uCE58\uBA85\uD0C0 \uD655\uB960 +5%"
-      allyEffect: "\uB3D9\uB8CC \uCE58\uBA85\uD0C0 \uD655\uB960 +2%"
-    - nodeName: "\uC6D0\uCE59\uB300\uB85C"
+      selfEffect: "\uCE58\uBA85\uD0C0 \uD655\uB960 +8%p"
+    - nodeName: "\uBAB0\uC544\uCE58\uB294 \uCE7C\uBC14\uB78C"
       cost: 700
-      selfEffect: "\u300C\uC644\uBCBD\uC8FC\uC758\u300D \uBC1C\uB3D9\uAE4C\uC9C0 10\uCD08 \u2192 8\uCD08"
-      allyEffect: "\uB3D9\uB8CC \uD53C\uACA9 \uC2DC \uB0B4 \uC774\uC18D +15%"
+      selfEffect: "\uD328\uC2DC\uBE0C \uCE7C\uBC14\uB78C \uD53C\uD574 +30%, \uCE7C\uBC14\uB78C\uC774 \uCE58\uBA85\uD0C0\uBA74 \uD558\uB098 \uB354"
     - nodeName: "\uBCBD\uC0AC\uC758 \uC77C\uC12C"
       cost: 1000
-      selfEffect: "30\uCD08\uB9C8\uB2E4 \uC55E\uC73C\uB85C 3\uCE78 \uBED7\uB294 \uC77C\uC12C (\uD53C\uD574 300%)"
-      allyEffect: "\uB3D9\uB8CC\uAC00 6\uCE78 \uC548\uC774\uBA74 \uCFE8\uD0C0\uC784 24\uCD08 \xB7 \uAC80\uAE30 \uC0C1\uD0DC\uBA74 \uC77C\uC12C \uAE38\uC774 8\uCE78"
+      selfEffect: "\uC55E\uCABD 5\uCE78 \uC77C\uC12C 300%, \uB9DE\uC740 \uC6D0\uADC0 1\uCD08 \uB290\uB824\uC9D0 (\uBCF4\uC2A4 \uD3EC\uD568) (30\uCD08\uB9C8\uB2E4 \uC790\uB3D9)"
   - characterId: hanjuwon
     playable: 1
     stats: {fileID: 11400000, guid: 227c24dc341b41349461c0b4ff8e0ac5, type: 2}
@@ -220,50 +209,39 @@ MonoBehaviour:
     - "\uC801\uC911\uD55C \uC6D0\uADC0 \uC774\uB3D9 \uC18D\uB3C4 -10~30% (1\uCD08)"
     quote: "\uBC24\uC774 \uB05D\uB098\uBA74 \uB108\uD76C\uB294 \uB2E4\uC2DC \u2018\uBB34\uB2F9 \uAC83\uB4E4\u2019\uC774\uB2E4. \uADF8\uB798\uB3C4 \uD574\uAC00 \uB728\uAE38 \uBC14\uB77C\uB098?"
     sinnaerim:
-    - nodeName: "\uBA39 \uAC08\uAE30"
+    - nodeName: "\uAE30\uBCF8"
       cost: 100
       selfEffect: "\uACF5\uACA9\uB825 +5%"
-      allyEffect: "\uD22C\uC0AC\uCCB4 \uC18D\uB3C4 +10%"
-    - nodeName: "\uC55E\uC5D0 \uC120 \uBD80\uC801"
+    - nodeName: "\uC120\uBD09 1"
       cost: 200
       selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +10%"
-      allyEffect: "\uBD80\uC801 \uB9DE\uC740 \uC6D0\uADC0\uB294 2\uCD08\uAC04 \uB098\uB97C \uB178\uB9BC"
-    - nodeName: "\uC55E\uC5D0 \uC120 \uBD80\uC801 2"
+    - nodeName: "\uC120\uBD09 2"
       cost: 300
-      selfEffect: "\uD638\uC2E0\uBD80 +1\uD68C"
-      allyEffect: "\uB0B4 \uBD80\uC801 \uB9DE\uC740 \uC6D0\uADC0, \uB3D9\uB8CC \uD53C\uD574 +5%"
-    - nodeName: "\uACC1\uC744 \uBD09\uD558\uB294 \uBD80\uC801"
+      selfEffect: "\uBC29\uC5B4\uB825 +10"
+    - nodeName: "\uC218\uD638 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uACF5\uACA9\uB825 +8%"
-      allyEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uB3D9\uB8CC \uACF5\uACA9\uB825 +5%"
-    - nodeName: "\uACC1\uC744 \uBD09\uD558\uB294 \uBD80\uC801 2"
+      selfEffect: "\uCD08\uB2F9 \uCCB4\uB825 \uC7AC\uC0DD (\uCD5C\uB300 \uCCB4\uB825\uC758 0.2%)"
+    - nodeName: "\uC218\uD638 2"
       cost: 300
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uACF5\uACA9 \uC18D\uB3C4 +8%"
-      allyEffect: "\uB3D9\uB8CC \uC8FC\uBCC0 \uC6D0\uADC0\uB97C \uBA3C\uC800 \uB178\uB9BC"
-    - nodeName: "\uBA40\uB9AC \uB744\uC6B4 \uBD80\uC801"
+      selfEffect: "25\uCD08\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825 10%\uB9CC\uD07C \uBCF4\uD638\uB9C9"
+    - nodeName: "\uC720\uACA9 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC\uC640 10\uCE78 \uC774\uC0C1 \uB5A8\uC5B4\uC9C0\uBA74 \uC0AC\uAC70\uB9AC +1\uCE78"
-      allyEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uB3D9\uB8CC \uC774\uC18D +8%"
-    - nodeName: "\uBA40\uB9AC \uB744\uC6B4 \uBD80\uC801 2"
+      selfEffect: "\uC774\uB3D9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uC720\uACA9 2"
       cost: 300
-      selfEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uACF5\uACA9\uB825 +10%"
-      allyEffect: "\uB0B4\uAC00 \uC8FC\uC6B4 \uC601\uD63C +5%"
-    - nodeName: "\uC804\uC6A9 \uC2E0\uD1B5\uB825 \uC2DC\uC791"
+      selfEffect: "\uACF5\uACA9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uAD00\uBB38"
       cost: 500
-      selfEffect: "\uBCBD\uC0AC\uBD80 \xB7 \uACB0\uBC15\uBD80 \uC911 \uD558\uB098\uB97C Lv1\uB85C \uB4E4\uACE0 \uC2DC\uC791"
-      allyEffect: "-"
-    - nodeName: "\uACB9\uBD80\uC801"
+      selfEffect: "\uD310\uC744 \uC2DC\uC791\uD560 \uB54C \uC804\uC6A9 \uC2E0\uD1B5\uB825 \uCE74\uB4DC 2\uC7A5\uC774 \uB098\uC624\uACE0, \uD558\uB098\uB97C \uACE8\uB77C 1\uB2E8\uACC4\uB85C \uB4E4\uACE0 \uC2DC\uC791"
+    - nodeName: "\uD0DD1 A"
       cost: 700
-      selfEffect: "\uC9C0\uC815 \uB300\uC0C1 3\uB9C8\uB9AC\uB85C, \uACF5\uACA9\uB825 -10%"
-      allyEffect: "\uB3D9\uB8CC\uAC00 \uB178\uB9AC\uB294 \uC6D0\uADC0\uB97C \uBA3C\uC800 \uC9C0\uC815"
-    - nodeName: "\uC9D9\uC740 \uC8FC\uC0AC"
+      selfEffect: "\uACF5\uACA9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uD0DD1 B"
       cost: 700
-      selfEffect: "\uC8FC\uC0AC \uB099\uC778 \uC720\uC9C0 5\uCD08 \u2192 7\uCD08"
-      allyEffect: "\uB099\uC778\uC744 \uD130\uB728\uB9B0 \uB3D9\uB8CC \uCCB4\uB825 1% \uD68C\uBCF5"
-    - nodeName: "\uBC95\uC744 \uBD80\uB974\uB294 \uBD80\uC801"
+      selfEffect: "\uD328\uC2DC\uBE0C \uB099\uC778 +2\uCD08, \uB099\uC778 \uAC78\uB9B0 \uC6D0\uADC0\uAC00 \uC8FD\uC73C\uBA74 \uC8FC\uC704 \uD3ED\uBC1C 60%"
+    - nodeName: "\uAC01\uC131"
       cost: 1000
-      selfEffect: "25\uCD08\uB9C8\uB2E4 \uD654\uBA74 \uC548 \uC6D0\uADC0 10\uB9C8\uB9AC\uC5D0 \uBD80\uC801 (\uD53C\uD574 200%) \xB7 \uB9DE\uC740 \uC6D0\uADC0\uC5D0 \uC8FC\uC0AC \uB099\uC778"
-      allyEffect: "\uB3D9\uB8CC\uAC00 6\uCE78 \uC548\uC774\uBA74 \uB3D9\uB8CC \uC8FC\uBCC0 \uC6D0\uADC0\uBD80\uD130 \uB9DE\uD798"
+      selfEffect: "\uC6D0\uADC0 \uCD5C\uB300 12\uB9C8\uB9AC\uC5D0 \uBD80\uC801 100% + \uB099\uC778 \uBC14\uB85C \uAC78\uB9BC (30\uCD08\uB9C8\uB2E4 \uC790\uB3D9)"
   - characterId: parkgyuhyeok
     playable: 1
     stats: {fileID: 11400000, guid: 72ccf7af871540aebe2687e68b1ee7b7, type: 2}
@@ -348,50 +326,39 @@ MonoBehaviour:
     - "\uC911\uD615 \uC6D0\uADC0 \xB7 \uBCF4\uC2A4\uC5D0\uAC8C \uC8FC\uB294 \uD53C\uD574 +10~50%"
     quote: "\u2026\uB610 \uBC24\uC774\uB0D0. \uD574 \uC880 \uBCF4\uACE0 \uC8FD\uC790."
     sinnaerim:
-    - nodeName: "\uBB34\uAC70\uC6B4 \uC0BC\uC9C0\uCC3D"
+    - nodeName: "\uAE30\uBCF8"
       cost: 100
-      selfEffect: "\uACF5\uACA9\uB825 +5%"
-      allyEffect: "\uCD5C\uB300 \uCCB4\uB825 +5%"
-    - nodeName: "\uB9E8 \uC55E\uC758 \uCC3D"
+      selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +5%"
+    - nodeName: "\uC120\uBD09 1"
       cost: 200
-      selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +15%"
-      allyEffect: "\uB0B4 \uC8FC\uBCC0 3\uCE78 \uC6D0\uADC0\uB294 \uB098\uB97C \uBA3C\uC800 \uB178\uB9BC"
-    - nodeName: "\uB9E8 \uC55E\uC758 \uCC3D 2"
+      selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +10%"
+    - nodeName: "\uC120\uBD09 2"
       cost: 300
-      selfEffect: "\uD638\uC2E0\uBD80 +1\uD68C"
-      allyEffect: "\uB0B4\uAC00 \uB9DE\uC73C\uBA74 \uB3D9\uB8CC \uACF5\uACA9\uB825 +3% (3\uCD08)"
-    - nodeName: "\uB4A4\uB97C \uBC1B\uCE58\uB294 \uCC3D"
+      selfEffect: "\uBC29\uC5B4\uB825 +10"
+    - nodeName: "\uC218\uD638 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uACF5\uACA9\uB825 +8%"
-      allyEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uB3D9\uB8CC \uCD5C\uB300 \uCCB4\uB825 +8%"
-    - nodeName: "\uB4A4\uB97C \uBC1B\uCE58\uB294 \uCC3D 2"
+      selfEffect: "\uCD08\uB2F9 \uCCB4\uB825 \uC7AC\uC0DD (\uCD5C\uB300 \uCCB4\uB825\uC758 0.2%)"
+    - nodeName: "\uC218\uD638 2"
       cost: 300
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uC7AC\uC0DD \uCD5C\uB300 \uCCB4\uB825 0.2%/\uCD08"
-      allyEffect: "\uB3D9\uB8CC \uCCB4\uB825 \uC7AC\uC0DD \uCD5C\uB300 \uCCB4\uB825 0.15%/\uCD08"
-    - nodeName: "\uD640\uB85C \uC11C\uB294 \uCC3D"
+      selfEffect: "25\uCD08\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825 10%\uB9CC\uD07C \uBCF4\uD638\uB9C9"
+    - nodeName: "\uC720\uACA9 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC\uC640 10\uCE78 \uC774\uC0C1 \uB5A8\uC5B4\uC9C0\uBA74 \uC774\uC18D +12%"
-      allyEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uB3D9\uB8CC \uC774\uC18D +8%"
-    - nodeName: "\uD640\uB85C \uC11C\uB294 \uCC3D 2"
+      selfEffect: "\uC774\uB3D9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uC720\uACA9 2"
       cost: 300
-      selfEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uC815\uC608 \xB7 \uBCF4\uC2A4 \uD53C\uD574 +10%"
-      allyEffect: "\uB0B4\uAC00 \uC8FC\uC6B4 \uC601\uD63C +5%"
-    - nodeName: "\uC804\uC6A9 \uC2E0\uD1B5\uB825 \uC2DC\uC791"
+      selfEffect: "\uACF5\uACA9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uAD00\uBB38"
       cost: 500
-      selfEffect: "\uB2F9\uD30C \uCC0C\uB974\uAE30 \xB7 \uC801\uC7A5 \uC0AC\uB0E5 \uC911 \uD558\uB098\uB97C Lv1\uB85C \uB4E4\uACE0 \uC2DC\uC791"
-      allyEffect: "-"
-    - nodeName: "\uC9C0\uD718\uAD00"
+      selfEffect: "\uD310\uC744 \uC2DC\uC791\uD560 \uB54C \uC804\uC6A9 \uC2E0\uD1B5\uB825 \uCE74\uB4DC 2\uC7A5\uC774 \uB098\uC624\uACE0, \uD558\uB098\uB97C \uACE8\uB77C 1\uB2E8\uACC4\uB85C \uB4E4\uACE0 \uC2DC\uC791"
+    - nodeName: "\uD0DD1 A"
       cost: 700
-      selfEffect: "\u300C\uB2E4\uC2DC\uB294 \uC783\uC9C0 \uC54A\uB294\uB2E4\u300D \uBC1C\uB3D9 \uAE30\uC900 \uB3D9\uB8CC \uCCB4\uB825 30% \u2192 40%"
-      allyEffect: "\uADF8\uB3D9\uC548 \uB3D9\uB8CC \uACF5\uACA9\uB825 +5%"
-    - nodeName: "\uBC00\uC5B4\uB0B4\uAE30"
+      selfEffect: "\uD328\uC2DC\uBE0C \uBC1C\uB3D9 \uC870\uAC74 \uCCB4\uB825 50% \u2192 65% \uC774\uD558"
+    - nodeName: "\uD0DD1 B"
       cost: 700
-      selfEffect: "\uCC0C\uB974\uAE30\uC5D0 \uB109\uBC31 1\uCE78"
-      allyEffect: "\uBC00\uB824\uB09C \uC6D0\uADC0, \uB3D9\uB8CC \uD53C\uD574 +10% (2\uCD08)"
-    - nodeName: "\uC7A5\uAD70\uC2E0 \uAC15\uB9BC"
+      selfEffect: "\uB9DE\uC744 \uB54C 15% \uD655\uB960\uB85C \uC8FC\uC704 \uCDA9\uACA9\uD30C 100%"
+    - nodeName: "\uAC01\uC131"
       cost: 1000
-      selfEffect: "30\uCD08\uB9C8\uB2E4 5\uCD08\uAC04 \uACF5\uACA9\uB825 +30% \xB7 \uC8FC\uBCC0 4\uCE78 \uC6D0\uADC0\uAC00 \uB098\uB97C \uB178\uB9BC"
-      allyEffect: "\uADF8\uB3D9\uC548 \uB3D9\uB8CC \uBC1B\uB294 \uD53C\uD574 -20%"
+      selfEffect: "\uCCB4\uB825\uC774 50% \uC544\uB798\uB85C \uB5A8\uC5B4\uC9C0\uBA74 3\uCD08 \uBB34\uC801 + \uC8FC\uC704 \uBC00\uC5B4\uB0B4\uB294 \uCDA9\uACA9 200% (30\uCD08\uC5D0 \uD55C \uBC88)"
   - characterId: leeara
     playable: 1
     stats: {fileID: 11400000, guid: 90e1c9f25596451daaf6a2760e9c4741, type: 2}
@@ -462,50 +429,39 @@ MonoBehaviour:
     - "\u300C\uC624\uB298\uC758 \uC6B4\uC138\u300D \uAE38 \uD655\uB960 58~90%"
     quote: "\uC624\uB298 \uC6B4\uC138\u2026 \uD749. \uC544, \uD558\uC601 \uC5B8\uB2C8 \uB9D0\uACE0 \uC800\uC694."
     sinnaerim:
-    - nodeName: "\uC798 \uBCBC\uB9B0 \uC2E0\uCE7C"
+    - nodeName: "\uAE30\uBCF8"
       cost: 100
       selfEffect: "\uACF5\uACA9\uB825 +5%"
-      allyEffect: "\uCE58\uBA85\uD0C0 \uD655\uB960 +2%"
-    - nodeName: "\uC810\uC744 \uCE58\uB294 \uCE7C"
+    - nodeName: "\uC120\uBD09 1"
       cost: 200
-      selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +15%"
-      allyEffect: "\uC2E0\uCE7C \uB9DE\uC740 \uC6D0\uADC0\uB294 2\uCD08\uAC04 \uB098\uB97C \uB178\uB9BC"
-    - nodeName: "\uC810\uC744 \uCE58\uB294 \uCE7C 2"
+      selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +10%"
+    - nodeName: "\uC120\uBD09 2"
       cost: 300
-      selfEffect: "\uD638\uC2E0\uBD80 +1\uD68C"
-      allyEffect: "\uB0B4\uAC00 \uB9DE\uC73C\uBA74 \uB3D9\uB8CC \uCE58\uBA85\uD0C0 +3% (3\uCD08)"
-    - nodeName: "\uB3D9\uB8CC \uC6B4\uC138"
+      selfEffect: "\uBC29\uC5B4\uB825 +10"
+    - nodeName: "\uC218\uD638 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uCE58\uBA85\uD0C0 \uD655\uB960 +4%"
-      allyEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uB3D9\uB8CC \uCE58\uBA85\uD0C0 \uD655\uB960 +5%"
-    - nodeName: "\uB3D9\uB8CC \uC6B4\uC138 2"
+      selfEffect: "\uCD08\uB2F9 \uCCB4\uB825 \uC7AC\uC0DD (\uCD5C\uB300 \uCCB4\uB825\uC758 0.2%)"
+    - nodeName: "\uC218\uD638 2"
       cost: 300
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uCE58\uBA85\uD0C0 \uD53C\uD574 +0.1\uBC30"
-      allyEffect: "\uB3D9\uB8CC \uCE58\uBA85\uD0C0 \uD53C\uD574 +0.1\uBC30"
-    - nodeName: "\uBA3C \uB370 \uC810\uAD18"
+      selfEffect: "25\uCD08\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825 10%\uB9CC\uD07C \uBCF4\uD638\uB9C9"
+    - nodeName: "\uC720\uACA9 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC\uC640 10\uCE78 \uC774\uC0C1 \uB5A8\uC5B4\uC9C0\uBA74 \uC774\uC18D +10%"
-      allyEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uB3D9\uB8CC \uC774\uC18D +8%"
-    - nodeName: "\uBA3C \uB370 \uC810\uAD18 2"
+      selfEffect: "\uC774\uB3D9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uC720\uACA9 2"
       cost: 300
-      selfEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uCE58\uBA85\uD0C0 \uD53C\uD574 +0.2\uBC30"
-      allyEffect: "\uB0B4\uAC00 \uC8FC\uC6B4 \uC601\uD63C +5%"
-    - nodeName: "\uC804\uC6A9 \uC2E0\uD1B5\uB825 \uC2DC\uC791"
+      selfEffect: "\uACF5\uACA9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uAD00\uBB38"
       cost: 500
-      selfEffect: "\uB3CC\uC544\uC624\uB294 \uC2E0\uCE7C \xB7 \uCE60\uC131\uC758 \uC810\uAD18 \uC911 \uD558\uB098\uB97C Lv1\uB85C \uB4E4\uACE0 \uC2DC\uC791"
-      allyEffect: "-"
-    - nodeName: "\uC810\uAD18 \uD480\uC774"
+      selfEffect: "\uD310\uC744 \uC2DC\uC791\uD560 \uB54C \uC804\uC6A9 \uC2E0\uD1B5\uB825 \uCE74\uB4DC 2\uC7A5\uC774 \uB098\uC624\uACE0, \uD558\uB098\uB97C \uACE8\uB77C 1\uB2E8\uACC4\uB85C \uB4E4\uACE0 \uC2DC\uC791"
+    - nodeName: "\uD0DD1 A"
       cost: 700
-      selfEffect: "\u300C\uC624\uB298\uC758 \uC6B4\uC138\u300D \uD749\uC774 \uB098\uC640\uB3C4 \uB0B4 \uBC1B\uB294 \uD53C\uD574 \uC99D\uAC00 \uC5C6\uC74C"
-      allyEffect: "\uD749\uC77C \uB54C \uB3D9\uB8CC \uCE58\uBA85 +10%\uB294 \uADF8\uB300\uB85C"
-    - nodeName: "\uC561\uB9C9\uC774"
+      selfEffect: "\uD328\uC2DC\uBE0C \uD53C\uD574 +15%p"
+    - nodeName: "\uD0DD1 B"
       cost: 700
-      selfEffect: "\uD638\uC2E0\uBD80 +1\uD68C \xB7 \uD638\uC2E0\uBD80\uB85C \uB9C9\uC73C\uBA74 \uB2E4\uC74C \uACF5\uACA9 \uCE58\uBA85 1\uD68C \uD655\uC815"
-      allyEffect: "6\uCE78 \uC548 \uB3D9\uB8CC\uB3C4 \uD638\uC2E0\uBD80 +1\uD68C"
-    - nodeName: "\uBD81\uB450\uCE60\uC131"
+      selfEffect: "\uAE30\uBCF8 \uACF5\uACA9\uC774 \uAC00\uAE4C\uC6B4 \uB2E4\uB978 \uC6D0\uADC0\uB85C 1\uBC88 \uD295\uAE40"
+    - nodeName: "\uAC01\uC131"
       cost: 1000
-      selfEffect: "20\uCD08\uB9C8\uB2E4 \uB2E4\uC74C 5\uBC88\uC758 \uACF5\uACA9\uC774 \uBC18\uB4DC\uC2DC \uCE58\uBA85\uD0C0"
-      allyEffect: "\uBC1C\uB3D9 \uC911 6\uCE78 \uC548 \uB3D9\uB8CC \uCE58\uBA85\uD0C0 \uD655\uB960 +10%"
+      selfEffect: "\uC2E0\uCE7C 8\uC790\uB8E8\uAC00 3\uCD08 \uB3D9\uC548 \uC8FC\uC704\uB97C \uB3CC\uBA70 0.3\uCD08\uB9C8\uB2E4 50% (30\uCD08\uB9C8\uB2E4 \uC790\uB3D9)"
   - characterId: choihwanjo
     playable: 1
     stats: {fileID: 11400000, guid: a94f1db47ed04d3c864a8dd2d1cfbd88, type: 2}
@@ -578,50 +534,39 @@ MonoBehaviour:
     - "\uC0AC\uAC70\uB9AC +1~5\uCE78 \xB7 \uD22C\uC0AC\uCCB4 \uC18D\uB3C4 +10~50%"
     quote: "\uACC4\uD68D \uC88B\uB124. \uADFC\uB370 \uD654\uC0B4\uC740 \uBC14\uB78C\uB300\uB85C \uB0A0\uC544\uAC00. \uADF8 \uCE78\uC740 \uB0B4\uAC00 \uACE0\uCE60\uAC8C."
     sinnaerim:
-    - nodeName: "\uD33D\uD33D\uD55C \uC2DC\uC704"
+    - nodeName: "\uAE30\uBCF8"
       cost: 100
       selfEffect: "\uACF5\uACA9\uB825 +5%"
-      allyEffect: "\uD22C\uC0AC\uCCB4 \uC18D\uB3C4 +10%"
-    - nodeName: "\uC55E\uC744 \uC5EC\uB294 \uD654\uC0B4"
+    - nodeName: "\uC120\uBD09 1"
       cost: 200
-      selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +15%"
-      allyEffect: "\uD654\uC0B4 \uB9DE\uC740 \uC6D0\uADC0\uB294 2\uCD08\uAC04 \uB098\uB97C \uB178\uB9BC"
-    - nodeName: "\uC55E\uC744 \uC5EC\uB294 \uD654\uC0B4 2"
+      selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +10%"
+    - nodeName: "\uC120\uBD09 2"
       cost: 300
-      selfEffect: "\uD638\uC2E0\uBD80 +1\uD68C"
-      allyEffect: "\uB0B4\uAC00 \uB9DE\uC73C\uBA74 \uB3D9\uB8CC \uC774\uC18D +10% (3\uCD08)"
-    - nodeName: "\uC5C4\uD638 \uC0AC\uACA9"
+      selfEffect: "\uBC29\uC5B4\uB825 +10"
+    - nodeName: "\uC218\uD638 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uACF5\uACA9\uB825 +8%"
-      allyEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uB3D9\uB8CC \uC774\uC18D +5%"
-    - nodeName: "\uC5C4\uD638 \uC0AC\uACA9 2"
+      selfEffect: "\uCD08\uB2F9 \uCCB4\uB825 \uC7AC\uC0DD (\uCD5C\uB300 \uCCB4\uB825\uC758 0.2%)"
+    - nodeName: "\uC218\uD638 2"
       cost: 300
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uACF5\uACA9 \uC18D\uB3C4 +8%"
-      allyEffect: "\uB3D9\uB8CC \uC8FC\uBCC0 \uC6D0\uADC0\uB97C \uBA3C\uC800 \uC3E8"
-    - nodeName: "\uBA3C \uB370 \uD654\uC0B4"
+      selfEffect: "25\uCD08\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825 10%\uB9CC\uD07C \uBCF4\uD638\uB9C9"
+    - nodeName: "\uC720\uACA9 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC\uC640 10\uCE78 \uC774\uC0C1 \uB5A8\uC5B4\uC9C0\uBA74 \uC0AC\uAC70\uB9AC +2\uCE78"
-      allyEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uB3D9\uB8CC \uC774\uC18D +8%"
-    - nodeName: "\uBA3C \uB370 \uD654\uC0B4 2"
+      selfEffect: "\uC774\uB3D9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uC720\uACA9 2"
       cost: 300
-      selfEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uACF5\uACA9\uB825 +10%"
-      allyEffect: "\uB0B4\uAC00 \uC8FC\uC6B4 \uC601\uD63C +5%"
-    - nodeName: "\uC804\uC6A9 \uC2E0\uD1B5\uB825 \uC2DC\uC791"
+      selfEffect: "\uACF5\uACA9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uAD00\uBB38"
       cost: 500
-      selfEffect: "\uCCA0\uC804 \xB7 \uAC01\uAD81 \uC911 \uD558\uB098\uB97C Lv1\uB85C \uB4E4\uACE0 \uC2DC\uC791"
-      allyEffect: "-"
-    - nodeName: "\uBC14\uB78C\uACB0"
+      selfEffect: "\uD310\uC744 \uC2DC\uC791\uD560 \uB54C \uC804\uC6A9 \uC2E0\uD1B5\uB825 \uCE74\uB4DC 2\uC7A5\uC774 \uB098\uC624\uACE0, \uD558\uB098\uB97C \uACE8\uB77C 1\uB2E8\uACC4\uB85C \uB4E4\uACE0 \uC2DC\uC791"
+    - nodeName: "\uD0DD1 A"
       cost: 700
-      selfEffect: "\u300C\uBC14\uB78C\uC744 \uC77D\uB2E4\u300D \uAC70\uB9AC \uAE30\uC900 8\uCE78 \u2192 6\uCE78"
-      allyEffect: "\uB3D9\uB8CC \uADFC\uCC98 \uC6D0\uADC0\uC5D0\uAC8C\uB3C4 \uD328\uC2DC\uBE0C \uC801\uC6A9"
-    - nodeName: "\uC5F0\uC0AC"
+      selfEffect: "\uCE58\uBA85\uD0C0 \uD655\uB960 +8%p"
+    - nodeName: "\uD0DD1 B"
       cost: 700
-      selfEffect: "\uACF5\uACA9 \uC18D\uB3C4 +10%, \uACF5\uACA9\uB825 -5%"
-      allyEffect: "6\uCE78 \uC548 \uB3D9\uB8CC \uACF5\uACA9 \uC18D\uB3C4 +3%"
-    - nodeName: "\uC2ED \uB9AC \uD654\uC0B4"
+      selfEffect: "\uAE30\uBCF8 \uACF5\uACA9 \uD654\uC0B4\uC774 \uAFF0\uB6AB\uC744 \uB54C\uB9C8\uB2E4 \uD53C\uD574 +10%"
+    - nodeName: "\uAC01\uC131"
       cost: 1000
-      selfEffect: "30\uCD08\uB9C8\uB2E4 \uD654\uBA74 \uB05D\uAE4C\uC9C0 \uAFF0\uB6AB\uB294 \uD654\uC0B4 (\uD53C\uD574 400%, \uAD00\uD1B5 \uBB34\uC81C\uD55C)"
-      allyEffect: "\uD654\uC0B4\uC774 \uC9C0\uB098\uAC04 \uC6D0\uADC0, \uB3D9\uB8CC \uD53C\uD574 +15% (3\uCD08)"
+      selfEffect: "\uD654\uBA74 \uB05D\uAE4C\uC9C0 \uB0A0\uC544\uAC00\uB294 \uD070 \uD654\uC0B4 400%, \uAFF0\uB6AB\uB294 \uC218 \uC81C\uD55C \uC5C6\uC74C (30\uCD08\uB9C8\uB2E4 \uC790\uB3D9)"
   - characterId: sinjihyeon
     playable: 1
     stats: {fileID: 11400000, guid: 84d4d4f9a2b744d18d24c06d599455f1, type: 2}
@@ -714,50 +659,39 @@ MonoBehaviour:
     - "5\uBC88\uC9F8 \uACF5\uACA9\uB9C8\uB2E4 \uC8FC\uBCC0 \uC804\uCCB4\uB97C \uBCA4\uB2E4 (\uD53C\uD574 100~200%)"
     quote: "\uC57D\uC18D\uC740 \uC9C0\uD0A4\uB77C\uACE0 \uC788\uB294 \uAC70\uC608\uC694. \uC6D0\uADC0\uB791 \uD55C \uC57D\uC18D\uB9CC \uBE7C\uACE0\uC694."
     sinnaerim:
-    - nodeName: "\uD718\uC5B4\uC9C4 \uB0A0"
+    - nodeName: "\uAE30\uBCF8"
       cost: 100
       selfEffect: "\uACF5\uACA9\uB825 +5%"
-      allyEffect: "\uACF5\uACA9 \uC18D\uB3C4 +3%"
-    - nodeName: "\uBC00\uACE0 \uB098\uAC00\uB294 \uCE7C"
+    - nodeName: "\uC120\uBD09 1"
       cost: 200
       selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +10%"
-      allyEffect: "\uB0B4 \uC8FC\uBCC0 3\uCE78 \uC6D0\uADC0\uB294 \uB098\uB97C \uBA3C\uC800 \uB178\uB9BC"
-    - nodeName: "\uBC00\uACE0 \uB098\uAC00\uB294 \uCE7C 2"
+    - nodeName: "\uC120\uBD09 2"
       cost: 300
-      selfEffect: "\uD638\uC2E0\uBD80 +1\uD68C"
-      allyEffect: "\uB0B4\uAC00 \uB9DE\uC73C\uBA74 \uB3D9\uB8CC \uACF5\uC18D +5% (3\uCD08)"
-    - nodeName: "\uC57D\uC18D\uD55C \uCE7C"
+      selfEffect: "\uBC29\uC5B4\uB825 +10"
+    - nodeName: "\uC218\uD638 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uACF5\uACA9\uB825 +8%"
-      allyEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uB3D9\uB8CC \uACF5\uACA9 \uC18D\uB3C4 +5%"
-    - nodeName: "\uC57D\uC18D\uD55C \uCE7C 2"
+      selfEffect: "\uCD08\uB2F9 \uCCB4\uB825 \uC7AC\uC0DD (\uCD5C\uB300 \uCCB4\uB825\uC758 0.2%)"
+    - nodeName: "\uC218\uD638 2"
       cost: 300
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uC7AC\uC0DD \uCD5C\uB300 \uCCB4\uB825 0.2%/\uCD08"
-      allyEffect: "\uB3D9\uB8CC \uCCB4\uB825 \uC7AC\uC0DD \uCD5C\uB300 \uCCB4\uB825 0.15%/\uCD08"
-    - nodeName: "\uD640\uB85C \uD718\uB450\uB974\uB294 \uCE7C"
+      selfEffect: "25\uCD08\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825 10%\uB9CC\uD07C \uBCF4\uD638\uB9C9"
+    - nodeName: "\uC720\uACA9 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC\uC640 10\uCE78 \uC774\uC0C1 \uB5A8\uC5B4\uC9C0\uBA74 \uACF5\uACA9 \uBC94\uC704 +10%"
-      allyEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uB3D9\uB8CC \uC774\uC18D +8%"
-    - nodeName: "\uD640\uB85C \uD718\uB450\uB974\uB294 \uCE7C 2"
+      selfEffect: "\uC774\uB3D9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uC720\uACA9 2"
       cost: 300
-      selfEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uACF5\uACA9 \uC18D\uB3C4 +8%"
-      allyEffect: "\uB0B4\uAC00 \uC8FC\uC6B4 \uC601\uD63C +5%"
-    - nodeName: "\uC804\uC6A9 \uC2E0\uD1B5\uB825 \uC2DC\uC791"
+      selfEffect: "\uACF5\uACA9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uAD00\uBB38"
       cost: 500
-      selfEffect: "\uBC30\uC218\uC9C4 \xB7 \uB9CC\uC6D4 \uBCA0\uAE30 \uC911 \uD558\uB098\uB97C Lv1\uB85C \uB4E4\uACE0 \uC2DC\uC791"
-      allyEffect: "-"
-    - nodeName: "\uC815\uBA74 \uB3CC\uD30C"
+      selfEffect: "\uD310\uC744 \uC2DC\uC791\uD560 \uB54C \uC804\uC6A9 \uC2E0\uD1B5\uB825 \uCE74\uB4DC 2\uC7A5\uC774 \uB098\uC624\uACE0, \uD558\uB098\uB97C \uACE8\uB77C 1\uB2E8\uACC4\uB85C \uB4E4\uACE0 \uC2DC\uC791"
+    - nodeName: "\uD0DD1 A"
       cost: 700
-      selfEffect: "4\uCE78 \uC548 \uC6D0\uADC0 5\uB9C8\uB9AC \uC774\uC0C1\uC774\uBA74 \uACF5\uACA9\uB825 +15%"
-      allyEffect: "6\uCE78 \uC548 \uB3D9\uB8CC \uACF5\uACA9\uB825 +5%"
-    - nodeName: "\uC758\uB9AC"
+      selfEffect: "\uACF5\uACA9 \uBC94\uC704 +15%"
+    - nodeName: "\uD0DD1 B"
       cost: 700
-      selfEffect: "\uB3D9\uB8CC\uAC00 \uB9DE\uC73C\uBA74 2\uCD08\uAC04 \uB0B4 \uACF5\uACA9 \uC18D\uB3C4 +15%"
-      allyEffect: "\uB3D9\uB8CC\uAC00 \uBC1B\uB294 \uD53C\uD574 10%\uB97C \uB0B4\uAC00 \uB300\uC2E0 \uBC1B\uC74C"
-    - nodeName: "\uC5B8\uC6D4 \uC9C4\uACA9"
+      selfEffect: "\uD328\uC2DC\uBE0C\uB85C \uD68C\uBCF5\uB420 \uB54C 3\uCD08 \uB3D9\uC548 \uACF5\uACA9 \uC18D\uB3C4 +20%"
+    - nodeName: "\uAC01\uC131"
       cost: 1000
-      selfEffect: "20\uCD08\uB9C8\uB2E4 \uC55E\uC73C\uB85C 4\uCE78 \uBC00\uACE0 \uB098\uAC00\uBA70 \uBCB0 (\uD53C\uD574 200%, 1\uCE78 \uBC00\uCE68)"
-      allyEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 3\uCD08\uAC04 \uB3D9\uB8CC \uBC1B\uB294 \uD53C\uD574 -20%"
+      selfEffect: "4\uCD08 \uB3D9\uC548 \uACF5\uACA9 \uC18D\uB3C4 +50%, \uC8FC\uC704(\uBC18\uC9C0\uB984 2) \uCE7C\uBC14\uB78C 0.5\uCD08\uB9C8\uB2E4 40% (30\uCD08\uB9C8\uB2E4 \uC790\uB3D9)"
   - characterId: imhun
     playable: 1
     stats: {fileID: 11400000, guid: e80a95ebfd2c4530b35bcb6496a80378, type: 2}
@@ -851,50 +785,39 @@ MonoBehaviour:
     - "\uC774\uB3D9 \uC911 \uACF5\uACA9 \uC18D\uB3C4 +6~30%"
     quote: "\uC81C\uAC00 \uAC08\uAC8C\uC694! \u2026\uADFC\uB370 \uC5B4\uB514\uB85C \uAC00\uBA74 \uB3FC\uC694?"
     sinnaerim:
-    - nodeName: "\uACE7\uC740 \uCC3D\uB300"
+    - nodeName: "\uAE30\uBCF8"
       cost: 100
-      selfEffect: "\uACF5\uACA9\uB825 +5%"
-      allyEffect: "\uC0AC\uAC70\uB9AC +0.2\uCE78"
-    - nodeName: "\uBA3C\uC800 \uB6F0\uC5B4\uB4DC\uB294 \uCC3D"
+      selfEffect: "\uC0AC\uAC70\uB9AC +0.3\uCE78"
+    - nodeName: "\uC120\uBD09 1"
       cost: 200
       selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +10%"
-      allyEffect: "\uB0B4 \uC8FC\uBCC0 3\uCE78 \uC6D0\uADC0\uB294 \uB098\uB97C \uBA3C\uC800 \uB178\uB9BC"
-    - nodeName: "\uBA3C\uC800 \uB6F0\uC5B4\uB4DC\uB294 \uCC3D 2"
+    - nodeName: "\uC120\uBD09 2"
       cost: 300
-      selfEffect: "\uD638\uC2E0\uBD80 +1\uD68C"
-      allyEffect: "\uB0B4\uAC00 \uB9DE\uC73C\uBA74 \uB3D9\uB8CC \uACF5\uACA9\uB825 +3% (3\uCD08)"
-    - nodeName: "\uB2EC\uB824\uAC00\uB294 \uCC3D"
+      selfEffect: "\uBC29\uC5B4\uB825 +10"
+    - nodeName: "\uC218\uD638 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uACF5\uACA9\uB825 +8%"
-      allyEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uB3D9\uB8CC \uC0AC\uAC70\uB9AC +8%"
-    - nodeName: "\uB2EC\uB824\uAC00\uB294 \uCC3D 2"
+      selfEffect: "\uCD08\uB2F9 \uCCB4\uB825 \uC7AC\uC0DD (\uCD5C\uB300 \uCCB4\uB825\uC758 0.2%)"
+    - nodeName: "\uC218\uD638 2"
       cost: 300
-      selfEffect: "\uB3D9\uB8CC \uCABD\uC73C\uB85C \uAC08 \uB54C \uC774\uB3D9 \uC18D\uB3C4 +15%"
-      allyEffect: "\uB3D9\uB8CC \uCCB4\uB825 \uC7AC\uC0DD \uCD5C\uB300 \uCCB4\uB825 0.15%/\uCD08"
-    - nodeName: "\uCC99\uD6C4\uC758 \uCC3D"
+      selfEffect: "25\uCD08\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825 10%\uB9CC\uD07C \uBCF4\uD638\uB9C9"
+    - nodeName: "\uC720\uACA9 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC\uC640 10\uCE78 \uC774\uC0C1 \uB5A8\uC5B4\uC9C0\uBA74 \uC774\uC18D +10%"
-      allyEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uB3D9\uB8CC \uC774\uC18D +8%"
-    - nodeName: "\uCC99\uD6C4\uC758 \uCC3D 2"
+      selfEffect: "\uC774\uB3D9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uC720\uACA9 2"
       cost: 300
-      selfEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uCC0C\uB974\uAE30 \uAD00\uD1B5 +1"
-      allyEffect: "\uB0B4\uAC00 \uC8FC\uC6B4 \uC601\uD63C +5%"
-    - nodeName: "\uC804\uC6A9 \uC2E0\uD1B5\uB825 \uC2DC\uC791"
+      selfEffect: "\uACF5\uACA9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uAD00\uBB38"
       cost: 500
-      selfEffect: "\uCCA0\uAE30 \uB3CC\uACA9 \xB7 \uB9D0 \uC704\uC5D0\uC11C \uC911 \uD558\uB098\uB97C Lv1\uB85C \uB4E4\uACE0 \uC2DC\uC791"
-      allyEffect: "-"
-    - nodeName: "\uB2E8\uB828\uB41C \uC9D1\uC911"
+      selfEffect: "\uD310\uC744 \uC2DC\uC791\uD560 \uB54C \uC804\uC6A9 \uC2E0\uD1B5\uB825 \uCE74\uB4DC 2\uC7A5\uC774 \uB098\uC624\uACE0, \uD558\uB098\uB97C \uACE8\uB77C 1\uB2E8\uACC4\uB85C \uB4E4\uACE0 \uC2DC\uC791"
+    - nodeName: "\uD0DD1 A"
       cost: 700
-      selfEffect: "\u300C\uCCA0\uAE30 \uB3CC\uACA9\u300D \uCD5C\uB300 \uCDA9\uC804 1.5\uCD08 \u2192 1\uCD08"
-      allyEffect: "\uCCA0\uAE30 \uB3CC\uACA9\uC774 \uB3D9\uB8CC \uADFC\uCC98\uC5D0\uC11C \uB05D\uB098\uBA74 \uB3D9\uB8CC \uC774\uC18D +15% (3\uCD08)"
-    - nodeName: "\uD638\uC704"
+      selfEffect: "\uCE58\uBA85\uD0C0 \uD53C\uD574 +20%p"
+    - nodeName: "\uD0DD1 B"
       cost: 700
-      selfEffect: "\uB3D9\uB8CC\uAC00 6\uCE78 \uC548\uC774\uBA74 \uBC1B\uB294 \uD53C\uD574 -8%"
-      allyEffect: "\uB3D9\uB8CC\uB3C4 \uBC1B\uB294 \uD53C\uD574 -4%"
-    - nodeName: "\uAD6C\uC6D0\uC758 \uCC3D"
+      selfEffect: "\uBCF4\uC2A4 \u00B7 \uC911\uD615\uC744 \uB54C\uB9B4 \uB54C\uB9C8\uB2E4 \uACF5\uACA9\uB825 +2% \uC313\uC784 (\uCD5C\uB300 10\uBC88, 5\uCD08 \uC548 \uB54C\uB9AC\uBA74 \uC0AC\uB77C\uC9D0)"
+    - nodeName: "\uAC01\uC131"
       cost: 1000
-      selfEffect: "\uB3D9\uB8CC \uCCB4\uB825 30% \uC774\uD558\uBA74 \uB3D9\uB8CC \uC606\uC73C\uB85C \uC21C\uAC04\uC774\uB3D9, \uC8FC\uBCC0 3\uCE78 \uBC00\uCCD0\uB0C4 (40\uCD08\uB9C8\uB2E4)"
-      allyEffect: "\uC774\uB3D9 \uC9C1\uD6C4 \uB3D9\uB8CC 2\uCD08 \uBB34\uC801"
+      selfEffect: "\uC55E\uCABD 6\uCE78 \uAFF0\uB6AB\uB294 \uCC0C\uB974\uAE30 350% (30\uCD08\uB9C8\uB2E4 \uC790\uB3D9)"
   - characterId: simyeore
     playable: 1
     stats: {fileID: 11400000, guid: 05be3fc1037f47bab2d0e9ccd273061b, type: 2}
@@ -971,48 +894,38 @@ MonoBehaviour:
     - "\u300C\uD654\uB098\uBA74 \uC81C\uC77C \uBB34\uC12D\uB2E4\u300D \uACF5\uACA9\uB825 \uBCF4\uB108\uC2A4 +25~45%"
     quote: "\uBC25\uC740 \uBA39\uACE0 \uC2F8\uC6CC\uC57C\uC9C0. \uC6D0\uADC0\uB3C4 \uBC25 \uBA39\uACE0 \uC624\uB294\uB370."
     sinnaerim:
-    - nodeName: "\uC0C8 \uBD80\uCC44\uC0B4"
+    - nodeName: "\uAE30\uBCF8"
       cost: 100
-      selfEffect: "\uACF5\uACA9\uB825 +5%"
-      allyEffect: "\uCD5C\uB300 \uCCB4\uB825 +5%"
-    - nodeName: "\uBC14\uB78C\uB9C9\uC774"
+      selfEffect: "\uC774\uB3D9 \uC18D\uB3C4 +5%"
+    - nodeName: "\uC120\uBD09 1"
       cost: 200
-      selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +15%"
-      allyEffect: "\uBD80\uCC44 \uB9DE\uC740 \uC6D0\uADC0\uB294 2\uCD08\uAC04 \uB098\uB97C \uB178\uB9BC"
-    - nodeName: "\uBC14\uB78C\uB9C9\uC774 2"
+      selfEffect: "\uCD5C\uB300 \uCCB4\uB825 +10%"
+    - nodeName: "\uC120\uBD09 2"
       cost: 300
-      selfEffect: "\uD638\uC2E0\uBD80 +1\uD68C"
-      allyEffect: "\uB0B4\uAC00 \uB9DE\uC73C\uBA74 \uB3D9\uB8CC \uCCB4\uB825 1% \uD68C\uBCF5"
-    - nodeName: "\uBC25 \uCC59\uAE30\uB294 \uC190"
+      selfEffect: "\uBC29\uC5B4\uB825 +10"
+    - nodeName: "\uC218\uD638 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uACF5\uACA9\uB825 +8%"
-      allyEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uB3D9\uB8CC \uC7AC\uC0DD \uCD5C\uB300 \uCCB4\uB825 0.2%/\uCD08"
-    - nodeName: "\uBC25 \uCC59\uAE30\uB294 \uC190 2"
+      selfEffect: "\uCD08\uB2F9 \uCCB4\uB825 \uC7AC\uC0DD (\uCD5C\uB300 \uCCB4\uB825\uC758 0.2%)"
+    - nodeName: "\uC218\uD638 2"
       cost: 300
-      selfEffect: "\uB3D9\uB8CC 6\uCE78 \uC548\uC774\uBA74 \uC7AC\uC0DD \uCD5C\uB300 \uCCB4\uB825 0.2%/\uCD08"
-      allyEffect: "\uB3D9\uB8CC \uCCB4\uB825 \uC7AC\uC0DD \uCD5C\uB300 \uCCB4\uB825 0.15%/\uCD08"
-    - nodeName: "\uBA40\uB9AC \uBD80\uB294 \uBC14\uB78C"
+      selfEffect: "25\uCD08\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825 10%\uB9CC\uD07C \uBCF4\uD638\uB9C9"
+    - nodeName: "\uC720\uACA9 1"
       cost: 200
-      selfEffect: "\uB3D9\uB8CC\uC640 10\uCE78 \uC774\uC0C1 \uB5A8\uC5B4\uC9C0\uBA74 \uB109\uBC31 +20%"
-      allyEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uB3D9\uB8CC \uC774\uC18D +8%"
-    - nodeName: "\uBA40\uB9AC \uBD80\uB294 \uBC14\uB78C 2"
+      selfEffect: "\uC774\uB3D9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uC720\uACA9 2"
       cost: 300
-      selfEffect: "\uB5A8\uC5B4\uC838 \uC788\uC73C\uBA74 \uACF5\uACA9 \uC18D\uB3C4 +8%"
-      allyEffect: "\uB0B4\uAC00 \uC8FC\uC6B4 \uC601\uD63C +5%"
-    - nodeName: "\uC804\uC6A9 \uC2E0\uD1B5\uB825 \uC2DC\uC791"
+      selfEffect: "\uACF5\uACA9 \uC18D\uB3C4 +8%"
+    - nodeName: "\uAD00\uBB38"
       cost: 500
-      selfEffect: "\uD718\uBAB0\uC774 \xB7 \uBD88\uAC19\uC740 \uC131\uBBF8 \uC911 \uD558\uB098\uB97C Lv1\uB85C \uB4E4\uACE0 \uC2DC\uC791"
-      allyEffect: "-"
-    - nodeName: "\uBD80\uB52A\uD788\uB294 \uBC14\uB78C"
+      selfEffect: "\uD310\uC744 \uC2DC\uC791\uD560 \uB54C \uC804\uC6A9 \uC2E0\uD1B5\uB825 \uCE74\uB4DC 2\uC7A5\uC774 \uB098\uC624\uACE0, \uD558\uB098\uB97C \uACE8\uB77C 1\uB2E8\uACC4\uB85C \uB4E4\uACE0 \uC2DC\uC791"
+    - nodeName: "\uD0DD1 A"
       cost: 700
-      selfEffect: "\uBC00\uB824\uB09C \uC6D0\uADC0\uAC00 \uB2E4\uB978 \uC6D0\uADC0\uC640 \uBD80\uB52A\uD788\uBA74 \uD53C\uD574 50%"
-      allyEffect: "\uBD80\uB52A\uD78C \uC6D0\uADC0, \uB3D9\uB8CC \uD53C\uD574 +10%"
-    - nodeName: "\uC53B\uAE40"
+      selfEffect: "\uC601\uD63C \uD68D\uB4DD\uB7C9 +10%"
+    - nodeName: "\uD0DD1 B"
       cost: 700
-      selfEffect: "\uB0B4 \uCCB4\uB825 30% \uC774\uD558\uC77C \uB54C \uD68C\uBCF5 2\uBC30"
-      allyEffect: "\uB3D9\uB8CC \uCCB4\uB825 30% \uC774\uD558\uBA74 \uB0B4\uAC00 \uC900 \uD53C\uD574\uC758 3%\uB97C \uB3D9\uB8CC\uAC00 \uD68C\uBCF5"
-    - nodeName: "\uC0B0\uC2E0 \uAC15\uB9BC"
+      selfEffect: "\uC601\uD63C\uC744 \uC8FC\uC6B8 \uB54C 10% \uD655\uB960\uB85C \uC8FC\uC704 \uAF43\uC78E \uD3ED\uBC1C 50%"
+    - nodeName: "\uAC01\uC131"
       cost: 1000
-      selfEffect: "30\uCD08\uB9C8\uB2E4 \uC8FC\uBCC0 4\uCE78 \uC6D0\uADC0\uB97C \uD06C\uAC8C \uBC00\uC5B4\uB0C4"
-      allyEffect: "\uB3D9\uB8CC\uAC00 \uC5B4\uB514 \uC788\uB4E0 \uB458 \uB2E4 \uCD5C\uB300 \uCCB4\uB825 10% \uD68C\uBCF5"
+      selfEffect: "\uD654\uBA74 \uC548 \uBAA8\uB4E0 \uC6D0\uADC0 80% + 2\uCD08 \uB290\uB824\uC9D0 (30\uCD08\uB9C8\uB2E4 \uC790\uB3D9)"
   growth: {fileID: 11400000, guid: 6fc9f3daf49d48b6a5118cf0ef3fad1f, type: 2}
+  sinnaerimConfig: {fileID: 11400000, guid: 6ed67e146f4e4e3cabc5a66188c1249e, type: 2}

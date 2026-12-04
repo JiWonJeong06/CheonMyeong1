@@ -117,6 +117,12 @@ namespace CheonMyeong
         [Tooltip("그림 크기 배율")]
         [Min(0.05f)] public float passiveShotScale = 0.7f;
 
+        [Header("신내림 (캐릭터별 칸, 성장 개편 4단계)")]
+        [Tooltip("기본 칸")] public SinnaerimEffect sinBasic = new SinnaerimEffect();
+        [Tooltip("택1 A")] public SinnaerimEffect sinChoiceA = new SinnaerimEffect();
+        [Tooltip("택1 B")] public SinnaerimEffect sinChoiceB = new SinnaerimEffect();
+        [Tooltip("각성 (30초마다 자동)")] public SinnaerimEffect sinAwaken = new SinnaerimEffect();
+
         public bool IsRanged => attackStyle == AttackStyle.Projectile;
     }
 }

@@ -117,7 +117,12 @@ namespace CheonMyeong
                 if (p.Character != null && p.Character.portrait != null) portraitImage.sprite = p.Character.portrait;
             }
             if (p != null) health.Set(p.Health / Mathf.Max(1f, p.MaxHealth));
-            if (p != null && healthText != null) healthText.text = $"{Mathf.CeilToInt(p.Health):N0} / {Mathf.CeilToInt(p.MaxHealth):N0}";
+            if (p != null && healthText != null)
+            {
+                string t = $"{Mathf.CeilToInt(p.Health):N0} / {Mathf.CeilToInt(p.MaxHealth):N0}";
+                if (p.Shield >= 1f) t += $" <color=#9FD8FF>+{Mathf.FloorToInt(p.Shield):N0}</color>"; // 신내림 보호막
+                healthText.text = t;
+            }
             exp.Set((float)gm.Exp / Mathf.Max(1, gm.ExpToNext));
             RefreshGrudge(gm);
             RefreshBoss(gm.CurrentBoss);

@@ -15,8 +15,8 @@ namespace CheonMyeong
         {
             public string nodeName;
             [Min(0)] public int cost;
+            [Tooltip("효과 설명 (실제 값은 SinnaerimConfig · CharacterStats 「신내림」)")]
             [TextArea] public string selfEffect;
-            [TextArea] public string allyEffect;
         }
 
         [Serializable]
@@ -68,6 +68,8 @@ namespace CheonMyeong
 
         [Tooltip("영력(캐릭터 레벨) 표")]
         public GrowthConfig growth;
+        [Tooltip("신내림 공통 칸 값 · 각성 간격")]
+        public SinnaerimConfig sinnaerimConfig;
 
         /// <summary>저장된 영력 레벨 (1부터)</summary>
         public int LevelOf(CharacterEntry c) =>

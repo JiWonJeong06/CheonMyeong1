@@ -241,45 +241,4 @@ namespace CheonMyeong
             else Release(r);
         }
     }
-
-    /// <summary>Pulse 그림을 사라지게 하는 도우미 (필요할 때 저절로 만들어짐)</summary>
-    public class SintongFxRunner : MonoBehaviour
-    {
-        static SintongFxRunner _instance;
-        public static SintongFxRunner Instance
-        {
-            get
-            {
-                if (_instance == null) _instance = new GameObject("SintongFxRunner").AddComponent<SintongFxRunner>();
-                return _instance;
-            }
-        }
-
-        struct Item { public SpriteRenderer r; public float t, total, scale; }
-        readonly List<Item> _items = new List<Item>();
-
-        public void Fade(SpriteRenderer r, float seconds, float scale)
-        {
-            _items.Add(new Item { r = r, t = 0f, total = Mathf.Max(0.01f, seconds), scale = scale });
-        }
-
-        void Update()
-        {
-            for (int i = _items.Count - 1; i >= 0; i--)
-            {
-                var it = _items[i];
-                it.t += Time.deltaTime;
-                float k = it.t / it.total;
-                if (it.r == null || k >= 1f)
-                {
-                    SintongFx.Release(it.r);
-                    _items.RemoveAt(i);
-                    continue;
-                }
-                var c = it.r.color; c.a = 1f - k * k; it.r.color = c;
-                it.r.transform.localScale = Vector3.one * it.scale * (0.85f + 0.25f * k);
-                _items[i] = it;
-            }
-        }
-    }
 }
