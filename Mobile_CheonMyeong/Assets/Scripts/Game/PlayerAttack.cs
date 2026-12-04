@@ -225,6 +225,7 @@ namespace CheonMyeong
             if (crit) dmg *= owner.CritMultiplier;
             var passive = owner.Passive;
             if (passive != null) dmg *= passive.DamageMultiplier(h);
+            dmg *= h.DamageTakenMultiplier;
             h.TakeDamage(dmg);
             if (basic && s.knockback > 0f && h is Enemy e)
                 e.Knockback(from, s.knockback);

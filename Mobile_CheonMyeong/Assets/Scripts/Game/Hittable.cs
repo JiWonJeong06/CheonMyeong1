@@ -27,12 +27,23 @@ namespace CheonMyeong
         /// <summary>플레이어 고유 패시브가 쓰는 기록 (한주원: 맞힌 횟수 · 낙인 끝나는 시각). 다시 나올 때 지운다.</summary>
         [System.NonSerialized] public int passiveHits;
         [System.NonSerialized] public float passiveMarkUntil = -1f;
+        /// <summary>신통력이 건 「받는 피해 +비율」 (한주원 결박부 각성)과 끝나는 시각</summary>
+        [System.NonSerialized] public float damageTakenBonus;
+        [System.NonSerialized] public float damageTakenBonusUntil = -1f;
 
         protected void ResetPassiveMarks()
         {
             passiveHits = 0;
             passiveMarkUntil = -1f;
+            damageTakenBonus = 0f;
+            damageTakenBonusUntil = -1f;
         }
+
+        /// <summary>지금 받는 피해 배율 (신통력 표식)</summary>
+        public float DamageTakenMultiplier => Time.time < damageTakenBonusUntil ? 1f + damageTakenBonus : 1f;
+
+        /// <summary>지금 체력 (적장 사냥이 가장 센 원귀를 고를 때)</summary>
+        public abstract float CurrentHealth { get; }
 
         /// <summary>표시용 색 (한주원 낙인 등). on = false면 원래 색으로.</summary>
         public virtual void SetTint(bool on, Color tint) { }

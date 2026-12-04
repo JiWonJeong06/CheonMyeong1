@@ -44,6 +44,8 @@ namespace CheonMyeong
         float _invulnerableLeft;
         float _dustSlowLeft;
         float _dustSlow;
+        Vector2 _dashTarget;
+        float _dashSpeed, _dashLeft;
 
         public CharacterStats Stats => stats;
         /// <summary>지금 플레이하는 캐릭터 (목록이 없으면 null)</summary>
@@ -59,6 +61,12 @@ namespace CheonMyeong
         public float MaxHealth => Base.maxHealth * (1f + S(SintongStat.MaxHealth));
         public float Health { get; private set; }
         public bool IsDead { get; private set; }
+        /// <summary>신통력 돌진 중 (조이스틱 이동 멈춤)</summary>
+        public bool IsDashing => _dashLeft > 0f;
+        /// <summary>마지막으로 움직인 방향</summary>
+        public Vector2 LastMoveDir { get; private set; } = Vector2.left;
+        /// <summary>지금 조이스틱 이동 방향 (멈춰 있으면 0)</summary>
+        public Vector2 MoveInput => _moveInput;
 
         /// <summary>스탯 신통력 합 (없으면 0)</summary>
         float S(SintongStat s) => Sintong != null ? Sintong.Stat(s) : 0f;
@@ -135,9 +143,10 @@ namespace CheonMyeong
 
         void Update()
         {
-            bool canMove = !IsDead && !IsSuppressed && _knockLeft <= 0f;
+            bool canMove = !IsDead && !IsSuppressed && _knockLeft <= 0f && _dashLeft <= 0f;
             _moveInput = canMove && joystick != null ? joystick.Direction : Vector2.zero;
             bool moving = _moveInput.sqrMagnitude > 0.0001f;
+            if (moving) LastMoveDir = _moveInput.normalized;
             if (UsesFrames) frames.SetMoving(moving);
             else if (animator != null) animator.SetBool(IsMovingHash, moving);
             UpdateFacing();
@@ -175,7 +184,16 @@ namespace CheonMyeong
                 _rb.position = (Vector2)HeldBy.position + HeldOffset;
                 return;
             }
-            if (_knockLeft > 0f)
+            if (_dashLeft > 0f && (IsSuppressed || _knockLeft > 0f))
+                _dashLeft = 0f; // 잡히거나 밀리면 돌진 끝
+            if (_dashLeft > 0f)
+            {
+                _dashLeft -= Time.fixedDeltaTime;
+                Vector2 step = Vector2.MoveTowards(_rb.position, _dashTarget, _dashSpeed * Time.fixedDeltaTime) - _rb.position;
+                _rb.linearVelocity = step / Time.fixedDeltaTime;
+                if (step.sqrMagnitude < 0.00001f) _dashLeft = 0f;
+            }
+            else if (_knockLeft > 0f)
             {
                 _knockLeft -= Time.fixedDeltaTime;
                 Vector2 step = Vector2.MoveTowards(_rb.position, _knockTarget, knockbackSpeed * Time.fixedDeltaTime) - _rb.position;
@@ -218,6 +236,22 @@ namespace CheonMyeong
         }
 
         public bool IsInvulnerable => _invulnerableLeft > 0f;
+
+        /// <summary>신통력 돌진: target까지 speed로 움직인다 (건물에 막히면 거기서 멈춤). 너무 오래 걸리면 끝낸다.</summary>
+        public void Dash(Vector2 target, float speed)
+        {
+            if (IsDead || IsSuppressed || speed <= 0f) return;
+            if (MapArea.Instance != null) target = MapArea.Instance.ClampInside(target);
+            _dashTarget = target;
+            _dashSpeed = speed;
+            _dashLeft = Vector2.Distance(_rb.position, target) / speed + 0.15f;
+        }
+
+        /// <summary>seconds 동안 피해를 받지 않음 (이미 더 길면 그대로)</summary>
+        public void GrantInvulnerable(float seconds)
+        {
+            if (seconds > _invulnerableLeft) _invulnerableLeft = seconds;
+        }
         bool UsesFrames => frames != null && Character != null;
 
         /// <summary>방어력 (받는 피해 × 100 / (100 + 방어력))</summary>

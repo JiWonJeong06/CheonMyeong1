@@ -41,6 +41,45 @@ TextureImporter:
   - first:
       213: 1578184355531711686
     second: Sintong-Sheet_Warn
+  - first:
+      213: 204268677615623535
+    second: Sintong-Sheet_Sword
+  - first:
+      213: 4474294583890617007
+    second: Sintong-Sheet_Blades
+  - first:
+      213: 7315937732936811712
+    second: Sintong-Sheet_Spin
+  - first:
+      213: -6424905164853289477
+    second: Sintong-Sheet_Shock
+  - first:
+      213: 9076146091364002685
+    second: Sintong-Sheet_Crack
+  - first:
+      213: -1979210591262334852
+    second: Sintong-Sheet_Knife
+  - first:
+      213: 7654158942679209989
+    second: Sintong-Sheet_Arrow
+  - first:
+      213: 2549048348788593116
+    second: Sintong-Sheet_Spikes
+  - first:
+      213: -8089541275747080051
+    second: Sintong-Sheet_Moon
+  - first:
+      213: -1355370310541423761
+    second: Sintong-Sheet_SlashMark
+  - first:
+      213: 6658006054662617807
+    second: Sintong-Sheet_Arc
+  - first:
+      213: 4355058054571900007
+    second: Sintong-Sheet_Petal
+  - first:
+      213: -1138246500721477611
+    second: Sintong-Sheet_Wind
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -164,7 +203,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 20652f9b05b342399afae75fe24bb025
+      spriteID: 84f4f2f3bc434c2590c29667746df4d8
       internalID: 3336279282611803786
       vertices: []
       indices: 
@@ -186,7 +225,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9298ac2831034925961922887ae851f5
+      spriteID: 8bf03ca1f34243ca865c8f3e5919274b
       internalID: 8624637738785755643
       vertices: []
       indices: 
@@ -208,7 +247,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bbdfe956cd564b3188e45b7c55204c16
+      spriteID: bbec228898fa44efae7d1944fc36a95b
       internalID: -4951035573500637683
       vertices: []
       indices: 
@@ -230,7 +269,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 87970908801542a79522e98e8da8d306
+      spriteID: 835a603a8bcb4774b07601dc36b2062c
       internalID: -4829977050213278274
       vertices: []
       indices: 
@@ -252,7 +291,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c4e65f75d474ce88a87d296819185ff
+      spriteID: cd07051b478d4981937aa67e2ed19330
       internalID: -2311165465637060032
       vertices: []
       indices: 
@@ -274,7 +313,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5877364e48a1463280ac871f8369f38b
+      spriteID: 17c73ce76a504d488bca60c10bc53a34
       internalID: -6266805302291942472
       vertices: []
       indices: 
@@ -296,7 +335,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 65ce02de8a2f46beb4c93dc585a3e8d8
+      spriteID: 9b4ac29d140d4fa99b64eba294c667ed
       internalID: 5977782260184798279
       vertices: []
       indices: 
@@ -318,7 +357,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85eb9b6572fe4e7b9db5f76641efa9c4
+      spriteID: 58679e6692974f52bec599de25937aa7
       internalID: -2385090805523171993
       vertices: []
       indices: 
@@ -340,7 +379,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a021a4960f5b4184b2a53c282c333ef4
+      spriteID: 9a270560674b4a288f03f89321a28e01
       internalID: -104319846775861531
       vertices: []
       indices: 
@@ -362,7 +401,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 67ace572e7ea4d8bb0675e15806f8134
+      spriteID: 3206c17a0c264e7a8d441477a31c72d6
       internalID: -8974716395950295370
       vertices: []
       indices: 
@@ -384,7 +423,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c5e6e5280d0460e95b65c70538dc7a3
+      spriteID: c4fd89bc8b404240b644a9b832def959
       internalID: -6357417568751191760
       vertices: []
       indices: 
@@ -406,7 +445,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a0d47c2299864aa697b2d705bcfabd57
+      spriteID: 5ee003e0e80a44248d95dc728d1a1828
       internalID: 8744901005619618943
       vertices: []
       indices: 
@@ -428,8 +467,294 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 235440f748c449ac96079040ef9c36b5
+      spriteID: 881cc62210f84be08beb2e7734840bee
       internalID: 1578184355531711686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Sword
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 8
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad5368d1021848ffb8f72501a2b610b5
+      internalID: 204268677615623535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Blades
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c546ee6f76c446c4a91cf9c3477d21ae
+      internalID: 4474294583890617007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Spin
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7ca77115e4641b7930f43627ff02065
+      internalID: 7315937732936811712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Shock
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11ae577133f94d17a0ccf79fc00b298e
+      internalID: -6424905164853289477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Crack
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df955e077de245bdac4211019fdfee75
+      internalID: 9076146091364002685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Knife
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 0
+        width: 16
+        height: 6
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67a772bf951b4b159ee6e9c1cc3b519b
+      internalID: -1979210591262334852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Arrow
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 0
+        width: 20
+        height: 5
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18c9478071f34888b1ddbd8be10722ff
+      internalID: 7654158942679209989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Spikes
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c0a4e96b1d8404b94d57520bb1f2b9c
+      internalID: 2549048348788593116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Moon
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32813c03ab8c45f6a65691f5375ce03e
+      internalID: -8089541275747080051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_SlashMark
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 0
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec83121fb93847dc89a75c30565d768c
+      internalID: -1355370310541423761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Arc
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b0110349e4d4806986b86653b37318e
+      internalID: 6658006054662617807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Petal
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 0
+        width: 8
+        height: 6
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 870980d07cad4b649911f7a84814d32b
+      internalID: 4355058054571900007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sintong-Sheet_Wind
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d71e8f4df6a439fa244faaa5be878fd
+      internalID: -1138246500721477611
       vertices: []
       indices: 
       edges: []
@@ -438,7 +763,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 05976a3b1c5a475d914d2672842887cd
+    spriteID: 23d39c6f8c124b13aa0d38b46216acd3
     internalID: 0
     vertices: []
     indices: 
@@ -461,6 +786,19 @@ TextureImporter:
       Sintong-Sheet_Rocket: -6357417568751191760
       Sintong-Sheet_Burst: 8744901005619618943
       Sintong-Sheet_Warn: 1578184355531711686
+      Sintong-Sheet_Sword: 204268677615623535
+      Sintong-Sheet_Blades: 4474294583890617007
+      Sintong-Sheet_Spin: 7315937732936811712
+      Sintong-Sheet_Shock: -6424905164853289477
+      Sintong-Sheet_Crack: 9076146091364002685
+      Sintong-Sheet_Knife: -1979210591262334852
+      Sintong-Sheet_Arrow: 7654158942679209989
+      Sintong-Sheet_Spikes: 2549048348788593116
+      Sintong-Sheet_Moon: -8089541275747080051
+      Sintong-Sheet_SlashMark: -1355370310541423761
+      Sintong-Sheet_Arc: 6658006054662617807
+      Sintong-Sheet_Petal: 4355058054571900007
+      Sintong-Sheet_Wind: -1138246500721477611
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

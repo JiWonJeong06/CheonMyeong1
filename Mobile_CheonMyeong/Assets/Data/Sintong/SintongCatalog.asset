@@ -36,6 +36,22 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0d38e3a08cf043149939617557e620b9, type: 2}
   - {fileID: 11400000, guid: 0950df05713745bda23842ac301d7b12, type: 2}
   - {fileID: 11400000, guid: 1c11eda98b6f4f7896c859982f937b70, type: 2}
+  - {fileID: 11400000, guid: 4c054266c4f14247809c00d8fb44b8e1, type: 2}
+  - {fileID: 11400000, guid: 5fa6ebc65b5549efb9f5ed9bd494903e, type: 2}
+  - {fileID: 11400000, guid: a4b20e3e9d2c4209aa07537d566653d2, type: 2}
+  - {fileID: 11400000, guid: 15676c2cf6fd46c3abc8e21864a5e67f, type: 2}
+  - {fileID: 11400000, guid: 75389a554cd94a41bbdfa5985693e4b2, type: 2}
+  - {fileID: 11400000, guid: 9ddb5d4f8c884e099028e5dd542bcfe5, type: 2}
+  - {fileID: 11400000, guid: 9e8493a36c094de5aaab8237f5078a22, type: 2}
+  - {fileID: 11400000, guid: a45893c10f6a4c2db6af82e2be131c80, type: 2}
+  - {fileID: 11400000, guid: 8b9d4109b6c84849ab89c26bb66229fe, type: 2}
+  - {fileID: 11400000, guid: 77945ddc0b1a4065a9aaecb859de470c, type: 2}
+  - {fileID: 11400000, guid: 666e893860d74c7abc6fda394cade6cd, type: 2}
+  - {fileID: 11400000, guid: 20d01267bede4cd5a495f3230e2a8830, type: 2}
+  - {fileID: 11400000, guid: fa554e6dc81b44bab2acd37d6db4f595, type: 2}
+  - {fileID: 11400000, guid: 55a770dee2da450db48c355d41691a93, type: 2}
+  - {fileID: 11400000, guid: 5615eea6b08c475b9adec8076d3ba80e, type: 2}
+  - {fileID: 11400000, guid: 0bab40a715ad4ce88ad33eeb72a17a7a, type: 2}
   attackSlots: 6
   statSlots: 6
   fullHealRatio: 0.1

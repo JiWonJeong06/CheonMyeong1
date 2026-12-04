@@ -143,6 +143,7 @@ namespace CheonMyeong
         }
 
         public override float HealthRatio => MaxHealth > 0f ? Mathf.Clamp01(Health / MaxHealth) : 0f;
+        public override float CurrentHealth => Health;
 
         // 보스는 기절·묶기가 걸리지 않고 잠깐 느려지기만 한다
         float _slowUntil, _slowRatio;

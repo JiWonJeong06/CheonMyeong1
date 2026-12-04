@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 148b7b03de26467188bc25c1fef87541, type: 3}
+  m_Name: Ex_KnifeBounce
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.SintongData
+  displayName: "\uC2E0\uCE7C \uD295\uAE30\uAE30"
+  icon: {fileID: -4956439315909162809, guid: 9994af95a0d3ff64ca2221cc7032b722, type: 3}
+  levelDescriptions:
+  - "\uC2E0\uCE7C\uC774 \uC6D0\uADC0\uC5D0\uC11C \uB2E4\uC74C \uC6D0\uADC0\uB85C 5\uBC88 \uD295\uAE34\uB2E4. \uAC01 \uACF5\uACA9\uB825\uC758 70%"
+  - "6\uBC88 \uD295\uAE40"
+  - "\uD53C\uD574 85%"
+  - "\uC2E0\uCE7C +1\uC790\uB8E8"
+  - "8\uBC88 \uD295\uAE40"
+  - "\uD295\uAE38 \uB54C\uB9C8\uB2E4 \uD53C\uD574 +15%\uC529 \uC313\uC784"
+  kind: 0
+  ownerCharacterId: leeara
+  stat: 0
+  perLevel: 0
+  statMaxLevel: 5
+  behavior: 16
+  usesProjectileCount: 1
+  levels:
+  - cooldown: 3
+    damage: 0.7
+    count: 1
+    radius: 0
+    duration: 0
+    interval: 0
+    subCount: 5
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 3
+    damage: 0.7
+    count: 1
+    radius: 0
+    duration: 0
+    interval: 0
+    subCount: 6
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 3
+    damage: 0.85
+    count: 1
+    radius: 0
+    duration: 0
+    interval: 0
+    subCount: 6
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 3
+    damage: 0.85
+    count: 2
+    radius: 0
+    duration: 0
+    interval: 0
+    subCount: 6
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 3
+    damage: 0.85
+    count: 2
+    radius: 0
+    duration: 0
+    interval: 0
+    subCount: 8
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 3
+    damage: 0.85
+    count: 2
+    radius: 0
+    duration: 0
+    interval: 0
+    subCount: 8
+    bonusDamage: 0.15
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  range: 6
+  speed: 12
+  hitRadius: 0.35
+  spread: 3.5
+  bossDamageMultiplier: 1
+  spriteScale: 1
+  sprite: {fileID: -1979210591262334852, guid: a36422786d6e4833881ae26467e81d96, type: 3}
+  sprite2: {fileID: 0}
+  burstSprite: {fileID: 0}

@@ -40,6 +40,8 @@ MonoBehaviour:
     bonusRadius: 0
     control: 0
     slow: 0.2
+    push: 0
+    minDamage: 0
   - cooldown: 0
     damage: 0.12
     count: 0
@@ -51,6 +53,8 @@ MonoBehaviour:
     bonusRadius: 0
     control: 0
     slow: 0.2
+    push: 0
+    minDamage: 0
   - cooldown: 0
     damage: 0.18
     count: 0
@@ -62,6 +66,8 @@ MonoBehaviour:
     bonusRadius: 0
     control: 0
     slow: 0.2
+    push: 0
+    minDamage: 0
   - cooldown: 0
     damage: 0.18
     count: 0
@@ -73,6 +79,8 @@ MonoBehaviour:
     bonusRadius: 0
     control: 0
     slow: 0.3
+    push: 0
+    minDamage: 0
   - cooldown: 0
     damage: 0.24
     count: 0
@@ -84,6 +92,8 @@ MonoBehaviour:
     bonusRadius: 0
     control: 0
     slow: 0.3
+    push: 0
+    minDamage: 0
   - cooldown: 5
     damage: 0.24
     count: 0
@@ -95,9 +105,13 @@ MonoBehaviour:
     bonusRadius: 0
     control: 1
     slow: 0.3
+    push: 0
+    minDamage: 0
   range: 5
   speed: 8
   hitRadius: 0.35
+  spread: 1.5
+  bossDamageMultiplier: 1
   spriteScale: 1
   sprite: {fileID: -104319846775861531, guid: a36422786d6e4833881ae26467e81d96, type: 3}
   sprite2: {fileID: 0}

@@ -22,6 +22,23 @@ namespace CheonMyeong
         Rope,       // 금줄 결계
         Jegi,       // 제기
         Rocket,     // 신기전
+        // 캐릭터 전용
+        SwordDance,   // 하영 검무
+        SevenSwords,  // 하영 칠성 검비
+        BindCharm,    // 한주원 결박부
+        WardCharm,    // 한주원 벽사부
+        IronCharge,   // 박규혁 철기 돌격
+        GroundSlam,   // 박규혁 땅 찍기
+        KnifeBounce,  // 이아라 신칼 튕기기
+        KnifePlant,   // 이아라 신칼 꽂기
+        WhistleArrow, // 최환조 효시
+        ArrowRain,    // 최환조 화살비
+        FullMoon,     // 신지현 만월 베기
+        Whirl,        // 신지현 휘몰이
+        HuntGeneral,  // 임훈 적장 사냥
+        SpearSweep,   // 임훈 창 휘두르기
+        PetalDance,   // 심여레 꽃잎 춤
+        WindWall,     // 심여레 바람벽
     }
 
     /// <summary>스탯 신통력이 올리는 것</summary>
@@ -61,6 +78,8 @@ namespace CheonMyeong
         [Tooltip("각성 · 추가 범위 반지름 (칸)")] public float bonusRadius;
         [Tooltip("기절 · 묶기 시간 (초)")] public float control;
         [Tooltip("느려짐 (0.2 = 이동 속도 -20%)")] public float slow;
+        [Tooltip("밀어내는 거리 (칸)")] public float push;
+        [Tooltip("피해 최소 (연쇄로 줄어드는 피해의 하한, 공격력의 비율)")] public float minDamage;
     }
 
     /// <summary>
@@ -95,6 +114,8 @@ namespace CheonMyeong
         [Tooltip("노리는 거리 · 던지는 거리 (칸)")] public float range = 5f;
         [Tooltip("날아가는 속도 (칸/초) · 방울 도는 속도 (도/초)")] public float speed = 8f;
         [Tooltip("물건이 원귀에 닿는 판정 반지름 (칸)")] public float hitRadius = 0.35f;
+        [Tooltip("흩어지는 반지름 · 연쇄 거리 · 도는 반지름 · 부채꼴 각도 (신통력마다 설명)")] public float spread = 1.5f;
+        [Tooltip("보스에게 주는 피해 배율 (적장 사냥 0.6)")] public float bossDamageMultiplier = 1f;
         [Tooltip("그림 크기 배율")] public float spriteScale = 1f;
         [Tooltip("보이는 그림 (부적 · 방울 · 새 · 맷돌 · 부채 · 제기 · 신기전 · 금줄 고리)")] public Sprite sprite;
         [Tooltip("두 번째 그림 (장판 · 깃털 · 예고 그림자 · 벼락)")] public Sprite sprite2;

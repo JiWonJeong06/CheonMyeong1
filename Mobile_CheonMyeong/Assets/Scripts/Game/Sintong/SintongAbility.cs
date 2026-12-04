@@ -37,6 +37,22 @@ namespace CheonMyeong
                 case SintongBehavior.Rope: a = new RopeAbility(); break;
                 case SintongBehavior.Jegi: a = new JegiAbility(); break;
                 case SintongBehavior.Rocket: a = new RocketAbility(); break;
+                case SintongBehavior.SwordDance: a = new SwordDanceAbility(); break;
+                case SintongBehavior.SevenSwords: a = new SevenSwordsAbility(); break;
+                case SintongBehavior.BindCharm: a = new BindCharmAbility(); break;
+                case SintongBehavior.WardCharm: a = new WardCharmAbility(); break;
+                case SintongBehavior.IronCharge: a = new IronChargeAbility(); break;
+                case SintongBehavior.GroundSlam: a = new GroundSlamAbility(); break;
+                case SintongBehavior.KnifeBounce: a = new KnifeBounceAbility(); break;
+                case SintongBehavior.KnifePlant: a = new KnifePlantAbility(); break;
+                case SintongBehavior.WhistleArrow: a = new WhistleArrowAbility(); break;
+                case SintongBehavior.ArrowRain: a = new ArrowRainAbility(); break;
+                case SintongBehavior.FullMoon: a = new FullMoonAbility(); break;
+                case SintongBehavior.Whirl: a = new WhirlAbility(); break;
+                case SintongBehavior.HuntGeneral: a = new HuntGeneralAbility(); break;
+                case SintongBehavior.SpearSweep: a = new SpearSweepAbility(); break;
+                case SintongBehavior.PetalDance: a = new PetalDanceAbility(); break;
+                case SintongBehavior.WindWall: a = new WindWallAbility(); break;
                 default: return null;
             }
             a.owner = owner;
@@ -54,6 +70,7 @@ namespace CheonMyeong
         protected void Hit(Hittable h, float ratio, Vector2 from)
         {
             if (h == null || !h.CanBeHit || P == null) return;
+            if (h.TargetPriority >= 2) ratio *= data.bossDamageMultiplier;
             PlayerAttack.ApplyHit(P, h, from, ratio, false);
         }
 
@@ -111,6 +128,46 @@ namespace CheonMyeong
                 (result[i], result[k]) = (result[k], result[i]);
             }
             if (result.Count > n) result.RemoveRange(n, result.Count - n);
+        }
+
+        /// <summary>range 안에서 둘레 radius에 원귀가 가장 많이 모인 원귀 (무리 가운데). 없으면 null.</summary>
+        protected static Hittable Densest(Vector2 center, float range, float radius, List<Hittable> buffer)
+        {
+            InRange(center, range, buffer);
+            Hittable best = null;
+            int bestN = -1;
+            float r2 = radius * radius;
+            for (int i = 0; i < buffer.Count; i++)
+            {
+                Vector2 p = buffer[i].transform.position;
+                int n = 0;
+                for (int k = 0; k < buffer.Count; k++)
+                    if (((Vector2)buffer[k].transform.position - p).sqrMagnitude <= r2) n++;
+                if (n > bestN) { bestN = n; best = buffer[i]; }
+            }
+            return best;
+        }
+
+        /// <summary>center 둘레 radius 안에 맞을 수 있는 것이 있는지</summary>
+        protected static bool AnyWithin(Vector2 center, float radius)
+        {
+            var all = Hittable.All;
+            for (int i = 0; i < all.Count; i++)
+            {
+                var h = all[i];
+                if (h == null || !h.CanBeHit) continue;
+                float r = radius + h.Radius;
+                if (((Vector2)h.transform.position - center).sqrMagnitude <= r * r) return true;
+            }
+            return false;
+        }
+
+        /// <summary>그림을 방향 dir로 돌림 (원본 그림은 왼쪽을 향함)</summary>
+        protected static void Face(SpriteRenderer r, Vector2 dir)
+        {
+            float ang = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            r.transform.rotation = Quaternion.Euler(0f, 0f, ang - 180f);
+            r.flipY = dir.x > 0f;
         }
 
         protected static Vector2 RandomAround(Vector2 c, float min, float max) =>

@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 148b7b03de26467188bc25c1fef87541, type: 3}
+  m_Name: Ex_HuntGeneral
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.SintongData
+  displayName: "\uC801\uC7A5 \uC0AC\uB0E5"
+  icon: {fileID: -8216043770169978493, guid: 9994af95a0d3ff64ca2221cc7032b722, type: 3}
+  levelDescriptions:
+  - "\uAC00\uC7A5 \uC13C \uC6D0\uADC0(\uBCF4\uC2A4 > \uC911\uD615)\uC5D0\uAC8C \uB2EC\uB824\uB4E4\uC5B4 \uACF5\uACA9\uB825\uC758 300%\uB85C \uCC0C\uB974\uACE0 \uB3CC\uC544\uC634 (\uCD5C\uB300 5\uCE78, \uC774\uB3D9 \uC911 \uBB34\uC801, \uBCF4\uC2A4\uC5D0\uAC8C\uB294 60%)"
+  - "\uD53C\uD574 380%"
+  - "\uC7AC\uC0AC\uC6A9 5\uCD08"
+  - "\uD53C\uD574 460%"
+  - "\uCD5C\uB300 6\uCE78, \uD53C\uD574 550%"
+  - "\uCC0C\uB978 \uC790\uB9AC \uCDA9\uACA9 150% (\uBC18\uC9C0\uB984 1.8)"
+  kind: 0
+  ownerCharacterId: imhun
+  stat: 0
+  perLevel: 0
+  statMaxLevel: 5
+  behavior: 22
+  usesProjectileCount: 0
+  levels:
+  - cooldown: 6
+    damage: 3.0
+    count: 0
+    radius: 5
+    duration: 0
+    interval: 0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 6
+    damage: 3.8
+    count: 0
+    radius: 5
+    duration: 0
+    interval: 0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 5
+    damage: 3.8
+    count: 0
+    radius: 5
+    duration: 0
+    interval: 0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 5
+    damage: 4.6
+    count: 0
+    radius: 5
+    duration: 0
+    interval: 0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 5
+    damage: 5.5
+    count: 0
+    radius: 6
+    duration: 0
+    interval: 0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 5
+    damage: 5.5
+    count: 0
+    radius: 6
+    duration: 0
+    interval: 0
+    subCount: 0
+    bonusDamage: 1.5
+    bonusRadius: 1.8
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  range: 5
+  speed: 16
+  hitRadius: 0.35
+  spread: 1.5
+  bossDamageMultiplier: 0.6
+  spriteScale: 1
+  sprite: {fileID: -6424905164853289477, guid: a36422786d6e4833881ae26467e81d96, type: 3}
+  sprite2: {fileID: -6424905164853289477, guid: a36422786d6e4833881ae26467e81d96, type: 3}
+  burstSprite: {fileID: 8744901005619618943, guid: a36422786d6e4833881ae26467e81d96, type: 3}

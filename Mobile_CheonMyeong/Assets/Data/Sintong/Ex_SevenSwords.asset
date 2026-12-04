@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 148b7b03de26467188bc25c1fef87541, type: 3}
+  m_Name: Ex_SevenSwords
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.SintongData
+  displayName: "\uCE60\uC131 \uAC80\uBE44"
+  icon: {fileID: 8725777997397715581, guid: 9994af95a0d3ff64ca2221cc7032b722, type: 3}
+  levelDescriptions:
+  - "\uC6D0\uADC0 \uBB34\uB9AC \uC704\uB85C \uCE7C \uC77C\uACF1 \uC790\uB8E8\uAC00 \uC3DF\uC544\uC9C4\uB2E4. \uAC01 \uACF5\uACA9\uB825\uC758 70% (\uBC18\uC9C0\uB984 0.5)"
+  - "\uD53C\uD574 85%"
+  - "\uC7AC\uC0AC\uC6A9 4.5\uCD08"
+  - "\uD53C\uD574 100%"
+  - "\uD53C\uD574 120%, \uBC18\uC9C0\uB984 0.7"
+  - "\uAF42\uD78C \uC790\uB9AC \uCE7C\uB0A0 \uC7A5\uD310 2\uCD08, 0.5\uCD08\uB9C8\uB2E4 15%"
+  kind: 0
+  ownerCharacterId: hayoung
+  stat: 0
+  perLevel: 0
+  statMaxLevel: 5
+  behavior: 11
+  usesProjectileCount: 0
+  levels:
+  - cooldown: 5
+    damage: 0.7
+    count: 7
+    radius: 0.5
+    duration: 0
+    interval: 0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 5
+    damage: 0.85
+    count: 7
+    radius: 0.5
+    duration: 0
+    interval: 0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 4.5
+    damage: 0.85
+    count: 7
+    radius: 0.5
+    duration: 0
+    interval: 0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 4.5
+    damage: 1.0
+    count: 7
+    radius: 0.5
+    duration: 0
+    interval: 0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 4.5
+    damage: 1.2
+    count: 7
+    radius: 0.7
+    duration: 0
+    interval: 0
+    subCount: 0
+    bonusDamage: 0
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  - cooldown: 4.5
+    damage: 1.2
+    count: 7
+    radius: 0.7
+    duration: 2
+    interval: 0.5
+    subCount: 0
+    bonusDamage: 0.15
+    bonusRadius: 0
+    control: 0
+    slow: 0
+    push: 0
+    minDamage: 0
+  range: 6
+  speed: 0
+  hitRadius: 0.35
+  spread: 1.5
+  bossDamageMultiplier: 1
+  spriteScale: 1
+  sprite: {fileID: 204268677615623535, guid: a36422786d6e4833881ae26467e81d96, type: 3}
+  sprite2: {fileID: 4474294583890617007, guid: a36422786d6e4833881ae26467e81d96, type: 3}
+  burstSprite: {fileID: 8744901005619618943, guid: a36422786d6e4833881ae26467e81d96, type: 3}

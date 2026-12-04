@@ -218,6 +218,7 @@ namespace CheonMyeong
         }
 
         public override float HealthRatio => Mathf.Clamp01(_health / _maxHealth);
+        public override float CurrentHealth => _health;
 
         protected bool IsStunned => Time.time < _stunUntil;
         float SlowNow => Time.time < _slowUntil ? _slowRatio : 0f;
