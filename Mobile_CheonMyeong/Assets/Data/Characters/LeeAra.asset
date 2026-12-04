@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: LeeAra
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.CharacterStats
   displayName: "\uC774\uC544\uB77C"
-  maxHealth: 85
+  maxHealth: 850
   moveSpeed: 4.2
   attackStyle: 2
-  attackPower: 27
+  attackPower: 270
   attacksPerSecond: 1.37
   attackRange: 12
   attackArcDegrees: 90

@@ -90,7 +90,7 @@ namespace CheonMyeong
                 {
                     yield return Grab(stats.grabWindupSeconds, stats.grabRange, stats.grabHoldRadius,
                                       At(stats.grabRotations, _stage, 1f), stats.grabSecondsPerTurn,
-                                      stats.grabRange * stats.grabThrowMultiplier, At(stats.grabSlamDamage, _stage, 20f),
+                                      stats.grabRange * stats.grabThrowMultiplier, At(stats.grabSlamDamage, _stage, 200f),
                                       At(stats.grabSuppressSeconds, _stage, 3f));
                     _grabCd = stats.grabCooldown;
                 }
@@ -115,7 +115,7 @@ namespace CheonMyeong
 
         IEnumerator Basic(float damageMultiplier)
         {
-            yield return BasicAttack(stats.basicRange, stats.basicArcDegrees, At(stats.basicDamage, _stage, 20f) * damageMultiplier,
+            yield return BasicAttack(stats.basicRange, stats.basicArcDegrees, At(stats.basicDamage, _stage, 200f) * damageMultiplier,
                                      stats.basicWindup, stats.basicRecovery, 0f, stats.moveSpeed, 3f);
             _basicCd = At(stats.basicCooldown, _stage, 2f);
         }
@@ -299,7 +299,7 @@ namespace CheonMyeong
                 if (!p.IsDead)
                 {
                     if (d <= stats.quakeInnerRadius) p.Kill();
-                    else if (d <= stats.quakeOuterRadius + p.Radius) p.TakeDamage(At(stats.quakeDamage, _stage, 30f));
+                    else if (d <= stats.quakeOuterRadius + p.Radius) p.TakeDamage(At(stats.quakeDamage, _stage, 300f));
                 }
                 FxPlayer.Play(burstFxFrames, center, 0f, FxScale(burstFxFrames, stats.quakeOuterRadius), 0.08f, 20);
                 MakePit(center);

@@ -670,7 +670,7 @@ namespace CheonMyeong
             RunCoins += c.Value;
             Player p = Player.Instance;
             if (p != null && c.DamageRatio > 0f)
-                p.TakeDamage(p.Health * c.DamageRatio);
+                p.TakeDamage(p.Health * c.DamageRatio, false, true); // 지금 체력의 % 피해라 방어력 무시
             if (p != null && c.Slow > 0f)
                 p.CoinSlow = Mathf.Min(_coinSlowCap, p.CoinSlow + c.Slow);
             c.gameObject.SetActive(false);

@@ -11,7 +11,7 @@ namespace CheonMyeong
 
     /// <summary>
     /// 캐릭터 기본 스탯. Assets/Data/Characters 의 에셋을 Inspector에서 고친다.
-    /// 값은 PC 천명 Unity 데이터 그대로. 거리·속도 단위는 맵 기준 유닛 (맵 타일 1칸 = 1유닛 = 64px).
+    /// 값은 PC 천명 Unity 데이터 그대로, 체력·공격력만 ×10 (성장 개편 2026-12-04). 거리·속도 단위는 맵 기준 유닛 (맵 타일 1칸 = 1유닛 = 64px).
     /// 고유 패시브·전용 신통력은 개편 예정이라 아직 없다.
     /// </summary>
     [CreateAssetMenu(menuName = "CheonMyeong/Character Stats", fileName = "CharacterStats")]
@@ -19,13 +19,15 @@ namespace CheonMyeong
     {
         [Header("기본")]
         public string displayName = "하영";
-        [Min(1)] public float maxHealth = 150f;
+        [Min(1)] public float maxHealth = 1500f;
+        [Tooltip("방어력: 받는 피해 × 100 / (100 + 방어력). 50 → 약 33% 감소, 100 → 50% 감소")]
+        [Min(0)] public float defense;
         [Tooltip("이동 속도 (유닛/초, 1유닛 = 64px)")]
         [Min(0)] public float moveSpeed = 5f;
 
         [Header("공격")]
         public AttackStyle attackStyle = AttackStyle.MeleeSlash;
-        [Min(0)] public float attackPower = 20f;
+        [Min(0)] public float attackPower = 200f;
         [Tooltip("초당 공격 횟수")]
         [Min(0.01f)] public float attacksPerSecond = 0.8f;
         [Tooltip("근접: 베는 거리 / 원거리: 적을 찾는 거리이자 투사체가 날아가는 거리 (유닛)")]

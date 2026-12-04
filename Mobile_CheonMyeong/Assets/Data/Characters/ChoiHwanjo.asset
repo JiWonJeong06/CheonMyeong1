@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: ChoiHwanjo
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.CharacterStats
   displayName: "\uCD5C\uD658\uC870"
-  maxHealth: 75
+  maxHealth: 750
   moveSpeed: 4.8
   attackStyle: 2
-  attackPower: 36
+  attackPower: 360
   attacksPerSecond: 1.09
   attackRange: 16
   attackArcDegrees: 90

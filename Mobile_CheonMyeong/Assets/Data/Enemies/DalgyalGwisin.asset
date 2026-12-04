@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: DalgyalGwisin
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.EnemyStats
   displayName: "\uB2EC\uAC40\uADC0\uC2E0"
-  maxHealth: 10
+  maxHealth: 100
   moveSpeed: 2.6667
-  contactDamage: 8
+  contactDamage: 80
   contactDamageInterval: 1
   deathDuration: 0.6666667
   expReward: 2

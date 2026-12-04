@@ -121,7 +121,7 @@ namespace CheonMyeong
             if (attackDescText != null) attackDescText.text = cur.basicAttackDescription;
             var s = cur.stats;
             string[] vals = s != null
-                ? new[] { $"{s.maxHealth:0}", $"{s.attackPower:0}", $"{s.attacksPerSecond:0.##}/초", $"{s.moveSpeed:0.##}", $"{s.attackRange:0.##}" }
+                ? new[] { $"{s.maxHealth:N0}", $"{s.attackPower:N0}", $"{s.attacksPerSecond:0.##}/초", $"{s.moveSpeed:0.##}", $"{s.attackRange:0.##}" }
                 : new[] { "-", "-", "-", "-", "-" };
             for (int i = 0; statValues != null && i < statValues.Length; i++)
                 if (statValues[i] != null) statValues[i].text = i < vals.Length ? vals[i] : "-";

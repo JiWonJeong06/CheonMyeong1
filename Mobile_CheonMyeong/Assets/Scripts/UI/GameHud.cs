@@ -117,7 +117,7 @@ namespace CheonMyeong
                 if (p.Character != null && p.Character.portrait != null) portraitImage.sprite = p.Character.portrait;
             }
             if (p != null) health.Set(p.Health / Mathf.Max(1f, p.MaxHealth));
-            if (p != null && healthText != null) healthText.text = $"{Mathf.CeilToInt(p.Health)} / {Mathf.CeilToInt(p.MaxHealth)}";
+            if (p != null && healthText != null) healthText.text = $"{Mathf.CeilToInt(p.Health):N0} / {Mathf.CeilToInt(p.MaxHealth):N0}";
             exp.Set((float)gm.Exp / Mathf.Max(1, gm.ExpToNext));
             RefreshGrudge(gm);
             RefreshBoss(gm.CurrentBoss);

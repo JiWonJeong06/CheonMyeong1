@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: LimHoon
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.CharacterStats
   displayName: "\uC784\uD6C8"
-  maxHealth: 135
+  maxHealth: 1350
   moveSpeed: 4
   attackStyle: 1
-  attackPower: 35
+  attackPower: 350
   attacksPerSecond: 1.24
   attackRange: 3
   attackArcDegrees: 12

@@ -203,12 +203,19 @@ namespace CheonMyeong
         public bool IsInvulnerable => _invulnerableLeft > 0f;
         bool UsesFrames => frames != null && Character != null;
 
-        public void TakeDamage(float amount, bool ignoreInvulnerable = false)
+        /// <summary>방어력 (받는 피해 × 100 / (100 + 방어력))</summary>
+        public float Defense => Mathf.Max(0f, stats.defense);
+
+        /// <param name="ignoreInvulnerable">독처럼 무적 시간을 무시하는 피해</param>
+        /// <param name="ignoreDefense">지금 체력의 % 피해처럼 방어력을 무시하는 피해 (억쇠 엽전)</param>
+        public void TakeDamage(float amount, bool ignoreInvulnerable = false, bool ignoreDefense = false)
         {
             if (IsDead || amount <= 0f || DevCheats.GodMode)
                 return;
             if (!ignoreInvulnerable && _invulnerableLeft > 0f)
                 return;
+            if (!ignoreDefense)
+                amount = amount * 100f / (100f + Defense);
             Health = Mathf.Max(0f, Health - amount);
             if (!ignoreInvulnerable && hurtInvulnerableSeconds > 0f)
                 _invulnerableLeft = hurtInvulnerableSeconds;

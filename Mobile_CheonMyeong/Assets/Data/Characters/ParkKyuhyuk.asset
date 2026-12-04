@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: ParkKyuhyuk
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.CharacterStats
   displayName: "\uBC15\uADDC\uD601"
-  maxHealth: 170
+  maxHealth: 1700
   moveSpeed: 3.6
   attackStyle: 1
-  attackPower: 43
+  attackPower: 430
   attacksPerSecond: 0.9
   attackRange: 2.4
   attackArcDegrees: 16

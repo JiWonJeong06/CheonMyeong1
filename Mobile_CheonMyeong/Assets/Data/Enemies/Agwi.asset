@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.EnemyStats
   displayName: "\uC544\uADC0"
   visualScale: 1.8
-  maxHealth: 320
+  maxHealth: 3200
   moveSpeed: 1.8
-  contactDamage: 12
+  contactDamage: 120
   contactDamageInterval: 1
   deathDuration: 0.6
   expReward: 5
@@ -29,7 +29,7 @@ MonoBehaviour:
   chargeDistance: 3
   chargeWindup: 0.8
   chargeSeconds: 0.3
-  chargeDamage: 18
+  chargeDamage: 180
   chargeKnockback: 1
   chargeWallStun: 1
   chargeCooldown: 30
@@ -40,5 +40,5 @@ MonoBehaviour:
   throwCooldown: 5
   throwWindup: 0.8
   throwSpeed: 6
-  poisonDamage: 1
+  poisonDamage: 10
   poisonTicks: 5
