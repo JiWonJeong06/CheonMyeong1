@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56e629f2f69942919a0c28e417187d71, type: 3}
+  m_Name: Shop
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.ShopConfig
+  ohsaekcheonPrice: 50
+  ohsaekcheonDailyLimit: 3
+  attendance:
+  - kind: 0
+    amount: 200
+    grade: 0
+  - kind: 1
+    amount: 10
+    grade: 0
+  - kind: 0
+    amount: 300
+    grade: 0
+  - kind: 2
+    amount: 1
+    grade: 0
+  - kind: 0
+    amount: 400
+    grade: 0
+  - kind: 3
+    amount: 1
+    grade: 1
+  - kind: 1
+    amount: 50
+    grade: 0
+  - kind: 0
+    amount: 300
+    grade: 0
+  - kind: 1
+    amount: 10
+    grade: 0
+  - kind: 0
+    amount: 400
+    grade: 0
+  - kind: 2
+    amount: 1
+    grade: 0
+  - kind: 0
+    amount: 500
+    grade: 0
+  - kind: 3
+    amount: 1
+    grade: 1
+  - kind: 1
+    amount: 50
+    grade: 0
+  - kind: 0
+    amount: 400
+    grade: 0
+  - kind: 1
+    amount: 10
+    grade: 0
+  - kind: 0
+    amount: 500
+    grade: 0
+  - kind: 2
+    amount: 1
+    grade: 0
+  - kind: 0
+    amount: 600
+    grade: 0
+  - kind: 3
+    amount: 1
+    grade: 1
+  - kind: 1
+    amount: 50
+    grade: 0
+  - kind: 0
+    amount: 500
+    grade: 0
+  - kind: 1
+    amount: 10
+    grade: 0
+  - kind: 0
+    amount: 600
+    grade: 0
+  - kind: 2
+    amount: 1
+    grade: 0
+  - kind: 0
+    amount: 700
+    grade: 0
+  - kind: 3
+    amount: 1
+    grade: 2
+  - kind: 1
+    amount: 100
+    grade: 0

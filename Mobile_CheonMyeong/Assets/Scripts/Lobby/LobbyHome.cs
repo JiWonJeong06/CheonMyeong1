@@ -6,7 +6,7 @@ namespace CheonMyeong
 {
     /// <summary>
     /// 로비 위쪽 바: 출전 영웅 초상화·이름·영력 레벨, 다이아·엽전·오색천, 설정 버튼. 저장이 바뀌면 다시 그린다.
-    /// 프로필을 누르면 영웅 화면으로 간다. 다이아는 표시만 한다 (얻는 법·쓰는 곳 미정).
+    /// 프로필을 누르면 영웅 화면으로 간다. 다이아 = 무료 + 유료(아직 없음).
     /// </summary>
     public class LobbyHome : MonoBehaviour
     {
@@ -18,7 +18,7 @@ namespace CheonMyeong
         [SerializeField] TMP_Text yeopjeonText;
         [Tooltip("오색천 개수")]
         [SerializeField] TMP_Text ohsaekcheonText;
-        [Tooltip("다이아 (표시만, 지금은 늘 0)")]
+        [Tooltip("다이아 (무료 + 유료)")]
         [SerializeField] TMP_Text diamondText;
         [SerializeField] Button profileButton;
         [SerializeField] LobbyPager pager;
@@ -46,7 +46,7 @@ namespace CheonMyeong
         {
             var save = SaveData.Current;
             if (yeopjeonText != null) yeopjeonText.text = $"{save.yeopjeon}";
-            if (diamondText != null) diamondText.text = "0";
+            if (diamondText != null) diamondText.text = $"{save.Diamonds:N0}";
             if (ohsaekcheonText != null) ohsaekcheonText.text = $"{save.ohsaekcheon}";
             var c = catalog != null ? catalog.Selected : null;
             if (heroLevelText != null) heroLevelText.text = $"Lv.{(catalog != null ? catalog.LevelOf(c) : 1)}";

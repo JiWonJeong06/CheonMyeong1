@@ -220,8 +220,14 @@ namespace CheonMyeong
                     if (e != null && e.goldReward > 0 && e.goldDropChance > 0f) coinDrops = true;
             if (coinDrops) lines.Add("엽전 · 원귀를 물리치면 가끔 떨어짐 (주운 만큼)");
             if (st.midBoss != null && st.midBoss.defeatGold > 0) lines.Add($"엽전 · {st.midBoss.displayName}를 쫓아내면 +{st.midBoss.defeatGold}");
-            if (st.waves != null && st.waves.clearRewardGold > 0) lines.Add($"엽전 · 클리어 보너스 +{st.waves.clearRewardGold:N0}");
             var cfg = catalog != null ? catalog.equipment : null;
+            if (st.waves != null)
+            {
+                bool first = !SaveData.Current.firstClearRewards.Contains(st.mapId);
+                var r = first ? st.waves.firstClearReward : st.waves.repeatClearReward;
+                string desc = Rewards.Describe(r, cfg);
+                if (desc.Length > 0) lines.Add($"<color=#F2CC59>{(first ? "최초 클리어" : "클리어")}</color> · {desc}");
+            }
             if (cfg != null && cfg.dropChance > 0f && cfg.dropMaxPerRun > 0)
             {
                 var grades = new List<string>();

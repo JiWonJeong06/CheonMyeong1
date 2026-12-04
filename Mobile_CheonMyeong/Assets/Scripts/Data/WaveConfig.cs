@@ -53,9 +53,19 @@ namespace CheonMyeong
         public int[] grudgeStageThresholds = { 125, 315, 630 };
         public string[] grudgeStageNames = { "맑음", "짙음", "한", "폭주" };
 
-        [Header("보상")]
-        [Tooltip("억쇠를 봉인하면 받는 엽전")]
-        [Min(0)] public int clearRewardGold = 200;
+        [Header("클리어 보상 (억쇠를 봉인했을 때)")]
+        [Tooltip("최초 클리어 (스테이지마다 한 번): 오색천 5 · 엽전 1,000 · 장비 4 (일반 60 · 희귀 30 · 영웅 10) · 다이아 100")]
+        public ClearReward firstClearReward = new ClearReward
+        {
+            yeopjeon = 1000, ohsaekcheon = 5, diamond = 100, equipCount = 4,
+            equipGradeWeights = new float[] { 60, 30, 10, 0, 0 },
+        };
+        [Tooltip("반복 클리어: 오색천 1 · 엽전 200 · 장비 1 (일반 75 · 희귀 25)")]
+        public ClearReward repeatClearReward = new ClearReward
+        {
+            yeopjeon = 200, ohsaekcheon = 1, diamond = 0, equipCount = 1,
+            equipGradeWeights = new float[] { 75, 25, 0, 0, 0 },
+        };
 
         [Header("기타")]
         [Tooltip("웨이브 끝 정비 때 회복하는 최대 체력 비율")]
@@ -66,5 +76,18 @@ namespace CheonMyeong
         [Min(0)] public float spawnScreenMargin = 1f;
 
         public Wave[] waves;
+    }
+
+    /// <summary>스테이지 클리어 보상 한 묶음 (장비는 칸 무작위, 등급은 비율로)</summary>
+    [Serializable]
+    public class ClearReward
+    {
+        [Min(0)] public int yeopjeon;
+        [Min(0)] public int ohsaekcheon;
+        [Tooltip("무료 다이아")]
+        [Min(0)] public int diamond;
+        [Min(0)] public int equipCount;
+        [Tooltip("장비 등급 비율 (일반 · 희귀 · 영웅 · 전설 · 초월)")]
+        public float[] equipGradeWeights = { 100, 0, 0, 0, 0 };
     }
 }

@@ -1008,17 +1008,29 @@ namespace CheonMyeong
             Hittable.RealmActive = false;
             Time.timeScale = 0f;
 
-            int bonus = cleared ? waveConfig.clearRewardGold : 0;
-            int earned = RunCoins + bonus;
             var save = SaveData.Current;
+            // 클리어 보상: 최초(맵마다 한 번) / 반복. 엽전은 「획득 엽전」에 합친다.
+            ClearReward reward = null;
+            bool first = false;
+            if (cleared)
+            {
+                first = !save.firstClearRewards.Contains(mapId);
+                reward = first ? waveConfig.firstClearReward : waveConfig.repeatClearReward;
+                if (first) save.firstClearRewards.Add(mapId);
+            }
+            int earned = RunCoins + (reward != null ? reward.yeopjeon : 0);
             if (cleared) save.MarkMapCleared(mapId);
             string equipNote = CommitEquipment();
+            string rewardNote = reward != null ? Rewards.GrantClear(reward, EquipCfg) : "";
+            if (rewardNote.Length > 0) rewardNote = (first ? "최초 클리어 보상: " : "클리어 보상: ") + rewardNote;
             save.AddYeopjeon(earned);
+            save.Save();
+            if (!string.IsNullOrEmpty(equipNote)) rewardNote += (rewardNote.Length > 0 ? "\n" : "") + (equipNote.StartsWith("장비:") ? "주운 " + equipNote : equipNote);
 
             if (resultPanel != null)
             {
                 resultPanel.Show(cleared, Mathf.Max(1, WaveNumber), WaveCount, Kills, Time.timeSinceLevelLoad, Grudge, GrudgeStageName, earned, gaveUp);
-                resultPanel.SetEquipment(equipNote);
+                resultPanel.SetEquipment(rewardNote);
             }
         }
 
