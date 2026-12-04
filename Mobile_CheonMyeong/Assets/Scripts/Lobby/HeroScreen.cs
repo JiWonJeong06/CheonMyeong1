@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,10 +6,11 @@ using UnityEngine.UI;
 namespace CheonMyeong
 {
     /// <summary>
-    /// 로비 "영웅" 화면: 위에 고른 영웅(도트 미리보기 · 이름 · 공격 방식 · 기본 공격 설명), 영력 Lv 바 · 전투력,
-    /// 스탯 4칸(체력 · 공격력 · 초당 공격 · 방어력), 고유 패시브 칸(단계), 버튼(출전/해금 · 레벨업 · 신내림),
-    /// 아래에 영웅 격자(가로 3칸씩 채우고 위아래로 스크롤, HeroGrid).
-    /// 레벨업은 엽전(15·30레벨은 오색천도 함께)으로 영력을 올린다. 가격·상승량은 CharacterCatalog.growth 표.
+    /// 로비 "영웅" 화면 (성장 개편 문서 「영웅 화면」 배치):
+    /// 위 = 도감 버튼 · 이름/무기, 가운데 영웅 도트 + ◀ ▶(보유 영웅 넘기기), 왼쪽 머리·무복·부적 / 오른쪽 무구(고정)·신발·노리개,
+    /// 영력 Lv 바 · 전투력, 스탯 4칸(체력 · 공격력 · 초당 공격 · 방어력, 장비 포함), 고유 패시브 칸, 버튼(출전/해금 · 레벨업 · 신내림),
+    /// 아래 = 공유 장비 가방(위아래 스크롤) + 합성 버튼. 영웅 격자는 「도감」 창으로 옮겼다.
+    /// 장착 칸을 누르면: 끼운 장비가 있으면 상세 창, 비어 있으면 가방을 그 칸 장비만 보이게 거른다 (한 번 더 누르면 모두).
     /// </summary>
     public class HeroScreen : MonoBehaviour
     {
@@ -26,7 +28,16 @@ namespace CheonMyeong
         [Tooltip("Lv 표시 글자 (영력 레벨)")]
         [SerializeField] TMP_Text[] dexBadgeTexts;
 
+        [Header("도감 창 (영웅 격자)")]
+        [SerializeField] GameObject dexPanel;
+        [SerializeField] Button dexOpenButton;
+        [Tooltip("닫기 (X · 바깥)")]
+        [SerializeField] Button[] dexCloseButtons;
+
         [Header("고른 영웅")]
+        [Tooltip("이전 · 다음 보유 영웅")]
+        [SerializeField] Button prevButton;
+        [SerializeField] Button nextButton;
         [SerializeField] FrameLoop preview;
         [SerializeField] TMP_Text nameText;
         [SerializeField] TMP_Text attackTypeText;
@@ -56,6 +67,19 @@ namespace CheonMyeong
         [SerializeField] Button skillTreeButton;
         [SerializeField] SkillTreeScreen skillTreeScreen;
 
+        [Header("장비")]
+        [Tooltip("장착 칸 5개 (순서 = 머리 · 무복 · 부적 · 신발 · 노리개)")]
+        [SerializeField] EquipCellView[] equipSlotCells;
+        [Tooltip("무구 칸 (캐릭터 고유 무기, 표시만)")]
+        [SerializeField] EquipCellView weaponCell;
+        [Tooltip("가방 칸 하나 (꺼 둠, 장비 수만큼 복제)")]
+        [SerializeField] EquipCellView bagTemplate;
+        [SerializeField] TMP_Text bagCountText;
+        [SerializeField] TMP_Text bagEmptyText;
+        [SerializeField] Button synthButton;
+        [SerializeField] EquipDetailPanel detailPanel;
+        [SerializeField] EquipSynthPanel synthPanel;
+
         [Header("색")]
         [SerializeField] Color selectedColor = new Color(0.45f, 0.13f, 0.18f, 1f);
         [SerializeField] Color normalColor = new Color(0.173f, 0.173f, 0.22f, 1f);
@@ -64,14 +88,29 @@ namespace CheonMyeong
         [SerializeField] Color lockedHeroTint = new Color(0.35f, 0.35f, 0.4f, 1f);
 
         int _index;
+        int _filterSlot = -1;
+        readonly List<EquipItem> _bag = new List<EquipItem>();
+        readonly List<EquipCellView> _bagCells = new List<EquipCellView>();
 
         void Awake()
         {
             for (int i = 0; dexButtons != null && i < dexButtons.Length; i++)
             {
                 int k = i;
-                if (dexButtons[i] != null) dexButtons[i].onClick.AddListener(() => Select(k));
+                if (dexButtons[i] != null) dexButtons[i].onClick.AddListener(() => { Select(k); if (dexPanel != null) dexPanel.SetActive(false); });
             }
+            if (dexOpenButton != null) dexOpenButton.onClick.AddListener(() => { if (dexPanel != null) dexPanel.SetActive(true); Refresh(); });
+            for (int i = 0; dexCloseButtons != null && i < dexCloseButtons.Length; i++)
+                if (dexCloseButtons[i] != null) dexCloseButtons[i].onClick.AddListener(() => { if (dexPanel != null) dexPanel.SetActive(false); });
+            if (prevButton != null) prevButton.onClick.AddListener(() => Step(-1));
+            if (nextButton != null) nextButton.onClick.AddListener(() => Step(1));
+            for (int i = 0; equipSlotCells != null && i < equipSlotCells.Length; i++)
+            {
+                int k = i;
+                if (equipSlotCells[i] != null) equipSlotCells[i].Clicked += v => SlotClicked(k, v);
+            }
+            if (weaponCell != null) weaponCell.Clicked += _ => { if (detailPanel != null && Current != null) detailPanel.OpenWeapon(Current); };
+            if (synthButton != null) synthButton.onClick.AddListener(() => { if (synthPanel != null) synthPanel.Open(); });
             if (deployButton != null) deployButton.onClick.AddListener(DoAction);
             if (levelUpButton != null) levelUpButton.onClick.AddListener(LevelUp);
             if (skillTreeButton != null) skillTreeButton.onClick.AddListener(() => { if (skillTreeScreen != null) skillTreeScreen.Open(_index); });
@@ -92,6 +131,36 @@ namespace CheonMyeong
         {
             _index = i;
             Refresh();
+        }
+
+        /// <summary>◀ ▶: 보유한 영웅만 차례로 넘긴다</summary>
+        void Step(int dir)
+        {
+            if (catalog == null || catalog.characters.Length == 0) return;
+            int n = catalog.characters.Length;
+            for (int k = 1; k <= n; k++)
+            {
+                int i = ((_index + dir * k) % n + n) % n;
+                if (catalog.IsOwned(catalog.characters[i])) { Select(i); Sound.Play(Sfx.PaperFlip); return; }
+            }
+        }
+
+        void SlotClicked(int slot, EquipCellView v)
+        {
+            if (v.Item != null)
+            {
+                OpenDetail(v.Item);
+                return;
+            }
+            _filterSlot = _filterSlot == slot ? -1 : slot;
+            Refresh();
+        }
+
+        void OpenDetail(EquipItem item)
+        {
+            var cur = Current;
+            if (detailPanel != null && cur != null)
+                detailPanel.Open(item, cur.characterId, catalog.IsOwned(cur));
         }
 
         CharacterCatalog.CharacterEntry Current =>
@@ -147,7 +216,9 @@ namespace CheonMyeong
                 if (statValues[i] != null) statValues[i].text = i < vals.Length ? vals[i] : "-";
             if (levelText != null) levelText.text = $"영력 Lv.{v.level}";
             if (levelFill != null) levelFill.anchorMax = new Vector2(maxLevel > 1 ? (v.level - 1f) / (maxLevel - 1f) : 1f, 1f);
-            if (powerText != null) powerText.text = cur.stats != null ? $"전투력 {v.Power(g):N0}" : "";
+            if (powerText != null) powerText.text = cur.stats != null ? $"전투력 {v.Power(cur.stats, g):N0}" : "";
+
+            RefreshEquipment(cur);
 
             // 고유 패시브
             int stage = g != null ? g.PassiveStage(v.level) : 1;
@@ -189,6 +260,49 @@ namespace CheonMyeong
             }
             if (levelUpLabel != null) levelUpLabel.text = upLabel;
             if (levelUpButton != null) levelUpButton.interactable = canUp;
+        }
+
+        void RefreshEquipment(CharacterCatalog.CharacterEntry cur)
+        {
+            var cfg = catalog.equipment;
+            if (cfg == null) return;
+            var save = SaveData.Current;
+
+            // 장착 칸 · 무구
+            for (int i = 0; equipSlotCells != null && i < equipSlotCells.Length; i++)
+            {
+                var cell = equipSlotCells[i];
+                if (cell == null) continue;
+                var item = EquipmentRules.Equipped(cur.characterId, i);
+                var sd = cfg.SlotOf(i);
+                if (item != null) cell.Set(cfg, item, _filterSlot == i);
+                else cell.SetEmpty(sd != null ? sd.slotName : "", _filterSlot == i);
+            }
+            if (weaponCell != null) weaponCell.SetEmpty(cur.weaponCaption);
+
+            // 가방
+            _bag.Clear();
+            foreach (var it in save.equipment)
+                if (_filterSlot < 0 || it.slot == _filterSlot) _bag.Add(it);
+            _bag.Sort(EquipmentRules.Compare);
+            EquipCellView.Ensure(bagTemplate, _bagCells, _bag.Count, v => { if (v.Item != null) OpenDetail(v.Item); });
+            for (int i = 0; i < _bag.Count; i++)
+            {
+                var it = _bag[i];
+                string mark = it.IsEquipped ? (it.owner == cur.characterId ? "착용" : "장착") : "";
+                if (it.locked) mark = mark.Length > 0 ? mark + "·잠금" : "잠금";
+                _bagCells[i].Set(cfg, it, false, true, mark);
+            }
+            if (bagCountText != null)
+            {
+                var sd = cfg.SlotOf(_filterSlot);
+                bagCountText.text = $"장비 가방 {save.equipment.Count}/{cfg.bagSize}" + (sd != null ? $" · {sd.slotName}만" : "");
+            }
+            if (bagEmptyText != null)
+            {
+                bagEmptyText.gameObject.SetActive(_bag.Count == 0);
+                bagEmptyText.text = _filterSlot >= 0 ? "이 칸의 장비가 없습니다" : "장비가 없습니다. 원귀를 물리치면 가끔 떨어집니다.";
+            }
         }
 
         void LevelUp()

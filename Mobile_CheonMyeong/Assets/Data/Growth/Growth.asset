@@ -97,3 +97,4 @@ MonoBehaviour:
   - 15
   - 30
   powerDpsWeight: 20
+  powerAtLevel1: 1500

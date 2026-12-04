@@ -38,6 +38,13 @@ namespace CheonMyeong
             Apply();
         }
 
+        /// <summary>빛 색을 바꾼다 (장비 등급 색)</summary>
+        public void SetColor(Color c)
+        {
+            color = c;
+            if (_sr != null) Apply();
+        }
+
         void Apply()
         {
             float t = 0.5f - 0.5f * Mathf.Cos((Time.time / pulseSeconds + _phase) * Mathf.PI * 2f);

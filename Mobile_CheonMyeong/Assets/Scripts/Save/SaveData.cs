@@ -39,6 +39,12 @@ namespace CheonMyeong
         public float sfxVolume = 0.9f;
         /// <summary>진동 설정 (로비 설정 창). 값만 저장하고 아직 진동을 쓰는 곳은 없다.</summary>
         public bool vibrationOn = true;
+        /// <summary>공유 장비 가방 (모든 캐릭터가 같이 씀)</summary>
+        public List<EquipItem> equipment = new List<EquipItem>();
+        /// <summary>마지막으로 준 장비 번호</summary>
+        public int nextEquipId;
+        /// <summary>등급별 합성 연속 실패 수 (0번 = 일반 → 희귀). 성공하면 0.</summary>
+        public List<int> synthFails = new List<int>();
 
         const string FileName = "save.json";
         static SaveData _current;
@@ -90,6 +96,16 @@ namespace CheonMyeong
             if (yeopjeon < 0) yeopjeon = 0;
             if (ohsaekcheon < 0) ohsaekcheon = 0;
             if (heroLevels == null) heroLevels = new List<HeroLevelEntry>();
+            if (equipment == null) equipment = new List<EquipItem>();
+            equipment.RemoveAll(e => e == null);
+            if (synthFails == null) synthFails = new List<int>();
+            foreach (var e in equipment)
+            {
+                if (e.subs == null) e.subs = new List<EquipSubLine>();
+                if (e.owner == null) e.owner = "";
+                if (e.mainUps != e.enhance) e.mainUps = e.enhance; // 주 스탯은 강화마다 오른다 (예전 저장 고침)
+                if (e.id > nextEquipId) nextEquipId = e.id;
+            }
             bgmVolume = Mathf.Clamp01(bgmVolume);
             sfxVolume = Mathf.Clamp01(sfxVolume);
         }
@@ -163,6 +179,15 @@ namespace CheonMyeong
             yeopjeon -= amount;
             Save();
             return true;
+        }
+
+        public int SynthFails(int grade) => grade >= 0 && grade < synthFails.Count ? synthFails[grade] : 0;
+
+        public void SetSynthFails(int grade, int count)
+        {
+            if (grade < 0) return;
+            while (synthFails.Count <= grade) synthFails.Add(0);
+            synthFails[grade] = Mathf.Max(0, count);
         }
 
         public bool IsUnlocked(string characterId) => unlockedCharacters.Contains(characterId);

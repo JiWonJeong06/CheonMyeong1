@@ -8,7 +8,7 @@ namespace CheonMyeong
     /// PC에 있던 실행 인자 "-cheats"는 넣지 않았다 (CLAUDE.md: 커맨드라인 인자를 믿지 않는다).
     ///
     /// 어디서나: F3 / F4 = 엽전 -1,000 / +1,000 (Shift ×10) · Ctrl+F3 / F4 = 오색천 -5 / +5 · F8 = 신내림 초기화 · F9 = 키 안내 보이기/숨기기
-    ///           Shift+F12 = 저장 데이터 전체 초기화 (실수로 누르지 않게 Shift 같이)
+    ///           Ctrl+F6 = 무작위 장비 1개 (Ctrl+Shift = 10개, 등급도 무작위) · Shift+F12 = 저장 데이터 전체 초기화 (실수로 누르지 않게 Shift 같이)
     /// 게임 중:  F1 = 웨이브·대기 시간 1 → 3 → 5배속 · F2 = 지금 단계 바로 끝내기 · F5 / F10 / F11 = 5웨이브 / 10웨이브 / 최종전으로
     ///           F6 = 즉시 레벨업 (Shift = 5레벨) · F7 = 무적 켜기/끄기
     /// 노트북은 F키가 밝기·볼륨이면 Fn을 같이 눌러야 한다.
@@ -18,7 +18,7 @@ namespace CheonMyeong
         public const int Step = 1000;
         const float MessageSeconds = 2.5f;
         const string HelpText =
-            "[DEV] F3/F4 엽전 -/+1000 (Shift ×10) · Ctrl+F3/F4 오색천 -/+5 · F8 신내림 초기화 · Shift+F12 데이터 전체 초기화 · F9 안내 숨기기\n" +
+            "[DEV] F3/F4 엽전 -/+1000 (Shift ×10) · Ctrl+F3/F4 오색천 -/+5 · Ctrl+F6 장비 (Shift 10) · F8 신내림 초기화 · Shift+F12 데이터 전체 초기화 · F9 안내 숨기기\n" +
             "게임: F1 배속 · F2 단계 끝 · F5/F10/F11 이동 · F6 레벨업 (Shift 5) · F7 무적";
         static readonly float[] TimerScales = { 1f, 3f, 5f };
 
@@ -97,6 +97,12 @@ namespace CheonMyeong
                 Notify($"엽전 {(delta > 0 ? "+" : "")}{delta:N0} → {SaveData.Current.yeopjeon:N0}");
             }
 
+            if (k.f6Key.wasPressedThisFrame && ctrl)
+            {
+                AddRandomEquipment(shift ? 10 : 1);
+                return; // 게임 중 F6 레벨업과 겹치지 않게
+            }
+
             if (k.f7Key.wasPressedThisFrame)
             {
                 GodMode = !GodMode;
@@ -122,6 +128,18 @@ namespace CheonMyeong
                 gm.DebugLevelUp(n);
                 Notify($"레벨업 +{n}");
             }
+        }
+
+        static void AddRandomEquipment(int count)
+        {
+            var all = Resources.FindObjectsOfTypeAll<EquipmentConfig>();
+            if (all == null || all.Length == 0) { Notify("장비 표(EquipmentConfig)를 찾지 못함"); return; }
+            var cfg = all[0];
+            int added = 0;
+            for (int i = 0; i < count; i++)
+                if (EquipmentRules.AddRandom(cfg, Random.Range(0, cfg.GradeCount), false) != null) added++;
+            SaveData.Current.Save();
+            Notify(added < count ? $"장비 +{added} (가방 가득 참)" : $"장비 +{added} → 가방 {SaveData.Current.equipment.Count}/{cfg.bagSize}");
         }
 
         static void ResetSinnaerim()

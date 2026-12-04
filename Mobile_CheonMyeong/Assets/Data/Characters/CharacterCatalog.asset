@@ -929,3 +929,4 @@ MonoBehaviour:
       selfEffect: "\uD654\uBA74 \uC548 \uBAA8\uB4E0 \uC6D0\uADC0 80% + 2\uCD08 \uB290\uB824\uC9D0 (30\uCD08\uB9C8\uB2E4 \uC790\uB3D9)"
   growth: {fileID: 11400000, guid: 6fc9f3daf49d48b6a5118cf0ef3fad1f, type: 2}
   sinnaerimConfig: {fileID: 11400000, guid: 6ed67e146f4e4e3cabc5a66188c1249e, type: 2}
+  equipment: {fileID: 11400000, guid: ed61141588944181b0c4ec173611adf7, type: 2}

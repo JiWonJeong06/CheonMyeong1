@@ -21,6 +21,8 @@ namespace CheonMyeong
         [SerializeField] Coin coinPrefab;
         [Tooltip("원귀가 떨구는 엽전 그림")]
         [SerializeField] Sprite dropCoinSprite;
+        [Tooltip("원귀가 떨구는 장비 (확률 · 등급은 CharacterCatalog의 장비 표)")]
+        [SerializeField] EquipDrop equipDropPrefab;
         [Tooltip("레벨업 때 보여 줄 신통력 카드 수 (목록은 Player의 PlayerSintong)")]
         [SerializeField, Min(1)] int optionsPerLevelUp = 3;
 
@@ -64,6 +66,11 @@ namespace CheonMyeong
         readonly Stack<Soul> _soulPool = new Stack<Soul>();
         readonly List<Soul> _activeSouls = new List<Soul>();
         readonly Stack<Coin> _coinPool = new Stack<Coin>();
+        // 이번 판에 주운 장비 (칸, 등급). 결과 창 때 가방에 넣는다.
+        readonly List<Vector2Int> _runEquip = new List<Vector2Int>();
+        int _equipDropped;
+        bool _bagFullMissed;
+        bool _equipCommitted;
         readonly List<SintongChoice> _choiceBuffer = new List<SintongChoice>();
         float _expCarry;
         [Tooltip("칸이 다 차서 레벨업 대신 회복할 때 글자 색")]
@@ -445,7 +452,63 @@ namespace CheonMyeong
                 for (int i = 0; i < e.Stats.goldReward; i++)
                     SpawnCoin(e.transform.position, (Vector2)e.transform.position + Random.insideUnitCircle * 0.3f, 0f, 1,
                               dropCoinSprite, 0f, 0f);
+            TryDropEquipment(e.transform.position);
             ReturnEnemy(e);
+        }
+
+        // ───── 장비 드랍 ─────
+
+        EquipmentConfig EquipCfg => Player.Instance != null && Player.Instance.Catalog != null ? Player.Instance.Catalog.equipment : null;
+
+        /// <summary>원귀 처치 때 확률로 장비를 떨어뜨린다 (한 판 최대 수, 가방이 차면 안 떨어짐)</summary>
+        void TryDropEquipment(Vector2 at)
+        {
+            var cfg = EquipCfg;
+            if (cfg == null || equipDropPrefab == null || _equipDropped >= cfg.dropMaxPerRun || Random.value >= cfg.dropChance)
+                return;
+            if (EquipmentRules.BagFull(cfg, _equipDropped))
+            {
+                _bagFullMissed = true;
+                return;
+            }
+            _equipDropped++;
+            int grade = EquipmentConfig.RollWeighted(cfg.dropGradeWeights);
+            int slot = Random.Range(0, Mathf.Max(1, cfg.slots.Length));
+            var d = Instantiate(equipDropPrefab, spawnRoot);
+            d.Collected += OnEquipCollected;
+            var sd = cfg.SlotOf(slot);
+            d.Spawn(at, slot, grade, sd != null ? sd.icon : null, cfg.GradeColor(grade));
+        }
+
+        void OnEquipCollected(EquipDrop d)
+        {
+            _runEquip.Add(new Vector2Int(d.Slot, d.Grade));
+            Sound.Play(Sfx.BellRise);
+            var cfg = EquipCfg;
+            if (cfg != null)
+                HitFeedback.ShowText(d.transform.position, cfg.ItemName(new EquipItem { slot = d.Slot, grade = d.Grade }) + "!", cfg.GradeColor(d.Grade));
+            Destroy(d.gameObject);
+        }
+
+        /// <summary>주운 장비를 가방에 넣는다 (판이 끝날 때 한 번). 결과 창에 보일 글을 돌려준다.</summary>
+        string CommitEquipment()
+        {
+            if (_equipCommitted) return null;
+            _equipCommitted = true;
+            var cfg = EquipCfg;
+            if (cfg == null) return null;
+            var names = new List<string>();
+            bool full = _bagFullMissed;
+            foreach (var e in _runEquip)
+            {
+                var item = EquipmentRules.Create(cfg, e.x, e.y);
+                if (EquipmentRules.Add(cfg, item, false)) names.Add(cfg.ItemName(item));
+                else full = true;
+            }
+            if (_runEquip.Count > 0) SaveData.Current.Save();
+            string text = names.Count > 0 ? "장비: " + string.Join(", ", names) : "";
+            if (full) text += (text.Length > 0 ? " · " : "") + "장비 가방이 가득 찼습니다. 분해하세요.";
+            return text;
         }
 
         void ReturnEnemy(Enemy e)
@@ -867,6 +930,7 @@ namespace CheonMyeong
             if (_leaving || _phase == Phase.Result)
                 return;
             _leaving = true;
+            CommitEquipment();
             SaveData.Current.AddYeopjeon(RunCoins);
             AudioListener.pause = false;
             if (retry) Retry();
@@ -948,10 +1012,14 @@ namespace CheonMyeong
             int earned = RunCoins + bonus;
             var save = SaveData.Current;
             if (cleared) save.MarkMapCleared(mapId);
+            string equipNote = CommitEquipment();
             save.AddYeopjeon(earned);
 
             if (resultPanel != null)
+            {
                 resultPanel.Show(cleared, Mathf.Max(1, WaveNumber), WaveCount, Kills, Time.timeSinceLevelLoad, Grudge, GrudgeStageName, earned, gaveUp);
+                resultPanel.SetEquipment(equipNote);
+            }
         }
 
         // 다시 하기·로비로 모두 로딩 화면을 거친다

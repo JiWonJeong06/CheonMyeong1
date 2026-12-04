@@ -15,6 +15,8 @@ namespace CheonMyeong
         [SerializeField] string stageName = "달밤의 폐장터";
         [Tooltip("처치 수 · 버틴 시간 · 원한(단계) · 획득 엽전")]
         [SerializeField] TMP_Text[] statValues;
+        [Tooltip("주운 장비 · 가방 가득 참 안내 (없으면 숨김)")]
+        [SerializeField] TMP_Text equipText;
         [SerializeField] Button retryButton;
         [SerializeField] Button lobbyButton;
         [SerializeField] Color clearColor = new Color(0.9f, 0.73f, 0.25f, 1f);
@@ -30,6 +32,14 @@ namespace CheonMyeong
             if (lobbyButton != null)
                 lobbyButton.onClick.AddListener(() => LobbyClicked?.Invoke());
             gameObject.SetActive(false);
+        }
+
+        /// <summary>주운 장비 글 (빈 글이면 숨김)</summary>
+        public void SetEquipment(string text)
+        {
+            if (equipText == null) return;
+            equipText.gameObject.SetActive(!string.IsNullOrEmpty(text));
+            equipText.text = text ?? "";
         }
 
         /// <param name="gaveUp">일시정지에서 로비로 나가 포기했을 때 (제목 "봉인 포기")</param>

@@ -53,6 +53,8 @@ namespace CheonMyeong
         public CharacterFrames Frames => frames;
         /// <summary>영력 레벨을 반영한 기본 스탯 (판 안 레벨업 보너스는 따로)</summary>
         public HeroStatValues Base { get; private set; }
+        /// <summary>장착한 장비 스탯 합 (체력 · 공격력 · 방어력 · 공격 속도는 Base에 이미 들어 있음)</summary>
+        public EquipTotals Equip { get; private set; }
         /// <summary>고유 패시브 (없으면 null)</summary>
         public PlayerPassive Passive { get; private set; }
         /// <summary>판 안에서 고른 신통력 (없으면 null)</summary>
@@ -86,11 +88,11 @@ namespace CheonMyeong
             : (stats.attackRange + (Sinnaerim != null ? Sinnaerim.AttackRangeFlat : 0f)) * (1f + (Sinnaerim != null ? Sinnaerim.AttackRangePercent : 0f));
         /// <summary>영혼을 줍는 거리 (심여레 패시브 · 줍는 거리 신통력 포함)</summary>
         public float PickupRadius => stats.pickupRadius * (Passive != null ? Passive.PickupMultiplier : 1f) * (1f + S(SintongStat.PickupRange));
-        public float CritChance => Mathf.Clamp01(stats.critChance + S(SintongStat.CritChance) + (Sinnaerim != null ? Sinnaerim.CritChanceBonus : 0f));
-        public float CritMultiplier => stats.critMultiplier + S(SintongStat.CritDamage) + (Sinnaerim != null ? Sinnaerim.CritDamageBonus : 0f);
+        public float CritChance => Mathf.Clamp01(stats.critChance + S(SintongStat.CritChance) + (Sinnaerim != null ? Sinnaerim.CritChanceBonus : 0f) + Equip.critChance);
+        public float CritMultiplier => stats.critMultiplier + S(SintongStat.CritDamage) + (Sinnaerim != null ? Sinnaerim.CritDamageBonus : 0f) + Equip.critDamage;
         /// <summary>영혼 획득량 배율</summary>
         public float SoulGainMultiplier => 1f + S(SintongStat.SoulGain) + (Sinnaerim != null ? Sinnaerim.SoulGainBonus : 0f);
-        public float MoveSpeed => stats.moveSpeed * (1f + S(SintongStat.MoveSpeed) + (Sinnaerim != null ? Sinnaerim.MoveSpeedBonus : 0f)) * (1f - Mathf.Clamp01(CoinSlow)) * (1f - _dustSlow);
+        public float MoveSpeed => stats.moveSpeed * (1f + S(SintongStat.MoveSpeed) + (Sinnaerim != null ? Sinnaerim.MoveSpeedBonus : 0f) + Equip.moveSpeed) * (1f - Mathf.Clamp01(CoinSlow)) * (1f - _dustSlow);
 
         /// <summary>제압 중 (이동·공격 불가)</summary>
         public bool IsSuppressed => _suppressLeft > 0f || HeldBy != null;
@@ -128,7 +130,8 @@ namespace CheonMyeong
                 if (animator != null) animator.enabled = false; // 프레임 방식으로 그린다
             }
             int level = catalog != null && Character != null ? catalog.LevelOf(Character) : 1;
-            Base = HeroStatValues.Compute(stats, catalog != null ? catalog.growth : null, level);
+            Equip = catalog != null ? catalog.EquipOf(Character) : default;
+            Base = HeroStatValues.Compute(stats, catalog != null ? catalog.growth : null, level, Equip);
             Passive = GetComponent<PlayerPassive>();
             Sintong = GetComponent<PlayerSintong>();
             Sinnaerim = GetComponent<PlayerSinnaerim>();
@@ -162,6 +165,7 @@ namespace CheonMyeong
             UpdateFacing();
 
             float dt = Time.deltaTime;
+            if (Equip.regen > 0f && !IsDead && Health < MaxHealth) Heal(Equip.regen * dt); // 장비 체력 재생 (초당 +n)
             if (_suppressLeft > 0f) _suppressLeft -= dt;
             if (_invulnerableLeft > 0f) _invulnerableLeft -= dt;
             if (_dustSlowLeft > 0f)

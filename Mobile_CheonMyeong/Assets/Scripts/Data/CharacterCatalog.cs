@@ -5,7 +5,6 @@ namespace CheonMyeong
 {
     /// <summary>
     /// 캐릭터 8명 목록 (이름·무기·해금 엽전·그림·설명·신내림 칸). PC 천명 CharacterCatalog 값을 그대로 옮겼다.
-    /// 신내림(스킬트리)은 개편 예정이라 지금은 화면·구매·저장만 하고 게임 효과는 연결하지 않는다.
     /// </summary>
     [CreateAssetMenu(menuName = "CheonMyeong/Character Catalog", fileName = "CharacterCatalog")]
     public class CharacterCatalog : ScriptableObject
@@ -70,14 +69,20 @@ namespace CheonMyeong
         public GrowthConfig growth;
         [Tooltip("신내림 공통 칸 값 · 각성 간격")]
         public SinnaerimConfig sinnaerimConfig;
+        [Tooltip("장비 표")]
+        public EquipmentConfig equipment;
 
         /// <summary>저장된 영력 레벨 (1부터)</summary>
         public int LevelOf(CharacterEntry c) =>
             c == null ? 1 : growth != null ? growth.ClampLevel(SaveData.Current.HeroLevel(c.characterId)) : 1;
 
-        /// <summary>영력 레벨을 반영한 스탯</summary>
+        /// <summary>영력 레벨 + 장착한 장비를 반영한 스탯</summary>
         public HeroStatValues StatsOf(CharacterEntry c) =>
-            HeroStatValues.Compute(c != null ? c.stats : null, growth, LevelOf(c));
+            HeroStatValues.Compute(c != null ? c.stats : null, growth, LevelOf(c), EquipOf(c));
+
+        /// <summary>그 캐릭터가 낀 장비 스탯 합</summary>
+        public EquipTotals EquipOf(CharacterEntry c) =>
+            c != null ? EquipmentRules.TotalsOf(equipment, c.characterId) : default;
 
         /// <summary>지금 고른 캐릭터 (없으면 첫 캐릭터)</summary>
         public CharacterEntry Selected

@@ -55,6 +55,9 @@ namespace CheonMyeong
         [Tooltip("전투력 = 초당 피해 × 이 값 + 실질 체력")]
         public float powerDpsWeight = 20f;
 
+        [Tooltip("1레벨(장비 없음) 전투력. 보이는 전투력 = 지금 값 ÷ 그 영웅의 1레벨 값 × 이 값 → 영웅마다 스탯이 달라도 1레벨은 모두 이 값")]
+        [Min(1)] public int powerAtLevel1 = 1500;
+
         public TypeGrowth TypeOf(GrowthType t)
         {
             int i = (int)t;
@@ -112,7 +115,31 @@ namespace CheonMyeong
             return v;
         }
 
+        /// <summary>영력 레벨 + 장착한 장비 (체력 · 공격력 · 방어력은 더하고, 공격 속도는 %로 곱한다)</summary>
+        public static HeroStatValues Compute(CharacterStats s, GrowthConfig g, int level, EquipTotals eq)
+        {
+            var v = Compute(s, g, level);
+            if (s == null) return v;
+            v.maxHealth += eq.health;
+            v.attackPower += eq.attack;
+            v.defense += eq.defense;
+            v.attacksPerSecond *= 1f + eq.attackSpeed;
+            return v;
+        }
+
         /// <summary>전투력 = 초당 피해 × 가중치 + 실질 체력 (반올림). 패시브는 넣지 않는다.</summary>
-        public int Power(GrowthConfig g) => Mathf.RoundToInt(Dps * (g != null ? g.powerDpsWeight : 20f) + EffectiveHealth);
+        public float RawPower(GrowthConfig g) => Dps * (g != null ? g.powerDpsWeight : 20f) + EffectiveHealth;
+
+        /// <summary>
+        /// 보이는 전투력 = 지금 값 ÷ 그 영웅의 1레벨(장비 없음) 값 × powerAtLevel1 (반올림).
+        /// 영웅마다 1레벨이 같은 값에서 시작하고, 영력 · 장비로 오른 비율만큼 오른다. 패시브는 넣지 않는다.
+        /// </summary>
+        public int Power(CharacterStats s, GrowthConfig g)
+        {
+            float raw = RawPower(g);
+            if (s == null || g == null) return Mathf.RoundToInt(raw);
+            float baseRaw = Compute(s, g, 1).RawPower(g);
+            return baseRaw > 0f ? Mathf.RoundToInt(raw / baseRaw * g.powerAtLevel1) : Mathf.RoundToInt(raw);
+        }
     }
 }
