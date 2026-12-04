@@ -256983,6 +256983,7 @@ GameObject:
   - component: {fileID: 1501027357}
   - component: {fileID: 1501027356}
   - component: {fileID: 1501027355}
+  - component: {fileID: 1501027360}
   m_Layer: 9
   m_Name: Collision
   m_TagString: Untagged
@@ -320461,6 +320462,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -320496,6 +320501,10 @@ PrefabInstance:
       value: lamp_on_034
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -320571,6 +320580,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -320640,6 +320653,10 @@ PrefabInstance:
       value: lamp_on_038
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -320749,6 +320766,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -320784,6 +320805,10 @@ PrefabInstance:
       value: lamp_off_042
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 26fb9ba12cdc48a4b02b4d2006af013f, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 26fb9ba12cdc48a4b02b4d2006af013f, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -320859,6 +320884,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -320928,6 +320957,10 @@ PrefabInstance:
       value: lamp_on_046
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -321037,6 +321070,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -321072,6 +321109,10 @@ PrefabInstance:
       value: lamp_on_050
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -321147,6 +321188,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -321216,6 +321261,10 @@ PrefabInstance:
       value: lamp_on_054
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -321291,6 +321340,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -321360,6 +321413,10 @@ PrefabInstance:
       value: lamp_on_058
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 12ac39472ef24108b422694c0bfe76a5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -322013,6 +322070,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 76b02103bc0f48bf8b6c9816d31ec28a, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -322048,6 +322109,10 @@ PrefabInstance:
       value: house_b_078
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 1acb22fde71b4a8bad94312aa7255bc3, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 1acb22fde71b4a8bad94312aa7255bc3, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -322154,6 +322219,10 @@ PrefabInstance:
       value: house_a_081
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 76b02103bc0f48bf8b6c9816d31ec28a, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 76b02103bc0f48bf8b6c9816d31ec28a, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -323691,6 +323760,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 76b02103bc0f48bf8b6c9816d31ec28a, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -324953,6 +325026,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: c87d4a7283464bf1939c786769acf8dd, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -325025,6 +325102,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: c87d4a7283464bf1939c786769acf8dd, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -325063,6 +325144,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: c87d4a7283464bf1939c786769acf8dd, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -325098,6 +325183,10 @@ PrefabInstance:
       value: jar_167
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: c87d4a7283464bf1939c786769acf8dd, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: c87d4a7283464bf1939c786769acf8dd, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -325173,6 +325262,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 70b3a688c1794718b8e5595699ed2e1c, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -325208,6 +325301,10 @@ PrefabInstance:
       value: stree_170
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -325314,6 +325411,10 @@ PrefabInstance:
       value: stree_173
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -325707,6 +325808,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 70b3a688c1794718b8e5595699ed2e1c, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -325745,6 +325850,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: c87d4a7283464bf1939c786769acf8dd, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -325780,6 +325889,10 @@ PrefabInstance:
       value: jar_186
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: c87d4a7283464bf1939c786769acf8dd, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: c87d4a7283464bf1939c786769acf8dd, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -325852,6 +325965,10 @@ PrefabInstance:
       value: stree_188
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -325961,6 +326078,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -325996,6 +326117,10 @@ PrefabInstance:
       value: stree_192
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -326283,6 +326408,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 50c3cabb707c4962b44e6bc2d0fd7380, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -326318,6 +326447,10 @@ PrefabInstance:
       value: bamboo_a_201
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 50c3cabb707c4962b44e6bc2d0fd7380, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 50c3cabb707c4962b44e6bc2d0fd7380, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -326393,6 +326526,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -326431,6 +326568,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -326466,6 +326607,10 @@ PrefabInstance:
       value: stree_205
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -326943,6 +327088,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 50c3cabb707c4962b44e6bc2d0fd7380, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -327012,6 +327161,10 @@ PrefabInstance:
       value: bamboo_b_220
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: f4b9e1f307b9446cb30d56d4adb11dfa, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f4b9e1f307b9446cb30d56d4adb11dfa, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -327155,6 +327308,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -327193,6 +327350,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -327228,6 +327389,10 @@ PrefabInstance:
       value: stree_226
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -327473,6 +327638,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 50c3cabb707c4962b44e6bc2d0fd7380, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -327511,6 +327680,10 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 50c3cabb707c4962b44e6bc2d0fd7380, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -327546,6 +327719,10 @@ PrefabInstance:
       value: bamboo_a_235
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: 50c3cabb707c4962b44e6bc2d0fd7380, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: 50c3cabb707c4962b44e6bc2d0fd7380, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -327762,6 +327939,10 @@ PrefabInstance:
       value: stree_241
       objectReference: {fileID: 0}
     - target: {fileID: 1002, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102, guid: f0aee32a5b734a64a3e7e945e634faf5, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
@@ -335459,3 +335640,15 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1001, guid: d37a14832e78496694f0ccd685b501c8, type: 3}
   m_PrefabInstance: {fileID: 700935}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1501027360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1501027353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58d89cce3b35431985a88d99644f8112, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.GhostPassable

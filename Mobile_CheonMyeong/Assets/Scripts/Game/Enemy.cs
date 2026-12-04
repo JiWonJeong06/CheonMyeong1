@@ -13,7 +13,7 @@ namespace CheonMyeong
         /// <summary>살아 있는(켜져 있는) 원귀 목록. 보스는 들어가지 않는다.</summary>
         public static readonly System.Collections.Generic.List<Enemy> Active = new System.Collections.Generic.List<Enemy>();
 
-        protected override void OnEnable() { base.OnEnable(); Active.Add(this); }
+        protected override void OnEnable() { base.OnEnable(); Active.Add(this); PassThroughPlayer(); }
         protected override void OnDisable() { base.OnDisable(); Active.Remove(this); }
 
         [SerializeField] protected EnemyStats stats;
@@ -58,9 +58,18 @@ namespace CheonMyeong
             }
             float s = stats != null ? stats.visualScale : 1f;
             transform.localScale = new Vector3(s, s, 1f);
-            // 플레이어는 원귀에게 막히지 않는다 (원귀끼리는 부딪힘)
-            if (Player.Instance != null)
+            PassThroughPlayer();
+        }
+
+        /// <summary>
+        /// 플레이어와 원귀는 서로 밀지 않고 통과한다 (원귀끼리는 부딪힘).
+        /// 충돌체를 끄거나 오브젝트를 껐다 켜면(풀에 넣었다 꺼냄) 무시 설정이 풀리므로 나올 때마다 다시 건다.
+        /// </summary>
+        void PassThroughPlayer()
+        {
+            if (_col != null && Player.Instance != null)
                 Player.Instance.IgnoreCollisionWith(_col);
+            GhostPassable.PassThrough(_col); // 물 위도 지나감
         }
 
         public void Spawn(Vector2 position, float healthMultiplier, float damageMult)
@@ -76,6 +85,7 @@ namespace CheonMyeong
             _dying = false;
             _col.enabled = true;
             rb.simulated = true;
+            PassThroughPlayer();
             if (spriteRenderer != null)
                 spriteRenderer.color = _baseColor;
             gameObject.SetActive(true);
@@ -155,6 +165,9 @@ namespace CheonMyeong
                 return;
             }
             rb.linearVelocity = DesiredVelocity(p);
+            // 물·맵 테두리를 통과하므로 맵 밖으로는 범위로 막는다
+            if (MapArea.Instance != null && !MapArea.Instance.Contains(rb.position))
+                rb.position = MapArea.Instance.ClampInside(rb.position);
         }
 
         Vector2 _knockVelocity;

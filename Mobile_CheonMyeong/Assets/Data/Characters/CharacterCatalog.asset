@@ -87,6 +87,7 @@ MonoBehaviour:
     - {fileID: -1689686421956675724, guid: 8ae2ade20b8e57347a401d20f490368f, type: 3}
     - {fileID: -3675303022314623121, guid: 8ae2ade20b8e57347a401d20f490368f, type: 3}
     projectileSprite: {fileID: 0}
+    attackSound: {fileID: 8300000, guid: 2c1541145516bc542ab0dde5c4c38dfd, type: 3}
     unlockPrice: 0
     passiveName: "\uC644\uBCBD\uC8FC\uC758"
     exclusiveNames:
@@ -198,6 +199,7 @@ MonoBehaviour:
     - {fileID: 5043950096780950231, guid: 28b94c2e285d90b49a348f9de0fef105, type: 3}
     effectFrames: []
     projectileSprite: {fileID: 4295561147123653691, guid: 28b94c2e285d90b49a348f9de0fef105, type: 3}
+    attackSound: {fileID: 8300000, guid: 7590a7becb77b6840b7a09f58688da74, type: 3}
     unlockPrice: 500
     passiveName: "\uC8FC\uC0AC \uB099\uC778"
     exclusiveNames:
@@ -320,6 +322,7 @@ MonoBehaviour:
     - {fileID: 6333184282940915429, guid: 87e68de39b29ad840bef75870e1b1665, type: 3}
     - {fileID: -2893553209880212985, guid: 87e68de39b29ad840bef75870e1b1665, type: 3}
     projectileSprite: {fileID: 0}
+    attackSound: {fileID: 8300000, guid: e12d3be45ce81eb47b7beedc803a8f3f, type: 3}
     unlockPrice: 500
     passiveName: "\uB2E4\uC2DC\uB294 \uC783\uC9C0 \uC54A\uB294\uB2E4"
     exclusiveNames:
@@ -428,6 +431,7 @@ MonoBehaviour:
     - {fileID: -3140510175291101161, guid: 7435390de07e450429702d593689dff6, type: 3}
     effectFrames: []
     projectileSprite: {fileID: 2302651526142315596, guid: 7435390de07e450429702d593689dff6, type: 3}
+    attackSound: {fileID: 8300000, guid: bc57cba0db3fb71439f5a9d9a26b1ec1, type: 3}
     unlockPrice: 800
     passiveName: "\uC624\uB298\uC758 \uC6B4\uC138"
     exclusiveNames:
@@ -538,6 +542,7 @@ MonoBehaviour:
     - {fileID: -4312357163219714923, guid: ce50661c8235e1344a2585a6919cbbb8, type: 3}
     effectFrames: []
     projectileSprite: {fileID: -4706154537537761012, guid: ce50661c8235e1344a2585a6919cbbb8, type: 3}
+    attackSound: {fileID: 8300000, guid: bc80b452f07fc1645951690dcfb88b47, type: 3}
     unlockPrice: 1200
     passiveName: "\uBC14\uB78C\uC744 \uC77D\uB2E4"
     exclusiveNames:
@@ -668,6 +673,7 @@ MonoBehaviour:
     - {fileID: 6217052668226010535, guid: 85ac58e101ce1bb4184e3dbec40f8f01, type: 3}
     - {fileID: -2134295743309507226, guid: 85ac58e101ce1bb4184e3dbec40f8f01, type: 3}
     projectileSprite: {fileID: 0}
+    attackSound: {fileID: 8300000, guid: 589eea95328492342a597bd00befa15d, type: 3}
     unlockPrice: 800
     passiveName: "\uBB3C\uB7EC\uC11C\uC9C0 \uC54A\uB294\uB2E4"
     exclusiveNames:
@@ -799,6 +805,7 @@ MonoBehaviour:
     - {fileID: -6447486345248750025, guid: a3c6115e1f11d2d43bdfc98a43d3ed3b, type: 3}
     - {fileID: 8319808282600326277, guid: a3c6115e1f11d2d43bdfc98a43d3ed3b, type: 3}
     projectileSprite: {fileID: 0}
+    attackSound: {fileID: 8300000, guid: 9773a93c01cc49e47ad2330fb63d7edf, type: 3}
     unlockPrice: 800
     passiveName: "\uC81C\uAC00 \uAC08\uAC8C\uC694!"
     exclusiveNames:
@@ -913,6 +920,7 @@ MonoBehaviour:
     - {fileID: -654668540769350651, guid: bdf1807c1fc1c864f806d21a0926ea8c, type: 3}
     effectFrames: []
     projectileSprite: {fileID: -3793940142275175900, guid: bdf1807c1fc1c864f806d21a0926ea8c, type: 3}
+    attackSound: {fileID: 8300000, guid: 43a827232be3d8d46a4ed0b8adf2f564, type: 3}
     unlockPrice: 1200
     passiveName: "\uD654\uB098\uBA74 \uC81C\uC77C \uBB34\uC12D\uB2E4"
     exclusiveNames:

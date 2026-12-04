@@ -23,6 +23,11 @@ namespace CheonMyeong
         /// <summary>소리 설정 (일시정지 창)</summary>
         public bool bgmOn = true;
         public bool sfxOn = true;
+        /// <summary>음량 0~1 (설정 창·일시정지 창 슬라이더). 기본 = 배경음 70%, 효과음 90%</summary>
+        public float bgmVolume = 0.7f;
+        public float sfxVolume = 0.9f;
+        /// <summary>진동 설정 (로비 설정 창). 값만 저장하고 아직 진동을 쓰는 곳은 없다.</summary>
+        public bool vibrationOn = true;
 
         const string FileName = "save.json";
         static SaveData _current;
@@ -72,6 +77,8 @@ namespace CheonMyeong
             if (clearedMaps == null) clearedMaps = new List<string>();
             if (string.IsNullOrEmpty(selectedCharacter)) selectedCharacter = "hayoung";
             if (yeopjeon < 0) yeopjeon = 0;
+            bgmVolume = Mathf.Clamp01(bgmVolume);
+            sfxVolume = Mathf.Clamp01(sfxVolume);
         }
 
         public void Save()
@@ -89,6 +96,15 @@ namespace CheonMyeong
                 Debug.LogWarning("저장하지 못했습니다: " + e.Message);
             }
             Changed?.Invoke();
+        }
+
+        /// <summary>개발자 키 Shift+F12: 저장 데이터를 모두 처음 상태로 (엽전·해금·신내림·스토리·클리어·설정)</summary>
+        public static void DebugResetAll()
+        {
+            var fresh = new SaveData();
+            fresh.Repair();
+            _current = fresh;
+            fresh.Save();
         }
 
         public void AddYeopjeon(int amount)
@@ -145,6 +161,11 @@ namespace CheonMyeong
 
         public void SetBgm(bool on) { bgmOn = on; Save(); }
         public void SetSfx(bool on) { sfxOn = on; Save(); }
+        public void SetVibration(bool on) { vibrationOn = on; Save(); }
+
+        /// <summary>슬라이더를 끄는 동안엔 값만 바꾸고(save=false), 손을 뗄 때 파일에 쓴다</summary>
+        public void SetBgmVolume(float v, bool save) { bgmVolume = Mathf.Clamp01(v); if (save) Save(); }
+        public void SetSfxVolume(float v, bool save) { sfxVolume = Mathf.Clamp01(v); if (save) Save(); }
 
         public void SelectCharacter(string characterId)
         {

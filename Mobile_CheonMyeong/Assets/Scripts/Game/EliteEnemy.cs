@@ -78,6 +78,7 @@ namespace CheonMyeong
                         _chargeDir = toPlayer.sqrMagnitude > 0.0001f ? toPlayer.normalized : Vector2.down;
                         ClearMarker();
                         _marker = GroundMarker.Line(rb.position, _chargeDir, stats.chargeDistance, 1f, stats.chargeWindup);
+                        Sound.Play(Sfx.BossWarn, Sfx.Semitones(5f), 0.5f); // 아귀 돌진 예고
                     }
                     else if (stats.skill == EliteSkill.Throw && _skillCooldown <= 0f && dist <= stats.throwRange)
                     {
@@ -106,6 +107,7 @@ namespace CheonMyeong
                         if (toPlayer.sqrMagnitude <= touch * touch)
                         {
                             _chargeHit = true;
+                            Sound.Play(Sfx.Hit, 0.8f);
                             p.TakeDamage(stats.chargeDamage * damageMultiplier);
                             p.Knockback(rb.position, stats.chargeKnockback);
                         }
@@ -168,6 +170,7 @@ namespace CheonMyeong
                     SetFrame(attackFrames, _animTime / Mathf.Max(0.01f, stats.throwWindup) * Count(attackFrames) * FrameSeconds, false);
                     if (_stateTimer <= 0f)
                     {
+                        Sound.Play(Sfx.ThrowHanjuwon, 0.8f, 0.7f); // 역귀 호리병
                         JarProjectile.Launch(jarSprite, rb.position, p.transform.position, stats.throwSpeed, stats.throwRange + 1f,
                                              stats.poisonDamage, stats.poisonTicks);
                         _skillCooldown = stats.throwCooldown;

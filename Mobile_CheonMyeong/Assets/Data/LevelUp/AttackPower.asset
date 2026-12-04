@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: AttackPower
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.LevelUpOption
   label: "\uACF5\uACA9\uB825 +10%"
+  description: "\uBAA8\uB4E0 \uACF5\uACA9\uC758 \uD53C\uD574\uAC00 \uB298\uC5B4\uB09C\uB2E4"
   stat: 0
   amount: 0.1

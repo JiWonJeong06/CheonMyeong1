@@ -16,10 +16,13 @@ namespace CheonMyeong
         [SerializeField] Rect cameraArea = new Rect(-40f, -40f, 80f, 80f);
         [Tooltip("게임 시작 위치")]
         [SerializeField] Vector2 startPoint = new Vector2(0f, -34f);
+        [Tooltip("보스(어린 억쇠·억쇠)가 나오는 곳 (빨강). 막혀 있으면 가까운 빈 곳")]
+        [SerializeField] Vector2 bossSpawnPoint = new Vector2(0f, -3.6f);
 
         public Rect PlayableArea => playableArea;
         public Rect CameraArea => cameraArea;
         public Vector2 StartPoint => startPoint;
+        public Vector2 BossSpawnPoint => bossSpawnPoint;
 
         void Awake()
         {
@@ -48,6 +51,8 @@ namespace CheonMyeong
             Gizmos.DrawWireCube(cameraArea.center, cameraArea.size);
             Gizmos.color = Color.green;
             Gizmos.DrawWireSphere(startPoint, 0.5f);
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(bossSpawnPoint, 0.6f);
         }
     }
 }

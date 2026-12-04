@@ -17,6 +17,11 @@ namespace CheonMyeong
         /// <summary>출격할 때 고른 맵</summary>
         public static string SelectedMap { get; set; } = "dalbam";
 
+        /// <summary>
+        /// 로딩 화면을 거쳐 게임에 들어올 때 true: 게임은 멈춘 채 준비만 하고, 로딩 화면이 사라질 때(GameManager.BeginRun) 시작한다.
+        /// </summary>
+        public static bool HoldGameStart { get; set; }
+
         public static void GoVia(string scene)
         {
             Next = scene;

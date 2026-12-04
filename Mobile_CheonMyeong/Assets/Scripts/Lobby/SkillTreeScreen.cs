@@ -7,6 +7,8 @@ namespace CheonMyeong
     /// <summary>
     /// 신내림 (스킬트리): 캐릭터별 11칸을 엽전으로 연다. 규칙은 SinnaerimRules (PC와 같음).
     /// 개편 예정이라 지금은 열기·저장만 하고 게임 효과는 없다.
+    /// 영웅 화면에서 고른 영웅의 트리를 보여 준다 (캐릭터 탭·엽전 표시는 선택: 비워 두면 안 씀).
+    /// 칸 그래프는 아래(기본)→위(각성)로, 위아래로 스크롤한다.
     /// </summary>
     public class SkillTreeScreen : MonoBehaviour
     {
@@ -17,7 +19,11 @@ namespace CheonMyeong
         [SerializeField] Button[] nodeButtons;
         [SerializeField] Image[] nodeImages;
         [SerializeField] TMP_Text[] nodeLabels;
+        [Tooltip("고른 칸 이름 (비우면 설명 글에 같이 씀)")]
+        [SerializeField] TMP_Text nodeNameText;
         [SerializeField] TMP_Text detailText;
+        [Tooltip("칸 그래프 스크롤 (열 때 맨 아래 = 기본 칸부터)")]
+        [SerializeField] ScrollRect graphScroll;
         [SerializeField] Button openButton;
         [SerializeField] TMP_Text openLabel;
         [SerializeField] TMP_Text yeopjeonText;
@@ -42,7 +48,7 @@ namespace CheonMyeong
 
         void Awake()
         {
-            for (int i = 0; i < characterTabs.Length; i++)
+            for (int i = 0; characterTabs != null && i < characterTabs.Length; i++)
             {
                 int k = i;
                 characterTabs[i].onClick.AddListener(() => { _char = k; _node = 0; Refresh(); });
@@ -64,6 +70,7 @@ namespace CheonMyeong
             _char = Mathf.Max(0, characterIndex);
             _node = 0;
             gameObject.SetActive(true);
+            if (graphScroll != null) graphScroll.verticalNormalizedPosition = 0f;
             Refresh();
         }
         void OnDisable() { FocusedCharacterId = null; }
@@ -75,11 +82,11 @@ namespace CheonMyeong
         {
             if (catalog == null) return;
             var save = SaveData.Current;
-            for (int i = 0; i < characterTabs.Length; i++)
+            for (int i = 0; characterTabs != null && i < characterTabs.Length; i++)
             {
                 bool has = i < catalog.characters.Length;
                 characterTabs[i].gameObject.SetActive(has);
-                if (has && i < characterTabLabels.Length)
+                if (has && characterTabLabels != null && i < characterTabLabels.Length)
                     characterTabLabels[i].text = (i == _char ? "<u>" : "") + catalog.characters[i].displayName + (i == _char ? "</u>" : "");
             }
             if (yeopjeonText != null) yeopjeonText.text = $"엽전 {save.yeopjeon}";
@@ -103,11 +110,16 @@ namespace CheonMyeong
 
             var state = SinnaerimRules.StateOf(c.characterId, _node);
             var node = _node < c.sinnaerim.Length ? c.sinnaerim[_node] : null;
-            if (detailText != null)
+            string title = node != null ? node.nodeName : SinnaerimRules.SlotNames[_node];
+            string effect = $"나: {(node != null ? node.selfEffect : "-")}\n동료: {(node != null ? node.allyEffect : "-")}";
+            if (nodeNameText != null)
             {
-                string title = node != null ? node.nodeName : SinnaerimRules.SlotNames[_node];
-                detailText.text = $"<b>{title}</b>  <size=11>({SinnaerimRules.SlotNames[_node]})</size>\n" +
-                                  $"나: {(node != null ? node.selfEffect : "-")}\n동료: {(node != null ? node.allyEffect : "-")}";
+                nodeNameText.text = $"{title}  <size=10>({SinnaerimRules.SlotNames[_node]})</size>";
+                if (detailText != null) detailText.text = effect;
+            }
+            else if (detailText != null)
+            {
+                detailText.text = $"<b>{title}</b>  <size=11>({SinnaerimRules.SlotNames[_node]})</size>\n" + effect;
             }
             int cost = node != null ? node.cost : 0;
             string label;
@@ -128,7 +140,12 @@ namespace CheonMyeong
             if (SinnaerimRules.StateOf(c.characterId, _node) != SinnaerimRules.State.Available) return;
             int cost = _node < c.sinnaerim.Length ? c.sinnaerim[_node].cost : 0;
             var save = SaveData.Current;
-            if (save.TrySpend(cost)) save.OpenNode(c.characterId, _node);
+            if (save.TrySpend(cost))
+            {
+                save.OpenNode(c.characterId, _node);
+                Sound.Play(Sfx.BellRise);
+            }
+            else Sound.Play(Sfx.UiClick, 0.7f); // 엽전 부족
             Refresh();
         }
     }

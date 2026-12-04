@@ -1,28 +1,35 @@
-using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 namespace CheonMyeong
 {
     /// <summary>
-    /// 타이틀: 화면을 누르면 입춘대길 대문이 열리는 애니메이션을 한 번 재생하고 로비로 간다.
-    /// 누르기 전에는 대문이 닫힌 첫 그림에 멈춰 있다. "누르면 시작" 글자는 깜빡인다.
+    /// 타이틀: 캐릭터 8명 도트가 나란히 서 있고 그 아래 「천명」 제목. 화면 아무 곳이나 누르면 로비(시작 화면)로 간다.
+    /// "화면을 누르면 시작" 글자는 깜빡인다. 오른쪽 아래에 버전(Application.version).
     /// 화면 전체를 덮는 투명 Image(Raycast Target 켜짐)에 붙인다.
     /// </summary>
     public class TitleScreen : MonoBehaviour, IPointerClickHandler
     {
         [SerializeField] CanvasGroup tapHint;
         [SerializeField, Min(0.1f)] float blinkSpeed = 2f;
-        [Tooltip("대문 애니메이션 (처음엔 꺼 두고, 누르면 켠다)")]
-        [SerializeField] FrameLoop gate;
-        [Tooltip("대문이 다 열린 뒤 로비로 가기 전 잠깐 기다리는 시간 (초)")]
-        [SerializeField, Min(0f)] float holdAfterOpen = 0.3f;
+        [SerializeField] TMP_Text versionText;
+        [Tooltip("캐릭터 단체 장면 (목록 순서대로 대기 동작을 돌린다, 비워 두면 씬에 넣은 그림 그대로)")]
+        [SerializeField] CharacterCatalog catalog;
+        [SerializeField] FrameLoop[] lineup;
 
         bool _leaving;
 
         void Start()
         {
-            if (gate != null) gate.enabled = false; // 닫힌 첫 그림에서 멈춤
+            if (versionText != null) versionText.text = $"v{Application.version}";
+            if (catalog != null && lineup != null)
+                for (int i = 0; i < lineup.Length && i < catalog.characters.Length; i++)
+                {
+                    var c = catalog.characters[i];
+                    if (lineup[i] != null && c.lobbyIdleFrames != null && c.lobbyIdleFrames.Length > 0)
+                        lineup[i].SetFrames(c.lobbyIdleFrames, c.lobbyIdleFps * 0.6f);
+                }
         }
 
         void Update()
@@ -35,19 +42,8 @@ namespace CheonMyeong
         {
             if (_leaving) return;
             _leaving = true;
-            StartCoroutine(OpenAndGo());
-        }
-
-        IEnumerator OpenAndGo()
-        {
             if (tapHint != null) tapHint.alpha = 0f;
-            float wait = 0f;
-            if (gate != null)
-            {
-                gate.enabled = true; // OnEnable에서 첫 그림부터 한 번 재생
-                wait = gate.Duration;
-            }
-            yield return new WaitForSecondsRealtime(wait + holdAfterOpen);
+            Sound.Play(Sfx.UiClick);
             SceneFlow.GoDirect(SceneFlow.Lobby);
         }
     }

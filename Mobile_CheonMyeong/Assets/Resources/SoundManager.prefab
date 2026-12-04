@@ -1,0 +1,315 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4410000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4410000002}
+  - component: {fileID: 4410000003}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4410000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4410000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4410000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4410000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4856207dd7d64980be856da86d144f4b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  bgmVolume: 0.7
+  sfxVolume: 0.9
+  sceneMusic:
+  - scene: Title
+    music: {fileID: 8300000, guid: 85f95d8037e9d134ea4bf5462dde50c8, type: 3}
+  - scene: Loading
+    music: {fileID: 8300000, guid: 85f95d8037e9d134ea4bf5462dde50c8, type: 3}
+  - scene: Lobby
+    music: {fileID: 8300000, guid: 85f95d8037e9d134ea4bf5462dde50c8, type: 3}
+  - scene: Game
+    music: {fileID: 8300000, guid: 4895ec22eb133d8439f6f690c754d289, type: 3}
+  bossMusic: {fileID: 8300000, guid: 9502126133138a445a14aa79cfa21b92, type: 3}
+  dimensionAmbience: {fileID: 8300000, guid: 3c315e7a6d2d4f547aa8e6b4d757e490, type: 3}
+  ambienceVolume: 0.8
+  musicFadeSeconds: 0.6
+  muffledCutoff: 900
+  muffledVolume: 0.45
+  muffleSeconds: 0.25
+  sfx:
+  - key: SFX_HIT
+    clip: {fileID: 8300000, guid: f9ed54f4391b6a24c8820d03ba0bb4a3, type: 3}
+    volume: 0.55
+    pitchJitter: 0.05
+    maxVoices: 4
+    minInterval: 0.03
+    priority: 140
+    playWhilePaused: 0
+  - key: SFX_PL_Hit
+    clip: {fileID: 8300000, guid: 164227fca65ed084596e62d1b8945967, type: 3}
+    volume: 0.9
+    pitchJitter: 0.05
+    maxVoices: 1
+    minInterval: 0.15
+    priority: 40
+    playWhilePaused: 0
+  - key: SFX_PL_Down
+    clip: {fileID: 8300000, guid: 8c21849cddd52854088755706b11eeec, type: 3}
+    volume: 1.0
+    pitchJitter: 0
+    maxVoices: 1
+    minInterval: 0
+    priority: 30
+    playWhilePaused: 0
+  - key: SFX_EN_Exorcise
+    clip: {fileID: 8300000, guid: d9a44393b40e383458afdd0919cd1bc1, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+    maxVoices: 4
+    minInterval: 0.04
+    priority: 150
+    playWhilePaused: 0
+  - key: SFX_EN_Absorb
+    clip: {fileID: 8300000, guid: be3ebe3c8a912d2448b66b66fa87f3ca, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    maxVoices: 1
+    minInterval: 0
+    priority: 60
+    playWhilePaused: 0
+  - key: SFX_Soul
+    clip: {fileID: 8300000, guid: 7054e65d1a2d62a429585d0647a0ed4e, type: 3}
+    volume: 0.45
+    pitchJitter: 0.05
+    maxVoices: 3
+    minInterval: 0.04
+    priority: 200
+    playWhilePaused: 0
+  - key: SFX_Coin
+    clip: {fileID: 8300000, guid: 3c83f3b9861a36d4981f27eb56006971, type: 3}
+    volume: 0.6
+    pitchJitter: 0.05
+    maxVoices: 3
+    minInterval: 0.04
+    priority: 190
+    playWhilePaused: 0
+  - key: SFX_Drum
+    clip: {fileID: 8300000, guid: eb55b504383b1414dab09bfde24a9106, type: 3}
+    volume: 0.9
+    pitchJitter: 0
+    maxVoices: 4
+    minInterval: 0
+    priority: 20
+    playWhilePaused: 0
+  - key: SFX_Gong
+    clip: {fileID: 8300000, guid: c8a6371a075fd5843822817c5e287ae1, type: 3}
+    volume: 1.0
+    pitchJitter: 0
+    maxVoices: 2
+    minInterval: 0
+    priority: 0
+    playWhilePaused: 0
+  - key: SFX_Grudge
+    clip: {fileID: 8300000, guid: d030aa7f948894e46b106cb78e8cc16b, type: 3}
+    volume: 0.9
+    pitchJitter: 0
+    maxVoices: 1
+    minInterval: 0
+    priority: 50
+    playWhilePaused: 0
+  - key: SFX_Bell_Rise
+    clip: {fileID: 8300000, guid: 1efca8ed995410a4e9a54b2be5a93a9e, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    maxVoices: 1
+    minInterval: 0.2
+    priority: 30
+    playWhilePaused: 1
+  - key: SFX_Paper_Flip
+    clip: {fileID: 8300000, guid: 10dfd25049de80c4da99ec0d97a35e78, type: 3}
+    volume: 0.7
+    pitchJitter: 0.05
+    maxVoices: 3
+    minInterval: 0
+    priority: 60
+    playWhilePaused: 1
+  - key: SFX_Paper_Burn
+    clip: {fileID: 8300000, guid: 91ef99cbade2b4c4e944e728edcd65bb, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    maxVoices: 3
+    minInterval: 0
+    priority: 80
+    playWhilePaused: 1
+  - key: SFX_UI_Click
+    clip: {fileID: 8300000, guid: fa1f60777672b7143bd2f550d77c8e1c, type: 3}
+    volume: 0.7
+    pitchJitter: 0.03
+    maxVoices: 2
+    minInterval: 0.03
+    priority: 10
+    playWhilePaused: 1
+  - key: SFX_UI_Hover
+    clip: {fileID: 8300000, guid: 2d38f2a4ea1c55d4494ad4fd57be7cd6, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    maxVoices: 2
+    minInterval: 0
+    priority: 100
+    playWhilePaused: 1
+  - key: SFX_UI_Gate_Open
+    clip: {fileID: 8300000, guid: 55b55b442fbef79478285716c36dfea3, type: 3}
+    volume: 1.0
+    pitchJitter: 0
+    maxVoices: 1
+    minInterval: 0
+    priority: 10
+    playWhilePaused: 1
+  - key: SFX_BS_Laugh
+    clip: {fileID: 8300000, guid: ce943881273defc44b7e808122faf722, type: 3}
+    volume: 1.0
+    pitchJitter: 0
+    maxVoices: 1
+    minInterval: 0.3
+    priority: 20
+    playWhilePaused: 0
+  - key: SFX_BS_Seal
+    clip: {fileID: 8300000, guid: b4b3a04575f6f0e42949660dcd73ffad, type: 3}
+    volume: 1.0
+    pitchJitter: 0
+    maxVoices: 1
+    minInterval: 0
+    priority: 0
+    playWhilePaused: 0
+  - key: SFX_BS_Warn
+    clip: {fileID: 8300000, guid: 9991ca8a60b6a914fb4e5ce8f744ef3f, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    maxVoices: 2
+    minInterval: 0.1
+    priority: 15
+    playWhilePaused: 0
+  - key: SFX_BS_Whoosh
+    clip: {fileID: 8300000, guid: abc82ffbd88678049a473d480e5eddcd, type: 3}
+    volume: 0.8
+    pitchJitter: 0.05
+    maxVoices: 2
+    minInterval: 0.05
+    priority: 60
+    playWhilePaused: 0
+  - key: SFX_BS_Impact
+    clip: {fileID: 8300000, guid: eb36b2b939b75b24a870c140d7d6ae35, type: 3}
+    volume: 1.0
+    pitchJitter: 0.03
+    maxVoices: 3
+    minInterval: 0.05
+    priority: 40
+    playWhilePaused: 0
+  - key: SFX_BS_Grab
+    clip: {fileID: 8300000, guid: 128b85b288e43b440836d2d0eb2887d6, type: 3}
+    volume: 0.9
+    pitchJitter: 0
+    maxVoices: 1
+    minInterval: 0
+    priority: 40
+    playWhilePaused: 0
+  - key: SFX_BS_Warp
+    clip: {fileID: 8300000, guid: d7a50b05ca9d6f54083b4b5568b3bd7b, type: 3}
+    volume: 0.9
+    pitchJitter: 0
+    maxVoices: 1
+    minInterval: 0
+    priority: 30
+    playWhilePaused: 0
+  - key: SFX_ATK_Slash_HAYOUNG
+    clip: {fileID: 8300000, guid: 2c1541145516bc542ab0dde5c4c38dfd, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+    maxVoices: 3
+    minInterval: 0.05
+    priority: 100
+    playWhilePaused: 0
+  - key: SFX_ATK_Throw_HANJUWON
+    clip: {fileID: 8300000, guid: 7590a7becb77b6840b7a09f58688da74, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+    maxVoices: 3
+    minInterval: 0.05
+    priority: 100
+    playWhilePaused: 0
+  - key: SFX_ATK_Thrust_PARKGYUHYUK
+    clip: {fileID: 8300000, guid: e12d3be45ce81eb47b7beedc803a8f3f, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+    maxVoices: 3
+    minInterval: 0.05
+    priority: 100
+    playWhilePaused: 0
+  - key: SFX_ATK_Throw_LEEARA
+    clip: {fileID: 8300000, guid: bc57cba0db3fb71439f5a9d9a26b1ec1, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+    maxVoices: 3
+    minInterval: 0.05
+    priority: 100
+    playWhilePaused: 0
+  - key: SFX_ATK_Bow_CHOI
+    clip: {fileID: 8300000, guid: bc80b452f07fc1645951690dcfb88b47, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+    maxVoices: 3
+    minInterval: 0.05
+    priority: 100
+    playWhilePaused: 0
+  - key: SFX_ATK_Slash_SHINJIHUN
+    clip: {fileID: 8300000, guid: 589eea95328492342a597bd00befa15d, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+    maxVoices: 3
+    minInterval: 0.05
+    priority: 100
+    playWhilePaused: 0
+  - key: SFX_ATK_Thrust_IMHOON
+    clip: {fileID: 8300000, guid: 9773a93c01cc49e47ad2330fb63d7edf, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+    maxVoices: 3
+    minInterval: 0.05
+    priority: 100
+    playWhilePaused: 0
+  - key: SFX_ATK_Wind_SHIM
+    clip: {fileID: 8300000, guid: 43a827232be3d8d46a4ed0b8adf2f564, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+    maxVoices: 3
+    minInterval: 0.05
+    priority: 100
+    playWhilePaused: 0
+  voiceCount: 24
+  buttonClickSound: 1

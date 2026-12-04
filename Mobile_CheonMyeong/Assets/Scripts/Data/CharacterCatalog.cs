@@ -55,6 +55,8 @@ namespace CheonMyeong
             public Sprite[] effectFrames = Array.Empty<Sprite>();
             [Tooltip("원거리 투사체 그림 (원본 그림은 왼쪽을 향함)")]
             public Sprite projectileSprite;
+            [Tooltip("공격할 때 나는 소리 (음량 등은 SoundManager 목록에서)")]
+            public AudioClip attackSound;
         }
 
         public CharacterEntry[] characters = Array.Empty<CharacterEntry>();

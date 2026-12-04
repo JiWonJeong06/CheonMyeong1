@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acc0f0ba63054fbf8f171968700ccbd0, type: 3}
   m_Name: Waves
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.WaveConfig
-  preparationSeconds: 15
-  intermissionSeconds: 15
+  preparationSeconds: 0
+  intermissionSeconds: 5
   waveDurationSeconds: 75
   spawnEndsBeforeWaveEnd: 30
   healthGrowthPerWave: 0.1

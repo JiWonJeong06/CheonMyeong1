@@ -124,8 +124,10 @@ namespace CheonMyeong
         IEnumerator Gold()
         {
             Stop();
+            Sound.Play(Sfx.BossLaugh);
             float len = Play("SUMMON");
             yield return new WaitForSeconds(len * 0.9f);
+            Sound.Play(Sfx.BossImpact, 1.15f, 0.7f); // 뚝딱
             int count = At(stats.goldCoinCount, _stage, 5);
             int total = 0;
             foreach (int w in stats.goldTypeWeights) total += Mathf.Max(0, w);
@@ -155,7 +157,10 @@ namespace CheonMyeong
             if (p == null) yield break;
             Stop();
             Play("MENTAL");
+            Sound.Play(Sfx.BossWarn);
             yield return new WaitForSeconds(stats.mentalWindupSeconds);
+            Sound.Play(Sfx.BossWarp);
+            SoundManager.SetDimension(true);
 
             Vector2 center = (Pos + (Vector2)p.transform.position) * 0.5f;
             float radius = stats.mentalRealmRadius;
@@ -188,6 +193,11 @@ namespace CheonMyeong
 
         void CloseRealm()
         {
+            if (RealmActive && InRealm)
+            {
+                Sound.Play(Sfx.BossWarp, 0.8f); // 돌아옴
+                SoundManager.SetDimension(false);
+            }
             RealmActive = false;
             LeaveRealm();
             if (Target != null) Target.ClearConfine();
@@ -252,8 +262,10 @@ namespace CheonMyeong
         IEnumerator Summon()
         {
             Stop();
+            Sound.Play(Sfx.BossLaugh);
             float len = Play("MENTAL");
             yield return new WaitForSeconds(len);
+            Sound.Play(Sfx.BossWarp, 1.1f);
             Play("MENTAL_IDLE");
             GameManager.Instance?.SpawnSummon(At(stats.summonCount, _stage, 10), At(stats.summonEliteRatio, _stage, 0f),
                                               Pos, stats.summonRadius);
@@ -277,7 +289,11 @@ namespace CheonMyeong
                 GroundMarker.Circle(center, stats.quakeInnerRadius, warn, new Color(0.6f, 0f, 0f, 0.55f));
                 // 내리치는 프레임(9장 중 7번째)이 예고 끝에 오게 재생 속도를 맞춘다
                 Play("QUAKE", Mathf.Clamp(0.6f / Mathf.Max(0.1f, warn), 0.2f, 3f));
+                Sound.Play(Sfx.BossWarn);
                 yield return new WaitForSeconds(warn);
+                Sound.Play(Sfx.BossImpact);
+                Sound.Play(Sfx.Drum);
+                Sound.Play(Sfx.Grudge, 0.7f, 0.6f); // 구덩이
 
                 float d = Vector2.Distance(p.transform.position, center);
                 if (!p.IsDead)
@@ -329,6 +345,11 @@ namespace CheonMyeong
             }
         }
 
+        protected override void PlayEndSound(bool defeated)
+        {
+            if (defeated) Sound.Play(Sfx.BossSeal);
+        }
+
         protected override void OnDying()
         {
             base.OnDying();
@@ -341,7 +362,11 @@ namespace CheonMyeong
 
         void OnDestroy()
         {
-            if (RealmActive && InRealm) RealmActive = false;
+            if (RealmActive && InRealm)
+            {
+                RealmActive = false;
+                SoundManager.SetDimension(false);
+            }
             if (_realmView != null) Destroy(_realmView);
             foreach (var pit in _pits) if (pit != null) Destroy(pit);
         }

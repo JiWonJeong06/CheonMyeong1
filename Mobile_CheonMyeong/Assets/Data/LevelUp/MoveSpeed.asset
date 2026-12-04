@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: MoveSpeed
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.LevelUpOption
   label: "\uC774\uB3D9 \uC18D\uB3C4 +10%"
+  description: "\uB354 \uBE68\uB9AC \uC6C0\uC9C1\uC778\uB2E4"
   stat: 2
   amount: 0.1

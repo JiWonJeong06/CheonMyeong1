@@ -48,8 +48,11 @@ namespace CheonMyeong
             public Vector4 hole;
         }
 
+        [Tooltip("웨이브 글. 시간 글(timeText)을 비우면 '웨이브 1/10 · 01:15'처럼 한 줄로 쓴다")]
         [SerializeField] TMP_Text waveText;
         [SerializeField] TMP_Text timeText;
+        [Tooltip("체력 숫자 (150 / 150)")]
+        [SerializeField] TMP_Text healthText;
         [SerializeField] TMP_Text levelText;
         [SerializeField] TMP_Text grudgeText;
         [SerializeField] TMP_Text coinText;
@@ -62,6 +65,8 @@ namespace CheonMyeong
         [SerializeField] Fill[] grudgeSegments;
         [Tooltip("단계를 넘긴 칸의 색 (테두리 그림에 곱함)")]
         [SerializeField] Color passedRingColor = new Color(0.53f, 0.13f, 0.19f, 1f);
+        [Tooltip("아직 넘기지 않은 칸의 색")]
+        [SerializeField] Color ringColor = Color.white;
         [SerializeField] Image[] grudgeRings;
 
         [Header("보스 체력 바")]
@@ -80,6 +85,7 @@ namespace CheonMyeong
 
         public void Refresh(GameManager gm)
         {
+            int tl = Mathf.Max(0, Mathf.CeilToInt(gm.PhaseTimeLeft));
             if (waveText != null)
             {
                 switch (gm.CurrentPhase)
@@ -90,9 +96,10 @@ namespace CheonMyeong
                     case GameManager.Phase.MidBoss: waveText.text = $"{gm.WaveNumber} / {gm.WaveCount} 웨이브 · 중간 보스"; break;
                     case GameManager.Phase.FinalBattle: waveText.text = "최종전"; break;
                     default:
-                        waveText.text = gm.IsFinalBattle ? "최종전" : $"{Mathf.Max(1, gm.WaveNumber)} / {gm.WaveCount} 웨이브";
+                        waveText.text = gm.IsFinalBattle ? "최종전" : $"웨이브 {Mathf.Max(1, gm.WaveNumber)}/{gm.WaveCount}";
                         break;
                 }
+                if (timeText == null) waveText.text += $" · {tl / 60:00}:{tl % 60:00}";
             }
             if (timeText != null)
             {
@@ -110,6 +117,7 @@ namespace CheonMyeong
                 if (p.Character != null && p.Character.portrait != null) portraitImage.sprite = p.Character.portrait;
             }
             if (p != null) health.Set(p.Health / Mathf.Max(1f, p.MaxHealth));
+            if (p != null && healthText != null) healthText.text = $"{Mathf.CeilToInt(p.Health)} / {Mathf.CeilToInt(p.MaxHealth)}";
             exp.Set((float)gm.Exp / Mathf.Max(1, gm.ExpToNext));
             RefreshGrudge(gm);
             RefreshBoss(gm.CurrentBoss);
@@ -127,7 +135,7 @@ namespace CheonMyeong
                 float ratio = gm.Grudge <= lo ? 0f : Mathf.Clamp01((gm.Grudge - lo) / Mathf.Max(1f, hi - lo));
                 grudgeSegments[i].Set(ratio);
                 if (grudgeRings != null && i < grudgeRings.Length && grudgeRings[i] != null)
-                    grudgeRings[i].color = i < stage || stage == 3 ? passedRingColor : Color.white;
+                    grudgeRings[i].color = i < stage || stage == 3 ? passedRingColor : ringColor;
             }
         }
 

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace CheonMyeong
 {
     /// <summary>
-    /// 일시정지 창: 계속하기 · 다시 하기 · 로비로(포기) · 배경음/효과음 켜기·끄기.
+    /// 일시정지 창: 계속하기 · 다시 하기 · 로비로(포기) · 배경음/효과음 켜기·끄기 스위치.
     /// 소리 설정은 저장 파일(SaveData)에 남는다.
     /// </summary>
     public class PausePanel : MonoBehaviour
@@ -14,10 +14,8 @@ namespace CheonMyeong
         [SerializeField] Button resumeButton;
         [SerializeField] Button retryButton;
         [SerializeField] Button lobbyButton;
-        [SerializeField] Button bgmButton;
-        [SerializeField] TMP_Text bgmLabel;
-        [SerializeField] Button sfxButton;
-        [SerializeField] TMP_Text sfxLabel;
+        [SerializeField] OnOffSwitch bgmSwitch;
+        [SerializeField] OnOffSwitch sfxSwitch;
         [Tooltip("포기 안내 (주운 엽전은 받는다)")]
         [SerializeField] TMP_Text noteText;
 
@@ -32,25 +30,20 @@ namespace CheonMyeong
             if (resumeButton != null) resumeButton.onClick.AddListener(() => ResumeClicked?.Invoke());
             if (retryButton != null) retryButton.onClick.AddListener(() => RetryClicked?.Invoke());
             if (lobbyButton != null) lobbyButton.onClick.AddListener(() => LobbyClicked?.Invoke());
-            if (bgmButton != null) bgmButton.onClick.AddListener(() => { SaveData.Current.SetBgm(!SaveData.Current.bgmOn); RefreshSound(); });
-            if (sfxButton != null) sfxButton.onClick.AddListener(() => { SaveData.Current.SetSfx(!SaveData.Current.sfxOn); RefreshSound(); });
+            if (bgmSwitch != null) bgmSwitch.Toggled += on => SaveData.Current.SetBgm(on);
+            if (sfxSwitch != null) sfxSwitch.Toggled += on => SaveData.Current.SetSfx(on);
             gameObject.SetActive(false);
         }
 
         public void Show(int runCoins)
         {
-            if (noteText != null) noteText.text = $"포기해도 주운 엽전 {runCoins}개는 받습니다";
-            RefreshSound();
+            if (noteText != null) noteText.text = $"포기해도 이번 판에서 주운 엽전 {runCoins}개는 받습니다";
+            var s = SaveData.Current;
+            if (bgmSwitch != null) bgmSwitch.Set(s.bgmOn);
+            if (sfxSwitch != null) sfxSwitch.Set(s.sfxOn);
             gameObject.SetActive(true);
         }
 
         public void Hide() => gameObject.SetActive(false);
-
-        void RefreshSound()
-        {
-            var s = SaveData.Current;
-            if (bgmLabel != null) bgmLabel.text = s.bgmOn ? "배경음 켜짐" : "배경음 꺼짐";
-            if (sfxLabel != null) sfxLabel.text = s.sfxOn ? "효과음 켜짐" : "효과음 꺼짐";
-        }
     }
 }

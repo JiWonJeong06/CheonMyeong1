@@ -106,6 +106,7 @@ namespace CheonMyeong
             Hittable now = Hittable.FindBest(Center, s.attackRange, Ranged);
             if (now != null) _attackDir = DirTo(now);
             AimDirection = _attackDir;
+            if (_player.Character != null) SoundManager.PlayClip(_player.Character.attackSound);
             switch (s.attackStyle)
             {
                 case AttackStyle.MeleeSlash: Slash(); break;

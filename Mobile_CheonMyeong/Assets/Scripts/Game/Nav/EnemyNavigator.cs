@@ -21,6 +21,10 @@ namespace CheonMyeong
         [SerializeField, Range(0.3f, 1.2f)] float blockProbe = 0.8f;
         [Tooltip("다시 계산하는 최소 간격 (초)")]
         [SerializeField, Min(0.02f)] float recomputeInterval = 0.15f;
+        [Tooltip("원귀 몸 반지름 (유닛). 벽까지 이보다 가까운 칸은 좁은 칸으로 보고 피해 간다 (건물 사이 틈에 끼지 않게)")]
+        [SerializeField, Min(0f)] float agentRadius = 0.4f;
+        [Tooltip("좁은 칸 한 칸을 지나는 비용 (보통 칸 = 1). 클수록 틈을 더 피하고 멀리 돌아온다")]
+        [SerializeField, Min(1f)] float tightCost = 25f;
 
         [Header("공격 자리")]
         [Tooltip("자리 줄 수 (안쪽부터)")]
@@ -41,7 +45,11 @@ namespace CheonMyeong
         Rect _area;
         int _w, _h;
         bool[] _blocked;
-        float[] _dist;
+        bool[] _tight;   // 벽에 너무 가까워 원귀 몸이 다 안 들어가는 칸
+        float[] _dist;   // 좁은 칸 비용을 더한 거리 (길 고르기용)
+        float[] _len;    // 그 길의 실제 길이 (칸)
+        readonly Queue<int> _queue = new Queue<int>();
+        int[] _clear;
         int _playerCell = -1;
         float _nextCompute;
         bool _rebuildBlocked;
@@ -90,7 +98,10 @@ namespace CheonMyeong
             _w = Mathf.CeilToInt(_area.width / cellSize);
             _h = Mathf.CeilToInt(_area.height / cellSize);
             _blocked = new bool[_w * _h];
+            _tight = new bool[_w * _h];
+            _clear = new int[_w * _h];
             _dist = new float[_w * _h];
+            _len = new float[_w * _h];
             ScanBlocked();
         }
 
@@ -107,13 +118,45 @@ namespace CheonMyeong
                     {
                         Collider2D col = _probe[i];
                         if (col.isTrigger) continue;
+                        if (GhostPassable.Contains(col)) continue; // 물 위는 원귀가 지나감
                         Rigidbody2D rb = col.attachedRigidbody;
                         if (rb != null && rb.bodyType == RigidbodyType2D.Dynamic) continue; // 원귀·플레이어·보스
                         b = true;
                     }
                     _blocked[y * _w + x] = b;
                 }
+            ScanTight();
             _playerCell = -1;
+        }
+
+        /// <summary>막힌 칸에서 몇 칸 떨어졌는지 (8방향) 세고, 원귀 몸이 다 안 들어가는 칸을 좁은 칸으로 표시</summary>
+        void ScanTight()
+        {
+            _queue.Clear();
+            for (int i = 0; i < _clear.Length; i++)
+            {
+                _clear[i] = _blocked[i] ? 0 : int.MaxValue;
+                if (_blocked[i]) _queue.Enqueue(i);
+            }
+            while (_queue.Count > 0)
+            {
+                int c = _queue.Dequeue();
+                int cx = c % _w, cy = c / _w;
+                for (int k = 0; k < 8; k++)
+                {
+                    int nx = cx + DX[k], ny = cy + DY[k];
+                    if (nx < 0 || ny < 0 || nx >= _w || ny >= _h) continue;
+                    int n = ny * _w + nx;
+                    if (_clear[n] > _clear[c] + 1)
+                    {
+                        _clear[n] = _clear[c] + 1;
+                        _queue.Enqueue(n);
+                    }
+                }
+            }
+            // 칸 가운데에서 막힌 칸 가장자리까지 ≈ (칸 수 - 0.5) × 칸 크기
+            for (int i = 0; i < _tight.Length; i++)
+                _tight[i] = !_blocked[i] && (_clear[i] - 0.5f) * cellSize < agentRadius;
         }
 
         void BuildSlots()
@@ -179,6 +222,7 @@ namespace CheonMyeong
             for (int i = 0; i < _dist.Length; i++) _dist[i] = float.MaxValue;
             _heap.Clear();
             _dist[target] = 0f;
+            _len[target] = 0f;
             _heap.Push(target, 0f);
             while (_heap.Count > 0)
             {
@@ -192,10 +236,14 @@ namespace CheonMyeong
                     int n = ny * _w + nx;
                     if (_blocked[n]) continue;
                     if (k >= 4 && (_blocked[cy * _w + nx] || _blocked[ny * _w + cx])) continue; // 모서리 끼어 지나가기 금지
-                    float nd = d + (k >= 4 ? Diag : 1f);
+                    float step = k >= 4 ? Diag : 1f;
+                    // 좁은 칸(건물 사이 틈·벽에 붙은 칸)은 비싸게: 넓은 길로 돌아오게 한다.
+                    // 막지는 않아서 이미 틈에 들어간 원귀도 빠져나올 길이 있다.
+                    float nd = d + step * (_tight[n] ? tightCost : 1f);
                     if (nd < _dist[n])
                     {
                         _dist[n] = nd;
+                        _len[n] = _len[c] + step;
                         _heap.Push(n, nd);
                     }
                 }
@@ -233,8 +281,9 @@ namespace CheonMyeong
         {
             Player p = Player.Instance;
             if (p == null || _dist == null || _playerCell < 0) return true;
-            float field = _dist[CellOf(from)];
-            if (field == float.MaxValue) return true;
+            int cell = CellOf(from);
+            if (_dist[cell] == float.MaxValue) return true;
+            float field = _len[cell];
             float straight = Vector2.Distance(from, p.transform.position) / cellSize;
             return field <= straight * 1.15f + 1.5f;
         }

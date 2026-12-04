@@ -212,6 +212,7 @@ namespace CheonMyeong
             Health = Mathf.Max(0f, Health - amount);
             if (!ignoreInvulnerable && hurtInvulnerableSeconds > 0f)
                 _invulnerableLeft = hurtInvulnerableSeconds;
+            if (Health > 0f) Sound.Play(Sfx.PlayerHit, 1f, ignoreInvulnerable ? 0.5f : 1f); // 독은 작게
             HealthChanged?.Invoke();
             if (Health <= 0f)
                 Die();
@@ -230,6 +231,7 @@ namespace CheonMyeong
         void Die()
         {
             IsDead = true;
+            Sound.Play(Sfx.PlayerDown);
             Release();
             if (UsesFrames) frames.SetDead();
             else if (animator != null) animator.SetBool(IsDeadHash, true);

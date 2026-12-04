@@ -119,7 +119,11 @@ namespace CheonMyeong
             if (_typed < len) { _typed = len; return; }
             _index++;
             if (_index >= lines.Count) End();
-            else ShowLine();
+            else
+            {
+                Sound.Play(Sfx.PaperFlip, 1f, 0.6f);
+                ShowLine();
+            }
         }
 
         void End()

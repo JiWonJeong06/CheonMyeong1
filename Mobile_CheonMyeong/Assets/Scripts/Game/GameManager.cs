@@ -57,6 +57,11 @@ namespace CheonMyeong
         [Tooltip("로비 씬 이름")]
         [SerializeField] string lobbyScene = "Lobby";
 
+        [Header("소리")]
+        [Tooltip("체력이 이 비율 아래면 북을 느리게 친다 (체력 위험)")]
+        [SerializeField, Range(0f, 1f)] float lowHealthRatio = 0.3f;
+        [SerializeField, Min(0.2f)] float lowHealthDrumSeconds = 1.1f;
+
         readonly Dictionary<Enemy, Stack<Enemy>> _enemyPools = new Dictionary<Enemy, Stack<Enemy>>();
         readonly Stack<Soul> _soulPool = new Stack<Soul>();
         readonly List<Soul> _activeSouls = new List<Soul>();
@@ -76,6 +81,7 @@ namespace CheonMyeong
         bool _finalNext;
         bool _paused;
         bool _leaving;
+        float _lowHealthDrum;
 
         public Phase CurrentPhase => _phase;
         public bool IsPaused => _paused;
@@ -123,6 +129,21 @@ namespace CheonMyeong
             Instance = this;
         }
 
+        /// <summary>로딩 화면이 덮고 있는 동안 (게임 멈춤, 준비만)</summary>
+        bool _held;
+        int _startFrame = int.MaxValue;
+
+        /// <summary>Start가 끝나고 한 프레임이 지났다 (모든 오브젝트의 Start = 맵·길찾기 준비 끝)</summary>
+        public bool ReadyToBegin => Time.frameCount > _startFrame;
+
+        /// <summary>로딩 화면이 사라질 때 부른다: 게임 시작</summary>
+        public void BeginRun()
+        {
+            if (!_held) return;
+            _held = false;
+            Time.timeScale = 1f;
+        }
+
         void Start()
         {
             Time.timeScale = 1f;
@@ -140,11 +161,18 @@ namespace CheonMyeong
             {
                 pausePanel.ResumeClicked += Resume;
                 pausePanel.RetryClicked += () => QuitRun(true);
-                pausePanel.LobbyClicked += () => QuitRun(false);
+                pausePanel.LobbyClicked += GiveUp;
             }
             if (pauseButton != null)
                 pauseButton.onClick.AddListener(Pause);
             SetPhase(Phase.Preparation, waveConfig.preparationSeconds);
+            _startFrame = Time.frameCount;
+            if (SceneFlow.HoldGameStart)
+            {
+                // 로딩 화면이 사라질 때까지 멈춰 둔다 (BeginRun)
+                _held = true;
+                Time.timeScale = 0f;
+            }
         }
 
         void OnDestroy()
@@ -159,6 +187,8 @@ namespace CheonMyeong
         void Update()
         {
             // 안드로이드 뒤로 가기 = Escape 키: 일시정지 창을 열고 닫는다
+            if (_held)
+                return;
             var kb = Keyboard.current;
             if (kb != null && kb.escapeKey.wasPressedThisFrame)
             {
@@ -207,8 +237,34 @@ namespace CheonMyeong
                     }
                     break;
             }
+            UpdateLowHealthDrum();
             if (hud != null)
                 hud.Refresh(this);
+        }
+
+        void UpdateLowHealthDrum()
+        {
+            Player p = Player.Instance;
+            bool fighting = _phase == Phase.Wave || _phase == Phase.MidBoss || _phase == Phase.FinalBattle;
+            if (!fighting || p == null || p.IsDead || p.MaxHealth <= 0f || p.Health / p.MaxHealth > lowHealthRatio)
+            {
+                _lowHealthDrum = 0f;
+                return;
+            }
+            _lowHealthDrum -= Time.deltaTime;
+            if (_lowHealthDrum <= 0f)
+            {
+                _lowHealthDrum = lowHealthDrumSeconds;
+                Sound.Play(Sfx.Drum, 0.85f, 0.5f);
+            }
+        }
+
+        /// <summary>원한 단계가 올랐으면 소리 (단계가 높을수록 낮게)</summary>
+        void GrudgeSound(int stageBefore)
+        {
+            int now = GrudgeStage;
+            if (now > stageBefore)
+                Sound.Play(Sfx.Grudge, 1f - 0.08f * now);
         }
 
         /// <summary>단계 시간이 흐르는 양 (개발자 키 F1 배속 포함)</summary>
@@ -231,9 +287,11 @@ namespace CheonMyeong
             {
                 _finalNext = false;
                 SetPhase(Phase.BossIntro, waveConfig.bossIntroSeconds);
+                Sound.Repeat(Sfx.Drum, 6, 0.13f); // 보스 등장 연타
                 return;
             }
             SetPhase(Phase.Wave, waveConfig.waveDurationSeconds);
+            Sound.Repeat(Sfx.Drum, 3, 0.25f); // 웨이브 시작 3타
         }
 
         void UpdateSpawning()
@@ -351,6 +409,7 @@ namespace CheonMyeong
         void OnEnemyDied(Enemy e)
         {
             Kills++;
+            Sound.Play(Sfx.Exorcise, e.TargetPriority > 0 ? 0.85f : 1f);
             if (e.Stats.expReward > 0)
                 SpawnSoul(e.transform.position, e.Stats.expReward);
             if (e.Stats.goldReward > 0 && Random.value < e.Stats.goldDropChance)
@@ -384,7 +443,11 @@ namespace CheonMyeong
         /// <summary>징: 남은 원귀는 원한으로, 바닥 영혼은 자동 흡수, 체력 회복, 정비.</summary>
         void EndWave()
         {
+            int stage = GrudgeStage, grudge = Grudge;
             AbsorbAllEnemies(true);
+            Sound.Play(Sfx.Gong);
+            if (Grudge > grudge) Sound.Play(Sfx.Absorb);
+            GrudgeSound(stage);
             foreach (var s in _activeSouls)
                 s.ForcePull();
             HealEndOfWave();
@@ -403,6 +466,7 @@ namespace CheonMyeong
             {
                 _finalNext = true;
                 SetPhase(Phase.BossIntro, waveConfig.bossIntroSeconds);
+                Sound.Repeat(Sfx.Drum, 6, 0.13f);
             }
             else
             {
@@ -414,6 +478,19 @@ namespace CheonMyeong
 
         Vector2 BossSpawnPosition()
         {
+            // 맵에 정한 보스 자리 (달밤: 당산나무 아래 멍석). 막혀 있으면 둘레의 빈 곳
+            MapArea map = MapArea.Instance;
+            if (map != null)
+            {
+                Vector2 spot = map.BossSpawnPoint;
+                if (!IsBlocked(spot)) return spot;
+                for (float r = 0.75f; r <= 3f; r += 0.75f)
+                {
+                    Vector2 p = FreeSpotOnRing(spot, r);
+                    if (!IsBlocked(p)) return p;
+                }
+                return spot;
+            }
             Vector2 center = Player.Instance != null ? (Vector2)Player.Instance.transform.position : Vector2.zero;
             return FreeSpotOnRing(center, bossSpawnDistance);
         }
@@ -421,6 +498,7 @@ namespace CheonMyeong
         void StartMidBoss()
         {
             SetPhase(Phase.MidBoss, waveConfig.waveDurationSeconds);
+            SoundManager.PlayBossMusic();
             if (midBossPrefab == null) return;
             var boss = Instantiate(midBossPrefab, BossSpawnPosition(), Quaternion.identity);
             boss.Defeated += _ => EndMidBoss(true);
@@ -441,11 +519,15 @@ namespace CheonMyeong
             {
                 if (kid != null)
                 {
+                    int stage = GrudgeStage;
                     Grudge += kid.Stats.failGrudge;
+                    GrudgeSound(stage);
                     kid.Vanish();
                 }
             }
             _boss = null;
+            Sound.Play(Sfx.Gong);
+            SoundManager.PlaySceneMusic();
             foreach (var s in _activeSouls)
                 s.ForcePull();
             HealEndOfWave();
@@ -456,6 +538,8 @@ namespace CheonMyeong
         {
             AbsorbAllEnemies(false);
             SetPhase(Phase.FinalBattle, waveConfig.finalBattleSeconds);
+            SoundManager.PlayBossMusic();
+            Sound.Repeat(Sfx.Gong, 3, 0.9f); // 최종전 시작 징 3번
             if (finalBossPrefab == null) return;
             var boss = Instantiate(finalBossPrefab, BossSpawnPosition(), Quaternion.identity);
             boss.Init(GrudgeStage);
@@ -555,6 +639,7 @@ namespace CheonMyeong
 
         void OnSoulCollected(Soul s)
         {
+            Sound.Play(Sfx.Soul, PickupPitch());
             AddExp(s.Exp);
             s.gameObject.SetActive(false);
             _activeSouls.Remove(s);
@@ -581,6 +666,7 @@ namespace CheonMyeong
 
         void OnCoinCollected(Coin c)
         {
+            Sound.Play(Sfx.Coin, PickupPitch());
             RunCoins += c.Value;
             Player p = Player.Instance;
             if (p != null && c.DamageRatio > 0f)
@@ -589,6 +675,17 @@ namespace CheonMyeong
                 p.CoinSlow = Mathf.Min(_coinSlowCap, p.CoinSlow + c.Slow);
             c.gameObject.SetActive(false);
             _coinPool.Push(c);
+        }
+
+        /// <summary>줍기 소리 피치 3종</summary>
+        static float PickupPitch()
+        {
+            switch (Random.Range(0, 3))
+            {
+                case 0: return 1f;
+                case 1: return Sfx.Semitones(2f);
+                default: return Sfx.Semitones(4f);
+            }
         }
 
         int ExpRequired(int fromLevel)
@@ -633,6 +730,9 @@ namespace CheonMyeong
             int count = Mathf.Min(optionsPerLevelUp, _choiceBuffer.Count);
             _choiceBuffer.RemoveRange(count, _choiceBuffer.Count - count);
             levelUpPanel.Show(Level, _choiceBuffer);
+            SoundManager.SetMuffled("levelup", true);
+            Sound.Play(Sfx.BellRise);
+            Sound.Repeat(Sfx.PaperFlip, count, 0.12f);
         }
 
         void OnLevelUpChosen(LevelUpOption option)
@@ -641,6 +741,8 @@ namespace CheonMyeong
                 return;
             if (Player.Instance != null && option != null)
                 Player.Instance.ApplyLevelUp(option);
+            Sound.Play(Sfx.PaperFlip);
+            Sound.Play(Sfx.PaperBurn, 1f, 0.6f);
             _pendingLevelUps--;
             if (_pendingLevelUps > 0)
             {
@@ -649,6 +751,7 @@ namespace CheonMyeong
                 return;
             }
             levelUpPanel.Hide();
+            SoundManager.SetMuffled("levelup", false);
             _phase = _phaseBeforeLevelUp;
             Time.timeScale = 1f;
         }
@@ -669,11 +772,12 @@ namespace CheonMyeong
         /// <summary>일시정지 창을 연다. 레벨업 고르는 중·결과 창에서는 열지 않는다.</summary>
         public void Pause()
         {
-            if (_paused || _leaving || _phase == Phase.LevelUp || _phase == Phase.Result || pausePanel == null)
+            if (_held || _paused || _leaving || _phase == Phase.LevelUp || _phase == Phase.Result || pausePanel == null)
                 return;
             _paused = true;
             Time.timeScale = 0f;
-            AudioListener.pause = true;
+            AudioListener.pause = true; // 효과음은 멈추고, 배경음은 먹먹하게 계속
+            SoundManager.SetMuffled("pause", true);
             pausePanel.Show(RunCoins);
         }
 
@@ -684,7 +788,20 @@ namespace CheonMyeong
             _paused = false;
             pausePanel.Hide();
             AudioListener.pause = false;
+            SoundManager.SetMuffled("pause", false);
             Time.timeScale = 1f;
+        }
+
+        /// <summary>일시정지 → 로비로: 판을 포기하고 결과 창(봉인 포기)을 띄운다. 주운 엽전은 받는다.</summary>
+        void GiveUp()
+        {
+            if (_leaving || _phase == Phase.Result)
+                return;
+            _paused = false;
+            if (pausePanel != null) pausePanel.Hide();
+            AudioListener.pause = false;
+            SoundManager.SetMuffled("pause", false);
+            ShowResult(false, true);
         }
 
         /// <summary>판을 포기한다 (다시 하기 / 로비로). 쓰러졌을 때처럼 이번 판에 주운 엽전은 받는다.</summary>
@@ -753,13 +870,19 @@ namespace CheonMyeong
             ShowResult(false);
         }
 
-        void ShowResult(bool cleared)
+        void ShowResult(bool cleared, bool gaveUp = false)
         {
             if (_phase == Phase.Result)
                 return;
             if (_phase == Phase.LevelUp && levelUpPanel != null)
                 levelUpPanel.Hide();
+            bool timeOut = !cleared && !gaveUp && Player.Instance != null && !Player.Instance.IsDead;
             _phase = Phase.Result;
+            SoundManager.SetMuffled("levelup", false);
+            SoundManager.SetMuffled("result", true);
+            SoundManager.SetDimension(false);
+            if (cleared) Sound.Play(Sfx.BellRise);
+            else if (timeOut) Sound.Play(Sfx.Grudge, 0.8f);
             _pendingLevelUps = 0;
             Hittable.RealmActive = false;
             Time.timeScale = 0f;
@@ -771,19 +894,20 @@ namespace CheonMyeong
             save.AddYeopjeon(earned);
 
             if (resultPanel != null)
-                resultPanel.Show(cleared, Mathf.Max(1, WaveNumber), WaveCount, Level, Kills, Grudge, earned);
+                resultPanel.Show(cleared, Mathf.Max(1, WaveNumber), WaveCount, Kills, Time.timeSinceLevelLoad, Grudge, GrudgeStageName, earned, gaveUp);
         }
 
+        // 다시 하기·로비로 모두 로딩 화면을 거친다
         void Retry()
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            SceneFlow.GoVia(SceneManager.GetActiveScene().name);
         }
 
         void GoLobby()
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene(lobbyScene);
+            SceneFlow.GoVia(lobbyScene);
         }
     }
 }

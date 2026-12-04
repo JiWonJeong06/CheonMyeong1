@@ -18,10 +18,15 @@ namespace CheonMyeong
         [SerializeField] Button[] tabs;
         [SerializeField] Image[] tabImages;
         [SerializeField] TMP_Text[] tabLabels;
+        [Tooltip("고른 칸 위쪽 진한 선 (고른 칸만 켜짐)")]
+        [SerializeField] GameObject[] tabTopLines;
+        [Tooltip("칸 그림 (비워 두면 색만 바꾼다)")]
         [SerializeField] Sprite tabNormal;
         [SerializeField] Sprite tabSelected;
-        [SerializeField] Color tabLabelNormal = new Color(0.031f, 0.027f, 0.063f, 1f);
-        [SerializeField] Color tabLabelSelected = new Color(0.953f, 0.91f, 0.796f, 1f);
+        [SerializeField] Color tabColorNormal = new Color(0.129f, 0.129f, 0.165f, 1f);
+        [SerializeField] Color tabColorSelected = new Color(0.71f, 0.17f, 0.23f, 1f);
+        [SerializeField] Color tabLabelNormal = new Color(0.62f, 0.62f, 0.68f, 1f);
+        [SerializeField] Color tabLabelSelected = new Color(0.96f, 0.94f, 0.9f, 1f);
         [Tooltip("처음 보여 줄 화면 (2 = 시작)")]
         [SerializeField, Min(0)] int startPage = 2;
         [Tooltip("미끄러지는 시간 (초)")]
@@ -108,7 +113,13 @@ namespace CheonMyeong
             {
                 bool on = i == _page;
                 if (tabImages != null && i < tabImages.Length && tabImages[i] != null)
-                    tabImages[i].sprite = on ? tabSelected : tabNormal;
+                {
+                    var sp = on ? tabSelected : tabNormal;
+                    if (sp != null) tabImages[i].sprite = sp;
+                    tabImages[i].color = on ? tabColorSelected : tabColorNormal;
+                }
+                if (tabTopLines != null && i < tabTopLines.Length && tabTopLines[i] != null)
+                    tabTopLines[i].SetActive(on);
                 if (tabLabels != null && i < tabLabels.Length && tabLabels[i] != null)
                     tabLabels[i].color = on ? tabLabelSelected : tabLabelNormal;
             }
@@ -153,6 +164,7 @@ namespace CheonMyeong
             int next = _page;
             if (moved < -_width * pageThreshold || _velocity < -flickSpeed * _width) next = _page + 1;
             else if (moved > _width * pageThreshold || _velocity > flickSpeed * _width) next = _page - 1;
+            if (Mathf.Clamp(next, 0, pages.Length - 1) != _page) Sound.Play(Sfx.PaperFlip, 1f, 0.5f);
             GoTo(next);
         }
     }

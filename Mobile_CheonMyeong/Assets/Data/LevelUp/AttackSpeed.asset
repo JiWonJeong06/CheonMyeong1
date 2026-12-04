@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: AttackSpeed
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.LevelUpOption
   label: "\uACF5\uACA9 \uC18D\uB3C4 +10%"
+  description: "\uB354 \uC790\uC8FC \uACF5\uACA9\uD55C\uB2E4"
   stat: 1
   amount: 0.1

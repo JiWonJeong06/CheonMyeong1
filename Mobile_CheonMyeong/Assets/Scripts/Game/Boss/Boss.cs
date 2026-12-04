@@ -48,6 +48,10 @@ namespace CheonMyeong
         public event Action<Boss> Defeated;
 
         protected Player Target => Player.Instance;
+        /// <summary>목소리(웃음) 피치. 어린 억쇠는 높게.</summary>
+        protected virtual float VoicePitch => 1f;
+        /// <summary>몸집 소리(휘두르기·내려치기) 피치</summary>
+        protected virtual float BodyPitch => 1f;
         protected Vector2 Pos => rb.position;
 
         protected virtual void Awake()
@@ -56,6 +60,16 @@ namespace CheonMyeong
             _col = GetComponent<CircleCollider2D>();
             if (Player.Instance != null)
                 Player.Instance.IgnoreCollisionWith(_col);
+            GhostPassable.PassThrough(_col); // 물 위도 지나감
+        }
+
+        /// <summary>플레이어와 보스는 서로 밀지 않고 통과한다 (껐다 켜면 무시 설정이 풀려 다시 건다)</summary>
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            if (_col != null && Player.Instance != null)
+                Player.Instance.IgnoreCollisionWith(_col);
+            GhostPassable.PassThrough(_col);
         }
 
         /// <summary>맞은 순간 잠깐 하얗게 (번쩍임 재질로 바꿨다가 되돌림)</summary>
@@ -69,6 +83,7 @@ namespace CheonMyeong
 
         protected virtual void Start()
         {
+            Sound.Play(Sfx.BossLaugh, VoicePitch); // 등장
             StartCoroutine(Brain());
         }
 
@@ -158,11 +173,18 @@ namespace CheonMyeong
             OnDying();
             _col.enabled = false;
             if (body != null) body.color = Color.white;
+            PlayEndSound(defeated);
             if (defeated)
                 Defeated?.Invoke(this);
             float len = Play("DIE");
             yield return new WaitForSeconds(Mathf.Max(0.5f, len));
             Destroy(gameObject);
+        }
+
+        /// <summary>쓰러지거나 사라질 때 소리 (어린 억쇠는 웃으며 도망, 억쇠는 봉인)</summary>
+        protected virtual void PlayEndSound(bool defeated)
+        {
+            Sound.Play(Sfx.BossLaugh, VoicePitch);
         }
 
         /// <summary>쓰러지기 시작할 때 (잡은 플레이어 놓기, 결계 닫기 등)</summary>
@@ -239,8 +261,10 @@ namespace CheonMyeong
             Vector2 dir = ((Vector2)p.transform.position - rb.position).normalized;
             Face(p.transform.position);
             GroundMarker.Sector(rb.position, dir, range, arc, windup);
+            Sound.Play(Sfx.BossWarn, 1.2f, 0.35f);
             float len = Play("ATK");
             yield return new WaitForSeconds(windup);
+            Sound.Play(Sfx.BossWhoosh, BodyPitch);
 
             FxPlayer.Play(slashFxFrames, rb.position + dir * range * 0.5f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 180f,
                           FxScale(slashFxFrames, range), 0.06f, 20, dir.x > 0f);
@@ -265,6 +289,7 @@ namespace CheonMyeong
             Stop();
             Face(p.transform.position);
             GroundMarker.Circle(rb.position, range, windup);
+            Sound.Play(Sfx.BossWarn);
             Play("GRAB", 1f);
             yield return new WaitForSeconds(windup);
 
@@ -277,6 +302,8 @@ namespace CheonMyeong
 
             // 잡기: 배 앞에 붙이고 시계 방향으로 돈다
             p.Suppress(suppressSeconds);
+            Sound.Play(Sfx.BossGrab, BodyPitch);
+            Sound.Play(Sfx.BossWhoosh, BodyPitch * 0.9f);
             Play("HOLD");
             float angle = Mathf.Atan2(p.transform.position.y - rb.position.y, p.transform.position.x - rb.position.x);
             float total = Mathf.Max(0.1f, rotations * secondsPerTurn);
@@ -302,6 +329,7 @@ namespace CheonMyeong
             p.ThrowTo(land);
             p.Suppress(Mathf.Max(0.5f, suppressSeconds - total));
             yield return new WaitForSeconds(0.2f);
+            Sound.Play(Sfx.BossImpact, BodyPitch);
             p.TakeDamage(damage);
             FxPlayer.Play(burstFxFrames, land, 0f, FxScale(burstFxFrames, 2f), 0.08f, 20);
             yield return new WaitForSeconds(0.4f);

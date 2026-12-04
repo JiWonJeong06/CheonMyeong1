@@ -18,6 +18,8 @@ namespace CheonMyeong
         readonly List<Vector3> _dust = new List<Vector3>(); // x, y, 남은 시간
 
         public KidBossStats Stats => stats;
+        protected override float VoicePitch => Sfx.Semitones(5f);
+        protected override float BodyPitch => Sfx.Semitones(3f);
         public override string DisplayName => stats.displayName;
 
         protected override void Awake()
@@ -103,7 +105,9 @@ namespace CheonMyeong
                 }
                 Stop();
                 GroundMarker.Line(Pos, dir, stats.flyArrowLength, stats.flyArrowWidth, stats.flyWarnSeconds);
+                Sound.Play(Sfx.BossWarn, 1.2f, 0.6f);
                 yield return new WaitForSeconds(stats.flyWarnSeconds);
+                Sound.Play(Sfx.BossWhoosh, BodyPitch);
 
                 Face(Pos + dir);
                 float t = 0f, dustTimer = 0f;
@@ -172,7 +176,9 @@ namespace CheonMyeong
                 GroundMarker.Line(Pos, dirs[i], stats.tornadoDistance, stats.tornadoHitRadius * 2f, stats.tornadoWarnSeconds);
             }
             Play("SPIN");
+            Sound.Play(Sfx.BossWarn, 1.2f);
             yield return new WaitForSeconds(stats.tornadoWarnSeconds);
+            Sound.Repeat(Sfx.BossWhoosh, 3, 0.08f, BodyPitch);
             foreach (var d in dirs)
                 TornadoProjectile.Launch(tornadoFrames, Pos, d, stats.tornadoSpeed, stats.tornadoDistance,
                                          stats.tornadoHitRadius, stats.tornadoDamage, stats.tornadoKnockback);
