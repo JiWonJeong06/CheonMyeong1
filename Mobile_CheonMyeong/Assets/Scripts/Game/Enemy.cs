@@ -27,6 +27,7 @@ namespace CheonMyeong
         protected Rigidbody2D rb;
         CircleCollider2D _col;
         float _health;
+        float _maxHealth = 1f;
         protected float damageMultiplier = 1f;
         float _contactTimer;
         float _deathTimer;
@@ -77,6 +78,8 @@ namespace CheonMyeong
             transform.position = position;
             rb.position = position;
             _health = stats.maxHealth * healthMultiplier;
+            _maxHealth = Mathf.Max(1f, _health);
+            ResetPassiveMarks();
             damageMultiplier = damageMult;
             _contactTimer = 0f;
             _flashTimer = 0f;
@@ -202,6 +205,14 @@ namespace CheonMyeong
             Player p = Player.Instance;
             Vector2 dir = p != null ? ((Vector2)p.transform.position - rb.position).normalized : Vector2.zero;
             return dir * speed;
+        }
+
+        public override float HealthRatio => Mathf.Clamp01(_health / _maxHealth);
+
+        public override void SetTint(bool on, Color tint)
+        {
+            if (spriteRenderer != null && !_dying)
+                spriteRenderer.color = on ? _baseColor * tint : _baseColor;
         }
 
         public override void TakeDamage(float amount)

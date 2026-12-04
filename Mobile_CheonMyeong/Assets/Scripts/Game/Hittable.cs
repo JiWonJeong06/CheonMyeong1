@@ -21,6 +21,22 @@ namespace CheonMyeong
         public virtual bool InRealm => false;
         public abstract void TakeDamage(float amount);
 
+        /// <summary>남은 체력 비율 (0~1)</summary>
+        public abstract float HealthRatio { get; }
+
+        /// <summary>플레이어 고유 패시브가 쓰는 기록 (한주원: 맞힌 횟수 · 낙인 끝나는 시각). 다시 나올 때 지운다.</summary>
+        [System.NonSerialized] public int passiveHits;
+        [System.NonSerialized] public float passiveMarkUntil = -1f;
+
+        protected void ResetPassiveMarks()
+        {
+            passiveHits = 0;
+            passiveMarkUntil = -1f;
+        }
+
+        /// <summary>표시용 색 (한주원 낙인 등). on = false면 원래 색으로.</summary>
+        public virtual void SetTint(bool on, Color tint) { }
+
         /// <summary>지금 맞을 수 있는지</summary>
         public bool CanBeHit => !IsDying && (!RealmActive || InRealm);
 

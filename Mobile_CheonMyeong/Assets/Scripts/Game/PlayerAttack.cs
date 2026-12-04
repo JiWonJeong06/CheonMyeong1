@@ -40,6 +40,11 @@ namespace CheonMyeong
 
         /// <summary>근접 판정이 일어날 때 (방향, 사거리). 이펙트가 쓴다.</summary>
         public event System.Action<Vector2, float> Slashed;
+        /// <summary>기본 공격을 한 번 할 때마다 (방향). 고유 패시브(하영 칼바람)가 쓴다.</summary>
+        public event System.Action<Vector2> BasicAttacked;
+
+        /// <summary>투사체가 나가는 자리</summary>
+        public Vector2 ShotOrigin => (Vector2)transform.position + Vector2.up * projectileHeight;
 
         void Awake()
         {
@@ -113,6 +118,7 @@ namespace CheonMyeong
                 case AttackStyle.MeleeThrust: Thrust(now); break;
                 case AttackStyle.Projectile: Fire(now); break;
             }
+            BasicAttacked?.Invoke(_attackDir);
         }
 
         // ───── 베기: 부채꼴 안 모두 ─────
@@ -207,17 +213,23 @@ namespace CheonMyeong
             if (_candidates.Count > n) _candidates.RemoveRange(n, _candidates.Count - n);
         }
 
-        /// <summary>한 대상에게 피해 (치명타·밀어내기 포함). 투사체도 이걸 쓴다.</summary>
-        public static void ApplyHit(Player owner, Hittable h, Vector2 from)
+        /// <summary>
+        /// 한 대상에게 피해 (치명타·밀어내기·고유 패시브 포함). 투사체도 이걸 쓴다.
+        /// ratio = 공격력의 몇 배 (기본 공격 1). 기본 공격이 아니면(ratio != 1이거나 basic = false) 밀어내지 않는다.
+        /// </summary>
+        public static void ApplyHit(Player owner, Hittable h, Vector2 from, float ratio = 1f, bool basic = true)
         {
             var s = owner.Stats;
-            float dmg = owner.AttackPower;
+            float dmg = owner.AttackPower * ratio;
             bool crit = Random.value < s.critChance;
             if (crit) dmg *= s.critMultiplier;
+            var passive = owner.Passive;
+            if (passive != null) dmg *= passive.DamageMultiplier(h);
             h.TakeDamage(dmg);
-            if (s.knockback > 0f && h is Enemy e)
+            if (basic && s.knockback > 0f && h is Enemy e)
                 e.Knockback(from, s.knockback);
             HitFeedback.OnPlayerHit(h, from, dmg, crit);
+            if (passive != null) passive.AfterHit(h);
         }
 
         void OnDrawGizmosSelected()

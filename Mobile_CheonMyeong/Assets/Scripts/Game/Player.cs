@@ -49,8 +49,12 @@ namespace CheonMyeong
         /// <summary>지금 플레이하는 캐릭터 (목록이 없으면 null)</summary>
         public CharacterCatalog.CharacterEntry Character { get; private set; }
         public CharacterFrames Frames => frames;
+        /// <summary>영력 레벨을 반영한 기본 스탯 (판 안 레벨업 보너스는 따로)</summary>
+        public HeroStatValues Base { get; private set; }
+        /// <summary>고유 패시브 (없으면 null)</summary>
+        public PlayerPassive Passive { get; private set; }
         public float Radius => _col != null ? _col.radius * Mathf.Abs(transform.lossyScale.x) : 0.5f;
-        public float MaxHealth => stats.maxHealth;
+        public float MaxHealth => Base.maxHealth;
         public float Health { get; private set; }
         public bool IsDead { get; private set; }
 
@@ -62,8 +66,10 @@ namespace CheonMyeong
         /// <summary>보스전 동안 주운 엽전 때문에 느려진 비율 (0~1). 보스가 정한다.</summary>
         public float CoinSlow { get; set; }
 
-        public float AttackPower => stats.attackPower * (1f + AttackPowerBonus);
-        public float AttacksPerSecond => stats.attacksPerSecond * (1f + AttackSpeedBonus);
+        public float AttackPower => Base.attackPower * (1f + AttackPowerBonus);
+        public float AttacksPerSecond => Base.attacksPerSecond * (1f + AttackSpeedBonus);
+        /// <summary>영혼을 줍는 거리 (심여레 패시브 포함)</summary>
+        public float PickupRadius => stats.pickupRadius * (Passive != null ? Passive.PickupMultiplier : 1f);
         public float MoveSpeed => stats.moveSpeed * (1f + MoveSpeedBonus) * (1f - Mathf.Clamp01(CoinSlow)) * (1f - _dustSlow);
 
         /// <summary>제압 중 (이동·공격 불가)</summary>
@@ -101,7 +107,12 @@ namespace CheonMyeong
                 frames.SetCharacter(Character);
                 if (animator != null) animator.enabled = false; // 프레임 방식으로 그린다
             }
-            Health = stats.maxHealth;
+            int level = catalog != null && Character != null ? catalog.LevelOf(Character) : 1;
+            Base = HeroStatValues.Compute(stats, catalog != null ? catalog.growth : null, level);
+            Passive = GetComponent<PlayerPassive>();
+            if (Passive != null)
+                Passive.Setup(this, catalog != null && catalog.growth != null ? catalog.growth.PassiveStage(level) : 1);
+            Health = MaxHealth;
         }
 
         void Start()
@@ -204,7 +215,7 @@ namespace CheonMyeong
         bool UsesFrames => frames != null && Character != null;
 
         /// <summary>방어력 (받는 피해 × 100 / (100 + 방어력))</summary>
-        public float Defense => Mathf.Max(0f, stats.defense);
+        public float Defense => Mathf.Max(0f, Base.defense + (Passive != null ? Passive.DefenseBonus : 0f));
 
         /// <param name="ignoreInvulnerable">독처럼 무적 시간을 무시하는 피해</param>
         /// <param name="ignoreDefense">지금 체력의 % 피해처럼 방어력을 무시하는 피해 (억쇠 엽전)</param>

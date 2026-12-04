@@ -14,6 +14,17 @@ namespace CheonMyeong
     {
         public int version = 1;
         public int yeopjeon;
+        /// <summary>오색천 (영력 15·30레벨 재료)</summary>
+        public int ohsaekcheon;
+        /// <summary>캐릭터별 영력 레벨 (없으면 1)</summary>
+        public List<HeroLevelEntry> heroLevels = new List<HeroLevelEntry>();
+
+        [Serializable]
+        public class HeroLevelEntry
+        {
+            public string id;
+            public int level = 1;
+        }
         public string selectedCharacter = "hayoung";
         public List<string> unlockedCharacters = new List<string> { "hayoung" };
         /// <summary>"캐릭터id:칸번호" 형태로 연 신내림 칸</summary>
@@ -77,6 +88,8 @@ namespace CheonMyeong
             if (clearedMaps == null) clearedMaps = new List<string>();
             if (string.IsNullOrEmpty(selectedCharacter)) selectedCharacter = "hayoung";
             if (yeopjeon < 0) yeopjeon = 0;
+            if (ohsaekcheon < 0) ohsaekcheon = 0;
+            if (heroLevels == null) heroLevels = new List<HeroLevelEntry>();
             bgmVolume = Mathf.Clamp01(bgmVolume);
             sfxVolume = Mathf.Clamp01(sfxVolume);
         }
@@ -105,6 +118,36 @@ namespace CheonMyeong
             fresh.Repair();
             _current = fresh;
             fresh.Save();
+        }
+
+        public int HeroLevel(string id)
+        {
+            foreach (var h in heroLevels)
+                if (h != null && h.id == id) return Mathf.Max(1, h.level);
+            return 1;
+        }
+
+        /// <summary>영력 레벨업: 엽전·오색천을 함께 쓰고 레벨을 하나 올린다. 모자라면 false.</summary>
+        public bool TryLevelUpHero(string id, int yeopjeonCost, int ohsaekcheonCost)
+        {
+            if (yeopjeonCost < 0 || ohsaekcheonCost < 0 || yeopjeon < yeopjeonCost || ohsaekcheon < ohsaekcheonCost)
+                return false;
+            yeopjeon -= yeopjeonCost;
+            ohsaekcheon -= ohsaekcheonCost;
+            HeroLevelEntry entry = null;
+            foreach (var h in heroLevels)
+                if (h != null && h.id == id) entry = h;
+            if (entry == null) heroLevels.Add(entry = new HeroLevelEntry { id = id, level = 1 });
+            entry.level = Mathf.Max(1, entry.level) + 1;
+            Save();
+            return true;
+        }
+
+        /// <summary>개발자 키: 오색천 더하기/빼기 (0 아래로는 안 내려감)</summary>
+        public void DebugAdjustOhsaekcheon(int delta)
+        {
+            ohsaekcheon = Mathf.Max(0, ohsaekcheon + delta);
+            Save();
         }
 
         public void AddYeopjeon(int amount)

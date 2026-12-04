@@ -46,7 +46,7 @@ namespace CheonMyeong
             Vector2 target = p.transform.position;
             float dist = Vector2.Distance(pos, target);
 
-            if (!_pulled && (_forced || dist <= p.Stats.pickupRadius))
+            if (!_pulled && (_forced || dist <= p.PickupRadius))
                 _pulled = true;
 
             if (!_pulled)

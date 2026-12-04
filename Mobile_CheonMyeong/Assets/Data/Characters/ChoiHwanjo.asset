@@ -30,10 +30,32 @@ MonoBehaviour:
   projectileSpeed: 15
   autoTargets: 0
   homingDegreesPerSecond: 0
-  projectilePierce: 1
+  projectilePierce: 0
   projectileSpinDegreesPerSecond: 0
   projectileRadius: 0.25
   projectileScale: 1
   atkFrameCount: 9
   hitFrame: 8
   pickupRadius: 0.55
+  growthType: 2
+  passiveKind: 5
+  passiveStages:
+  - count: 1
+    amount: 0
+    amount2: 0
+    threshold: 0
+    seconds: 0
+  - count: 2
+    amount: 0
+    amount2: 0
+    threshold: 0
+    seconds: 0
+  - count: 3
+    amount: 0
+    amount2: 0
+    threshold: 0
+    seconds: 0
+  passiveShotRange: 4
+  passiveShotSpeed: 10
+  passiveShotRadius: 0.5
+  passiveShotScale: 0.7

@@ -142,6 +142,13 @@ namespace CheonMyeong
             Health = max;
         }
 
+        public override float HealthRatio => MaxHealth > 0f ? Mathf.Clamp01(Health / MaxHealth) : 0f;
+
+        public override void SetTint(bool on, Color tint)
+        {
+            if (body != null) body.color = on ? tint : Color.white;
+        }
+
         public override void TakeDamage(float amount)
         {
             if (_dying || amount <= 0f)

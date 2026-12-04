@@ -884,6 +884,7 @@ GameObject:
   - component: {fileID: 800000115}
   - component: {fileID: 800000116}
   - component: {fileID: 900000201}
+  - component: {fileID: 900000601}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -11707,3 +11708,16 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &900000601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800000108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8583fbb8f84495a93dc7d8e1edd4f2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.PlayerPassive
+  markTint: {r: 1, g: 0.55, b: 0.55, a: 1}

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace CheonMyeong
 {
     /// <summary>
-    /// 로비 위쪽 바: 출전 영웅 초상화·이름·레벨, 다이아·엽전, 설정 버튼. 저장이 바뀌면 다시 그린다.
+    /// 로비 위쪽 바: 출전 영웅 초상화·이름·영력 레벨, 다이아·엽전·오색천, 설정 버튼. 저장이 바뀌면 다시 그린다.
     /// 프로필을 누르면 영웅 화면으로 간다. 다이아는 표시만 한다 (얻는 법·쓰는 곳 미정).
     /// </summary>
     public class LobbyHome : MonoBehaviour
@@ -13,9 +13,11 @@ namespace CheonMyeong
         [SerializeField] CharacterCatalog catalog;
         [SerializeField] Image portraitImage;
         [SerializeField] TMP_Text characterText;
-        [Tooltip("영웅 레벨 (레벨 기능은 개편 뒤, 지금은 모두 Lv.1)")]
+        [Tooltip("출전 영웅의 영력 레벨")]
         [SerializeField] TMP_Text heroLevelText;
         [SerializeField] TMP_Text yeopjeonText;
+        [Tooltip("오색천 개수")]
+        [SerializeField] TMP_Text ohsaekcheonText;
         [Tooltip("다이아 (표시만, 지금은 늘 0)")]
         [SerializeField] TMP_Text diamondText;
         [SerializeField] Button profileButton;
@@ -45,8 +47,9 @@ namespace CheonMyeong
             var save = SaveData.Current;
             if (yeopjeonText != null) yeopjeonText.text = $"{save.yeopjeon}";
             if (diamondText != null) diamondText.text = "0";
-            if (heroLevelText != null) heroLevelText.text = "Lv.1";
+            if (ohsaekcheonText != null) ohsaekcheonText.text = $"{save.ohsaekcheon}";
             var c = catalog != null ? catalog.Selected : null;
+            if (heroLevelText != null) heroLevelText.text = $"Lv.{(catalog != null ? catalog.LevelOf(c) : 1)}";
             if (characterText != null) characterText.text = c != null ? c.displayName : save.selectedCharacter;
             if (portraitImage != null && c != null && c.portrait != null) portraitImage.sprite = c.portrait;
         }

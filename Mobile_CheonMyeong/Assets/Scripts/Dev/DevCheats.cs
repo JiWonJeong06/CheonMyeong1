@@ -7,7 +7,7 @@ namespace CheonMyeong
     /// 개발자 키 (PC 천명과 같은 키). 에디터와 Development Build에서만 생긴다 (정식 빌드엔 오브젝트 자체가 없음).
     /// PC에 있던 실행 인자 "-cheats"는 넣지 않았다 (CLAUDE.md: 커맨드라인 인자를 믿지 않는다).
     ///
-    /// 어디서나: F3 / F4 = 엽전 -1,000 / +1,000 (Shift ×10) · F8 = 신내림 초기화 · F9 = 키 안내 보이기/숨기기
+    /// 어디서나: F3 / F4 = 엽전 -1,000 / +1,000 (Shift ×10) · Ctrl+F3 / F4 = 오색천 -5 / +5 · F8 = 신내림 초기화 · F9 = 키 안내 보이기/숨기기
     ///           Shift+F12 = 저장 데이터 전체 초기화 (실수로 누르지 않게 Shift 같이)
     /// 게임 중:  F1 = 웨이브·대기 시간 1 → 3 → 5배속 · F2 = 지금 단계 바로 끝내기 · F5 / F10 / F11 = 5웨이브 / 10웨이브 / 최종전으로
     ///           F6 = 즉시 레벨업 (Shift = 5레벨) · F7 = 무적 켜기/끄기
@@ -18,7 +18,7 @@ namespace CheonMyeong
         public const int Step = 1000;
         const float MessageSeconds = 2.5f;
         const string HelpText =
-            "[DEV] F3/F4 엽전 -/+1000 (Shift ×10) · F8 신내림 초기화 · Shift+F12 데이터 전체 초기화 · F9 안내 숨기기\n" +
+            "[DEV] F3/F4 엽전 -/+1000 (Shift ×10) · Ctrl+F3/F4 오색천 -/+5 · F8 신내림 초기화 · Shift+F12 데이터 전체 초기화 · F9 안내 숨기기\n" +
             "게임: F1 배속 · F2 단계 끝 · F5/F10/F11 이동 · F6 레벨업 (Shift 5) · F7 무적";
         static readonly float[] TimerScales = { 1f, 3f, 5f };
 
@@ -83,8 +83,14 @@ namespace CheonMyeong
                 }
                 else Notify("데이터 전체 초기화는 Shift+F12");
             }
+            bool ctrl = k.leftCtrlKey.isPressed || k.rightCtrlKey.isPressed;
             int sign = k.f4Key.wasPressedThisFrame ? 1 : k.f3Key.wasPressedThisFrame ? -1 : 0;
-            if (sign != 0)
+            if (sign != 0 && ctrl)
+            {
+                SaveData.Current.DebugAdjustOhsaekcheon(sign * 5);
+                Notify($"오색천 {(sign > 0 ? "+5" : "-5")} → {SaveData.Current.ohsaekcheon}");
+            }
+            else if (sign != 0)
             {
                 int delta = sign * Step * (shift ? 10 : 1);
                 SaveData.Current.DebugAdjustYeopjeon(delta);

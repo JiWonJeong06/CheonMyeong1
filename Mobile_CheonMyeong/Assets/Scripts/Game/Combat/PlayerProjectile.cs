@@ -15,13 +15,49 @@ namespace CheonMyeong
         Vector2 _dir;
         float _speed, _travelLeft, _radius, _homing, _spin, _angle;
         int _pierceLeft;
+        float _ratio = 1f;
+        bool _basic = true;
         Hittable _target;
         Player _owner;
         readonly HashSet<Hittable> _hit = new HashSet<Hittable>();
 
+        /// <summary>기본 공격 투사체 (캐릭터 스탯대로)</summary>
         public static void Launch(Player owner, Sprite sprite, Vector2 from, Vector2 dir, Hittable target)
         {
             var s = owner.Stats;
+            var p = Take(owner, sprite, from, dir, s.projectileScale);
+            p._speed = s.projectileSpeed;
+            p._travelLeft = s.attackRange + 1f;
+            p._radius = s.projectileRadius;
+            p._homing = s.homingDegreesPerSecond;
+            p._spin = s.projectileSpinDegreesPerSecond;
+            int extra = owner.Passive != null ? owner.Passive.ExtraPierce : 0; // 최환조 패시브
+            p._pierceLeft = s.projectilePierce < 0 ? -1 : s.projectilePierce + extra;
+            p._target = target;
+            p._ratio = 1f;
+            p._basic = true;
+            p.ApplyRotation();
+        }
+
+        /// <summary>패시브·신통력 투사체: 곧게 날아가고 공격력 × ratio 피해 (pierce -1 = 끝까지 꿰뚫음)</summary>
+        public static void LaunchShot(Player owner, Sprite sprite, Vector2 from, Vector2 dir, float speed, float range,
+                                      float radius, float scale, int pierce, float ratio)
+        {
+            var p = Take(owner, sprite, from, dir, scale);
+            p._speed = speed;
+            p._travelLeft = range;
+            p._radius = radius;
+            p._homing = 0f;
+            p._spin = 0f;
+            p._pierceLeft = pierce;
+            p._target = null;
+            p._ratio = ratio;
+            p._basic = false;
+            p.ApplyRotation();
+        }
+
+        static PlayerProjectile Take(Player owner, Sprite sprite, Vector2 from, Vector2 dir, float scale)
+        {
             PlayerProjectile p = null;
             while (Pool.Count > 0 && p == null) p = Pool.Pop();
             if (p == null)
@@ -35,18 +71,11 @@ namespace CheonMyeong
             p._owner = owner;
             p._sr.sprite = sprite;
             p.transform.position = from;
-            p.transform.localScale = Vector3.one * s.projectileScale;
+            p.transform.localScale = Vector3.one * scale;
             p._dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector2.left;
-            p._speed = s.projectileSpeed;
-            p._travelLeft = s.attackRange + 1f;
-            p._radius = s.projectileRadius;
-            p._homing = s.homingDegreesPerSecond;
-            p._spin = s.projectileSpinDegreesPerSecond;
-            p._pierceLeft = s.projectilePierce;
-            p._target = target;
             p._angle = Mathf.Atan2(p._dir.y, p._dir.x) * Mathf.Rad2Deg;
             p._hit.Clear();
-            p.ApplyRotation();
+            return p;
         }
 
         void Update()
@@ -75,7 +104,7 @@ namespace CheonMyeong
                 float r = _radius + h.Radius;
                 if (((Vector2)h.transform.position - (Vector2)transform.position).sqrMagnitude > r * r) continue;
                 _hit.Add(h);
-                PlayerAttack.ApplyHit(_owner, h, transform.position);
+                PlayerAttack.ApplyHit(_owner, h, transform.position, _ratio, _basic);
                 if (_pierceLeft < 0) continue;            // -1: 끝까지 꿰뚫음
                 if (_pierceLeft-- <= 0) { End(); return; }
             }

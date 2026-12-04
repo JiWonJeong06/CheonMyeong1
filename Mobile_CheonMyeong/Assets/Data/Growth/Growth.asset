@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 555f1a7003214255bc4e99f76605ab81, type: 3}
+  m_Name: Growth
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.GrowthConfig
+  maxLevel: 30
+  types:
+  - label: "\uADFC\uC811 \uB2E8\uC77C"
+    healthPerLevel: 0.04
+    attackPerLevel: 0.02
+    attackSpeedPerLevel: 0.004
+    defensePerLevel: 1.4
+  - label: "\uADFC\uC811 \uB2E4\uC218"
+    healthPerLevel: 0.04
+    attackPerLevel: 0.017
+    attackSpeedPerLevel: 0.007
+    defensePerLevel: 1.4
+  - label: "\uC6D0\uAC70\uB9AC \uB2E8\uC77C"
+    healthPerLevel: 0.02
+    attackPerLevel: 0.026
+    attackSpeedPerLevel: 0.009
+    defensePerLevel: 0.7
+  - label: "\uC6D0\uAC70\uB9AC \uB2E4\uC218"
+    healthPerLevel: 0.02
+    attackPerLevel: 0.021
+    attackSpeedPerLevel: 0.013
+    defensePerLevel: 0.7
+  levelUpCosts:
+  - yeopjeon: 20
+    ohsaekcheon: 0
+  - yeopjeon: 30
+    ohsaekcheon: 0
+  - yeopjeon: 40
+    ohsaekcheon: 0
+  - yeopjeon: 50
+    ohsaekcheon: 0
+  - yeopjeon: 60
+    ohsaekcheon: 0
+  - yeopjeon: 70
+    ohsaekcheon: 0
+  - yeopjeon: 80
+    ohsaekcheon: 0
+  - yeopjeon: 90
+    ohsaekcheon: 0
+  - yeopjeon: 100
+    ohsaekcheon: 0
+  - yeopjeon: 110
+    ohsaekcheon: 0
+  - yeopjeon: 120
+    ohsaekcheon: 0
+  - yeopjeon: 130
+    ohsaekcheon: 0
+  - yeopjeon: 140
+    ohsaekcheon: 0
+  - yeopjeon: 800
+    ohsaekcheon: 5
+  - yeopjeon: 300
+    ohsaekcheon: 0
+  - yeopjeon: 320
+    ohsaekcheon: 0
+  - yeopjeon: 340
+    ohsaekcheon: 0
+  - yeopjeon: 360
+    ohsaekcheon: 0
+  - yeopjeon: 380
+    ohsaekcheon: 0
+  - yeopjeon: 400
+    ohsaekcheon: 0
+  - yeopjeon: 420
+    ohsaekcheon: 0
+  - yeopjeon: 440
+    ohsaekcheon: 0
+  - yeopjeon: 460
+    ohsaekcheon: 0
+  - yeopjeon: 480
+    ohsaekcheon: 0
+  - yeopjeon: 500
+    ohsaekcheon: 0
+  - yeopjeon: 520
+    ohsaekcheon: 0
+  - yeopjeon: 540
+    ohsaekcheon: 0
+  - yeopjeon: 560
+    ohsaekcheon: 0
+  - yeopjeon: 1200
+    ohsaekcheon: 10
+  passiveStageLevels:
+  - 15
+  - 30
+  powerDpsWeight: 20

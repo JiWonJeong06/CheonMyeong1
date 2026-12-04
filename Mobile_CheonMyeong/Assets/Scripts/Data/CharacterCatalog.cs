@@ -36,7 +36,12 @@ namespace CheonMyeong
             public Sprite portrait;
             public string roleTags;
             [TextArea] public string basicAttackDescription;
+            [Tooltip("고유 패시브 한 줄 요약")]
             [TextArea] public string passiveDescription;
+            [Tooltip("고유 패시브 단계별 설명: 1단계(처음) · 2단계(영력 15) · 3단계(영력 30)")]
+            [TextArea] public string[] passiveStageDescriptions = Array.Empty<string>();
+            [Tooltip("날아가는 패시브 그림 (하영 칼바람, 원본 그림은 왼쪽을 향함)")]
+            public Sprite passiveSprite;
             [Min(0)] public int unlockPrice;
             public string passiveName;
             public string[] exclusiveNames = Array.Empty<string>();
@@ -60,6 +65,17 @@ namespace CheonMyeong
         }
 
         public CharacterEntry[] characters = Array.Empty<CharacterEntry>();
+
+        [Tooltip("영력(캐릭터 레벨) 표")]
+        public GrowthConfig growth;
+
+        /// <summary>저장된 영력 레벨 (1부터)</summary>
+        public int LevelOf(CharacterEntry c) =>
+            c == null ? 1 : growth != null ? growth.ClampLevel(SaveData.Current.HeroLevel(c.characterId)) : 1;
+
+        /// <summary>영력 레벨을 반영한 스탯</summary>
+        public HeroStatValues StatsOf(CharacterEntry c) =>
+            HeroStatValues.Compute(c != null ? c.stats : null, growth, LevelOf(c));
 
         /// <summary>지금 고른 캐릭터 (없으면 첫 캐릭터)</summary>
         public CharacterEntry Selected

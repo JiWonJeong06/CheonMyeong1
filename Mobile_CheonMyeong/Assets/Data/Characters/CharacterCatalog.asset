@@ -62,7 +62,12 @@ MonoBehaviour:
     - {fileID: -3675303022314623121, guid: 8ae2ade20b8e57347a401d20f490368f, type: 3}
     roleTags: "\uADFC\uC811 \xB7 \uB2E4\uC218"
     basicAttackDescription: "\uC0AC\uC778\uAC80\uC73C\uB85C \uC55E\uC744 \uB113\uAC8C \uBCA0\uC5B4 \uC5EC\uB7EC \uC6D0\uADC0\uB97C \uD55C\uAEBC\uBC88\uC5D0 \uBCA4\uB2E4."
-    passiveDescription: "10\uCD08 \uB3D9\uC548 \uC548 \uB9DE\uC73C\uBA74 \uACF5\uACA9\uB825 +10% \xB7 \uB9DE\uC73C\uBA74 \uCD08\uAE30\uD654 (\uD638\uC2E0\uBD80\uB85C \uB9C9\uC740 \uACF5\uACA9\uC740 \uC548 \uB9DE\uC740 \uAC83\uC73C\uB85C \uCE68)"
+    passiveDescription: "\uAE30\uBCF8 \uACF5\uACA9 \uBA87 \uBC88\uB9C8\uB2E4 \uCE7C\uBC14\uB78C\uC774 \uC55E\uC73C\uB85C \uB0A0\uC544\uAC04\uB2E4"
+    passiveStageDescriptions:
+    - "\uAE30\uBCF8 \uACF5\uACA9 3\uBC88\uB9C8\uB2E4 \uCE7C\uBC14\uB78C\uC774 \uC55E\uC73C\uB85C 4\uCE78 \uB0A0\uC544\uAC00\uBA70 \uAFF0\uB6AB\uC5B4 \uACF5\uACA9\uB825 60% \uD53C\uD574"
+    - "\uAE30\uBCF8 \uACF5\uACA9 3\uBC88\uB9C8\uB2E4 \uCE7C\uBC14\uB78C\uC774 \uC55E\uC73C\uB85C 4\uCE78 \uB0A0\uC544\uAC00\uBA70 \uAFF0\uB6AB\uC5B4 \uACF5\uACA9\uB825 90% \uD53C\uD574"
+    - "\uAE30\uBCF8 \uACF5\uACA9 2\uBC88\uB9C8\uB2E4 \uCE7C\uBC14\uB78C\uC774 \uC55E\uC73C\uB85C 4\uCE78 \uB0A0\uC544\uAC00\uBA70 \uAFF0\uB6AB\uC5B4 \uACF5\uACA9\uB825 90% \uD53C\uD574"
+    passiveSprite: {fileID: 4266029267608003835, guid: 8ae2ade20b8e57347a401d20f490368f, type: 3}
     atkFrames:
     - {fileID: -5867187631060410333, guid: 8ae2ade20b8e57347a401d20f490368f, type: 3}
     - {fileID: 3409048856818712125, guid: 8ae2ade20b8e57347a401d20f490368f, type: 3}
@@ -89,7 +94,7 @@ MonoBehaviour:
     projectileSprite: {fileID: 0}
     attackSound: {fileID: 8300000, guid: 2c1541145516bc542ab0dde5c4c38dfd, type: 3}
     unlockPrice: 0
-    passiveName: "\uC644\uBCBD\uC8FC\uC758"
+    passiveName: "\uCE7C\uBC14\uB78C"
     exclusiveNames:
     - "\uAC80\uAE30"
     - "\uACC4\uD68D\uB300\uB85C"
@@ -182,7 +187,12 @@ MonoBehaviour:
     previewSlashFrames: []
     roleTags: "\uC6D0\uAC70\uB9AC \xB7 2\uB9C8\uB9AC \xB7 \uC720\uB3C4"
     basicAttackDescription: "\uC0AC\uAC70\uB9AC \uC548 \uAC00\uC7A5 \uAC00\uAE4C\uC6B4 \uB450 \uB9C8\uB9AC\uC5D0\uAC8C \uBD80\uC801\uC774 \uC54C\uC544\uC11C \uB0A0\uC544\uAC04\uB2E4."
-    passiveDescription: "\uBD80\uC801\uC5D0 \uB9DE\uC740 \uC6D0\uADC0\uC5D0 5\uCD08 \uB3D9\uC548 \uB099\uC778 \xB7 \uB3D9\uB8CC\uAC00 \uACF5\uACA9\uD558\uBA74 \uD130\uC838\uC11C \uACF5\uACA9\uB825 50% \uCD94\uAC00 \uD53C\uD574"
+    passiveDescription: "\uAC19\uC740 \uC6D0\uADC0\uB97C \uC5EC\uB7EC \uBC88 \uB9DE\uD788\uBA74 \uADF8 \uC6D0\uADC0\uAC00 \uBC1B\uB294 \uD53C\uD574\uAC00 \uB298\uC5B4\uB09C\uB2E4"
+    passiveStageDescriptions:
+    - "\uAC19\uC740 \uC6D0\uADC0\uB97C 3\uBC88 \uB9DE\uD788\uBA74 3\uCD08 \uB3D9\uC548 \uADF8 \uC6D0\uADC0\uAC00 \uBC1B\uB294 \uD53C\uD574 +20%"
+    - "\uAC19\uC740 \uC6D0\uADC0\uB97C 3\uBC88 \uB9DE\uD788\uBA74 3\uCD08 \uB3D9\uC548 \uADF8 \uC6D0\uADC0\uAC00 \uBC1B\uB294 \uD53C\uD574 +30%"
+    - "\uAC19\uC740 \uC6D0\uADC0\uB97C 2\uBC88 \uB9DE\uD788\uBA74 4\uCD08 \uB3D9\uC548 \uADF8 \uC6D0\uADC0\uAC00 \uBC1B\uB294 \uD53C\uD574 +30%"
+    passiveSprite: {fileID: 0}
     atkFrames:
     - {fileID: 1518642085496384810, guid: 28b94c2e285d90b49a348f9de0fef105, type: 3}
     - {fileID: -6193587835437569920, guid: 28b94c2e285d90b49a348f9de0fef105, type: 3}
@@ -201,7 +211,7 @@ MonoBehaviour:
     projectileSprite: {fileID: 4295561147123653691, guid: 28b94c2e285d90b49a348f9de0fef105, type: 3}
     attackSound: {fileID: 8300000, guid: 7590a7becb77b6840b7a09f58688da74, type: 3}
     unlockPrice: 500
-    passiveName: "\uC8FC\uC0AC \uB099\uC778"
+    passiveName: "\uB099\uC778"
     exclusiveNames:
     - "\uBCBD\uC0AC\uBD80"
     - "\uACB0\uBC15\uBD80"
@@ -300,7 +310,12 @@ MonoBehaviour:
     - {fileID: -2893553209880212985, guid: 87e68de39b29ad840bef75870e1b1665, type: 3}
     roleTags: "\uADFC\uC811 \xB7 \uB2E8\uC77C \xB7 \uBCF4\uC2A4"
     basicAttackDescription: "\uC0BC\uC9C0\uCC3D\uC73C\uB85C \uC55E\uC758 \uD55C \uB9C8\uB9AC\uB97C \uBB35\uC9C1\uD558\uAC8C \uCC0C\uB978\uB2E4. \uBC14\uB85C \uB4A4 \uD55C \uB9C8\uB9AC\uAE4C\uC9C0 \uAFF0\uB6AB\uB294\uB2E4(\uC808\uBC18 \uD53C\uD574)."
-    passiveDescription: "\uB3D9\uB8CC \uCCB4\uB825 30% \uC774\uD558 \u2192 \uBC1B\uB294 \uD53C\uD574 -20% \xB7 \uB3D9\uB8CC \uCABD \uC774\uB3D9 \uC18D\uB3C4 +15%"
+    passiveDescription: "\uCCB4\uB825\uC774 \uB0AE\uC744 \uB54C \uBC29\uC5B4\uB825\uC774 \uC624\uB978\uB2E4"
+    passiveStageDescriptions:
+    - "\uCCB4\uB825\uC774 50% \uC774\uD558\uC77C \uB54C \uBC29\uC5B4\uB825 +30"
+    - "\uCCB4\uB825\uC774 50% \uC774\uD558\uC77C \uB54C \uBC29\uC5B4\uB825 +45"
+    - "\uCCB4\uB825\uC774 60% \uC774\uD558\uC77C \uB54C \uBC29\uC5B4\uB825 +60"
+    passiveSprite: {fileID: 0}
     atkFrames:
     - {fileID: 5418702631838957823, guid: 87e68de39b29ad840bef75870e1b1665, type: 3}
     - {fileID: -9135855430525934508, guid: 87e68de39b29ad840bef75870e1b1665, type: 3}
@@ -324,7 +339,7 @@ MonoBehaviour:
     projectileSprite: {fileID: 0}
     attackSound: {fileID: 8300000, guid: e12d3be45ce81eb47b7beedc803a8f3f, type: 3}
     unlockPrice: 500
-    passiveName: "\uB2E4\uC2DC\uB294 \uC783\uC9C0 \uC54A\uB294\uB2E4"
+    passiveName: "\uBC84\uD2F0\uB294 \uBAB8"
     exclusiveNames:
     - "\uB2F9\uD30C \uCC0C\uB974\uAE30"
     - "\uC801\uC7A5 \uC0AC\uB0E5"
@@ -415,7 +430,12 @@ MonoBehaviour:
     previewSlashFrames: []
     roleTags: "\uC6D0\uAC70\uB9AC \xB7 \uB2E8\uC77C \xB7 \uCE58\uBA85"
     basicAttackDescription: "\uC2E0\uCE7C\uC744 \uB358\uC838 \uD55C \uB9C8\uB9AC\uB97C \uD06C\uAC8C \uB178\uB9B0\uB2E4. \uCE58\uBA85\uD0C0 \uD655\uB960\uC774 \uB192\uB2E4. \uB9DE\uD788\uBA74 \uADFC\uCC98 \uC6D0\uADC0\uB85C \uB450 \uBC88 \uD295\uAE34\uB2E4(\uC808\uBC18 \uD53C\uD574)."
-    passiveDescription: "\uC6E8\uC774\uBE0C \uC2DC\uC791\uB9C8\uB2E4 \uC810\uAD18 (\uAE38 50%) \xB7 \uAE38: \uCE58\uBA85 +10% / \uD749: \uBC1B\uB294 \uD53C\uD574 +10%, \uB3D9\uB8CC \uCE58\uBA85 +10%"
+    passiveDescription: "\uCCB4\uB825\uC774 \uB9CE\uC774 \uB0A8\uC740 \uC6D0\uADC0\uC5D0\uAC8C \uB354 \uD070 \uD53C\uD574"
+    passiveStageDescriptions:
+    - "\uCCB4\uB825\uC774 80% \uC774\uC0C1 \uB0A8\uC740 \uC6D0\uADC0\uC5D0\uAC8C \uD53C\uD574 +25%"
+    - "\uCCB4\uB825\uC774 80% \uC774\uC0C1 \uB0A8\uC740 \uC6D0\uADC0\uC5D0\uAC8C \uD53C\uD574 +35%"
+    - "\uCCB4\uB825\uC774 70% \uC774\uC0C1 \uB0A8\uC740 \uC6D0\uADC0\uC5D0\uAC8C \uD53C\uD574 +45%"
+    passiveSprite: {fileID: 0}
     atkFrames:
     - {fileID: 3188984892568085655, guid: 7435390de07e450429702d593689dff6, type: 3}
     - {fileID: -162678240289249945, guid: 7435390de07e450429702d593689dff6, type: 3}
@@ -433,7 +453,7 @@ MonoBehaviour:
     projectileSprite: {fileID: 2302651526142315596, guid: 7435390de07e450429702d593689dff6, type: 3}
     attackSound: {fileID: 8300000, guid: bc57cba0db3fb71439f5a9d9a26b1ec1, type: 3}
     unlockPrice: 800
-    passiveName: "\uC624\uB298\uC758 \uC6B4\uC138"
+    passiveName: "\uCCAB\uC218"
     exclusiveNames:
     - "\uB3CC\uC544\uC624\uB294 \uC2E0\uCE7C"
     - "\uCE60\uC131\uC758 \uC810\uAD18"
@@ -526,7 +546,12 @@ MonoBehaviour:
     previewSlashFrames: []
     roleTags: "\uC6D0\uAC70\uB9AC \xB7 \uB2E8\uC77C \xB7 \uC800\uACA9"
     basicAttackDescription: "\uAC00\uC7A5 \uBA40\uB9AC, \uAC00\uC7A5 \uBE60\uB974\uAC8C \uD654\uC0B4\uC744 \uC3DC\uB2E4. \uD654\uC0B4\uC774 \uD55C \uB9C8\uB9AC\uB97C \uAFF0\uB6AB\uB294\uB2E4(\uC808\uBC18 \uD53C\uD574)."
-    passiveDescription: "8\uCE78 \uB118\uAC8C \uB5A8\uC5B4\uC9C4 \uC6D0\uADC0\uC5D0\uAC8C \uC8FC\uB294 \uD53C\uD574 +15%"
+    passiveDescription: "\uAE30\uBCF8 \uACF5\uACA9 \uD654\uC0B4\uC774 \uC6D0\uADC0\uB97C \uAFF0\uB6AB\uB294\uB2E4"
+    passiveStageDescriptions:
+    - "\uAE30\uBCF8 \uACF5\uACA9 \uD654\uC0B4\uC774 \uC6D0\uADC0 1\uB9C8\uB9AC\uB97C \uAFF0\uB6AB\uC74C"
+    - "\uAE30\uBCF8 \uACF5\uACA9 \uD654\uC0B4\uC774 \uC6D0\uADC0 2\uB9C8\uB9AC\uB97C \uAFF0\uB6AB\uC74C"
+    - "\uAE30\uBCF8 \uACF5\uACA9 \uD654\uC0B4\uC774 \uC6D0\uADC0 3\uB9C8\uB9AC\uB97C \uAFF0\uB6AB\uC74C"
+    passiveSprite: {fileID: 0}
     atkFrames:
     - {fileID: -7006768764116336250, guid: ce50661c8235e1344a2585a6919cbbb8, type: 3}
     - {fileID: -2546983946368831542, guid: ce50661c8235e1344a2585a6919cbbb8, type: 3}
@@ -544,7 +569,7 @@ MonoBehaviour:
     projectileSprite: {fileID: -4706154537537761012, guid: ce50661c8235e1344a2585a6919cbbb8, type: 3}
     attackSound: {fileID: 8300000, guid: bc80b452f07fc1645951690dcfb88b47, type: 3}
     unlockPrice: 1200
-    passiveName: "\uBC14\uB78C\uC744 \uC77D\uB2E4"
+    passiveName: "\uAFF0\uB6AB\uB294 \uD654\uC0B4"
     exclusiveNames:
     - "\uCCA0\uC804"
     - "\uAC01\uAD81"
@@ -647,7 +672,12 @@ MonoBehaviour:
     - {fileID: -2134295743309507226, guid: 85ac58e101ce1bb4184e3dbec40f8f01, type: 3}
     roleTags: "\uADFC\uC811 \xB7 \uB2E4\uC218 \xB7 \uB3CC\uD30C"
     basicAttackDescription: "\uACE1\uB3C4\uB97C \uD06C\uAC8C \uD718\uB458\uB7EC \uC55E\uC744 \uB113\uAC8C \uBCA4\uB2E4."
-    passiveDescription: "4\uCE78 \uC548 \uC6D0\uADC0 1\uB9C8\uB9AC\uB2F9 \uBC1B\uB294 \uD53C\uD574 -2% (\uCD5C\uB300 -20%)"
+    passiveDescription: "\uC6D0\uADC0\uB97C \uC5EC\uB7EC \uB9C8\uB9AC \uCC98\uCE58\uD560 \uB54C\uB9C8\uB2E4 \uCCB4\uB825 \uD68C\uBCF5"
+    passiveStageDescriptions:
+    - "\uC6D0\uADC0 10\uB9C8\uB9AC \uCC98\uCE58\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825\uC758 2% \uD68C\uBCF5"
+    - "\uC6D0\uADC0 10\uB9C8\uB9AC \uCC98\uCE58\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825\uC758 3% \uD68C\uBCF5"
+    - "\uC6D0\uADC0 8\uB9C8\uB9AC \uCC98\uCE58\uB9C8\uB2E4 \uCD5C\uB300 \uCCB4\uB825\uC758 4% \uD68C\uBCF5"
+    passiveSprite: {fileID: 0}
     atkFrames:
     - {fileID: 4289444915253139895, guid: 85ac58e101ce1bb4184e3dbec40f8f01, type: 3}
     - {fileID: -3647657540973089438, guid: 85ac58e101ce1bb4184e3dbec40f8f01, type: 3}
@@ -675,7 +705,7 @@ MonoBehaviour:
     projectileSprite: {fileID: 0}
     attackSound: {fileID: 8300000, guid: 589eea95328492342a597bd00befa15d, type: 3}
     unlockPrice: 800
-    passiveName: "\uBB3C\uB7EC\uC11C\uC9C0 \uC54A\uB294\uB2E4"
+    passiveName: "\uD53C\uC758 \uAC12"
     exclusiveNames:
     - "\uBC30\uC218\uC9C4"
     - "\uB9CC\uC6D4 \uBCA0\uAE30"
@@ -778,7 +808,12 @@ MonoBehaviour:
     - {fileID: 8319808282600326277, guid: a3c6115e1f11d2d43bdfc98a43d3ed3b, type: 3}
     roleTags: "\uADFC\uC811 \xB7 \uB2E8\uC77C \xB7 \uAD6C\uC6D0"
     basicAttackDescription: "\uAC00\uC7A5 \uAE34 \uB9AC\uCE58\uB85C \uC55E\uC758 \uD55C \uB9C8\uB9AC\uB97C \uAE38\uAC8C \uCC0C\uB978\uB2E4. \uBC14\uB85C \uB4A4 \uD55C \uB9C8\uB9AC\uAE4C\uC9C0 \uAFF0\uB6AB\uB294\uB2E4(\uC808\uBC18 \uD53C\uD574)."
-    passiveDescription: "\uB3D9\uB8CC\uAC00 \uB9DE\uC73C\uBA74 3\uCD08 \uB3D9\uC548 \uC774\uB3D9 \uC18D\uB3C4 +20% \xB7 \uB3D9\uB8CC\uAC00 \uC4F0\uB7EC\uC9C0\uBA74 \uADF8 \uC6E8\uC774\uBE0C \uB3D9\uC548 \uACF5\uACA9\uB825 +20%"
+    passiveDescription: "\uBCF4\uC2A4\u00B7\uC911\uD615 \uC6D0\uADC0\uC5D0\uAC8C \uB354 \uD070 \uD53C\uD574"
+    passiveStageDescriptions:
+    - "\uBCF4\uC2A4\u00B7\uC911\uD615 \uC6D0\uADC0\uC5D0\uAC8C \uD53C\uD574 +15%"
+    - "\uBCF4\uC2A4\u00B7\uC911\uD615 \uC6D0\uADC0\uC5D0\uAC8C \uD53C\uD574 +22%"
+    - "\uBCF4\uC2A4\u00B7\uC911\uD615 \uC6D0\uADC0\uC5D0\uAC8C \uD53C\uD574 +30%"
+    passiveSprite: {fileID: 0}
     atkFrames:
     - {fileID: -324862363130059849, guid: a3c6115e1f11d2d43bdfc98a43d3ed3b, type: 3}
     - {fileID: -3182572619752535755, guid: a3c6115e1f11d2d43bdfc98a43d3ed3b, type: 3}
@@ -807,7 +842,7 @@ MonoBehaviour:
     projectileSprite: {fileID: 0}
     attackSound: {fileID: 8300000, guid: 9773a93c01cc49e47ad2330fb63d7edf, type: 3}
     unlockPrice: 800
-    passiveName: "\uC81C\uAC00 \uAC08\uAC8C\uC694!"
+    passiveName: "\uC801\uC7A5 \uACA8\uB0E5"
     exclusiveNames:
     - "\uCCA0\uAE30 \uB3CC\uACA9"
     - "\uB9D0 \uC704\uC5D0\uC11C"
@@ -902,7 +937,12 @@ MonoBehaviour:
     previewSlashFrames: []
     roleTags: "\uC6D0\uAC70\uB9AC \xB7 \uB2E4\uC218 \xB7 \uB109\uBC31"
     basicAttackDescription: "\uBD80\uCC44\uB85C \uBC14\uB78C\uC744 \uB0A0\uB824 \uC5EC\uB7EC \uB9C8\uB9AC\uB97C \uAFF0\uB6AB\uACE0 \uBC00\uC5B4\uB0B8\uB2E4."
-    passiveDescription: "\uB3D9\uB8CC \uCCB4\uB825 50% \uC774\uD558 \u2192 \uACF5\uACA9\uB825 +20% \xB7 \uB109\uBC31 \uAC70\uB9AC +30%"
+    passiveDescription: "\uC601\uD63C \uC90D\uB294 \uAC70\uB9AC\uAC00 \uB298\uACE0, \uC601\uD63C\uC744 \uC8FC\uC6B8 \uB54C \uCCB4\uB825 \uD68C\uBCF5"
+    passiveStageDescriptions:
+    - "\uC601\uD63C \uC90D\uB294 \uAC70\uB9AC +40%, \uC601\uD63C\uC744 \uC8FC\uC6B8 \uB54C \uCD5C\uB300 \uCCB4\uB825\uC758 0.2% \uD68C\uBCF5"
+    - "\uC601\uD63C \uC90D\uB294 \uAC70\uB9AC +60%, \uC601\uD63C\uC744 \uC8FC\uC6B8 \uB54C \uCD5C\uB300 \uCCB4\uB825\uC758 0.3% \uD68C\uBCF5"
+    - "\uC601\uD63C \uC90D\uB294 \uAC70\uB9AC +80%, \uC601\uD63C\uC744 \uC8FC\uC6B8 \uB54C \uCD5C\uB300 \uCCB4\uB825\uC758 0.4% \uD68C\uBCF5"
+    passiveSprite: {fileID: 0}
     atkFrames:
     - {fileID: 6226676060334187198, guid: bdf1807c1fc1c864f806d21a0926ea8c, type: 3}
     - {fileID: -5144483355438956136, guid: bdf1807c1fc1c864f806d21a0926ea8c, type: 3}
@@ -922,7 +962,7 @@ MonoBehaviour:
     projectileSprite: {fileID: -3793940142275175900, guid: bdf1807c1fc1c864f806d21a0926ea8c, type: 3}
     attackSound: {fileID: 8300000, guid: 43a827232be3d8d46a4ed0b8adf2f564, type: 3}
     unlockPrice: 1200
-    passiveName: "\uD654\uB098\uBA74 \uC81C\uC77C \uBB34\uC12D\uB2E4"
+    passiveName: "\uAF43\uBC14\uB78C"
     exclusiveNames:
     - "\uD718\uBAB0\uC774"
     - "\uBD88\uAC19\uC740 \uC131\uBBF8"
@@ -975,3 +1015,4 @@ MonoBehaviour:
       cost: 1000
       selfEffect: "30\uCD08\uB9C8\uB2E4 \uC8FC\uBCC0 4\uCE78 \uC6D0\uADC0\uB97C \uD06C\uAC8C \uBC00\uC5B4\uB0C4"
       allyEffect: "\uB3D9\uB8CC\uAC00 \uC5B4\uB514 \uC788\uB4E0 \uB458 \uB2E4 \uCD5C\uB300 \uCCB4\uB825 10% \uD68C\uBCF5"
+  growth: {fileID: 11400000, guid: 6fc9f3daf49d48b6a5118cf0ef3fad1f, type: 2}

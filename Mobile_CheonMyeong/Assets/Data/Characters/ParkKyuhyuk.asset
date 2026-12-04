@@ -37,3 +37,25 @@ MonoBehaviour:
   atkFrameCount: 8
   hitFrame: 5
   pickupRadius: 0.55
+  growthType: 0
+  passiveKind: 3
+  passiveStages:
+  - count: 0
+    amount: 30
+    amount2: 0
+    threshold: 0.5
+    seconds: 0
+  - count: 0
+    amount: 45
+    amount2: 0
+    threshold: 0.5
+    seconds: 0
+  - count: 0
+    amount: 60
+    amount2: 0
+    threshold: 0.6
+    seconds: 0
+  passiveShotRange: 4
+  passiveShotSpeed: 10
+  passiveShotRadius: 0.5
+  passiveShotScale: 0.7

@@ -93,6 +93,10 @@ namespace CheonMyeong
         public int ExpToNext => ExpRequired(Level);
         public int Grudge { get; private set; }
         public int Kills { get; private set; }
+        /// <summary>원귀를 처치했을 때 (고유 패시브가 씀)</summary>
+        public event System.Action EnemyKilled;
+        /// <summary>영혼을 주웠을 때 (고유 패시브가 씀)</summary>
+        public event System.Action SoulCollected;
         /// <summary>이번 판에 주운 엽전</summary>
         public int RunCoins { get; private set; }
         public Boss CurrentBoss => _boss != null && !_boss.IsDefeated ? _boss : null;
@@ -409,6 +413,7 @@ namespace CheonMyeong
         void OnEnemyDied(Enemy e)
         {
             Kills++;
+            EnemyKilled?.Invoke();
             Sound.Play(Sfx.Exorcise, e.TargetPriority > 0 ? 0.85f : 1f);
             if (e.Stats.expReward > 0)
                 SpawnSoul(e.transform.position, e.Stats.expReward);
@@ -641,6 +646,7 @@ namespace CheonMyeong
         {
             Sound.Play(Sfx.Soul, PickupPitch());
             AddExp(s.Exp);
+            SoulCollected?.Invoke();
             s.gameObject.SetActive(false);
             _activeSouls.Remove(s);
             _soulPool.Push(s);
