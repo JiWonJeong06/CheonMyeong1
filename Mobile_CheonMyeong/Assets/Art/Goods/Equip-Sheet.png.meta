@@ -17,6 +17,15 @@ TextureImporter:
   - first:
       213: 8002456271671693241
     second: Equip-Sheet_Norigae
+  - first:
+      213: -5483208972865085767
+    second: Equip-Sheet_Diamond
+  - first:
+      213: -3791136391278015551
+    second: Equip-Sheet_Ohsaek
+  - first:
+      213: -8966703542785546537
+    second: Equip-Sheet_Bundle
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -140,7 +149,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f2b85b0647c34933975b2bbdea3d9b86
+      spriteID: 4a1b9f6ee76e4dce9d819fdde5d4cd22
       internalID: -3685975465003310933
       vertices: []
       indices: 
@@ -162,7 +171,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d82c1d3ee244776801312af946e2d41
+      spriteID: 2b66b017d2034468bd0b6ce9282ebc23
       internalID: 8361727044497080102
       vertices: []
       indices: 
@@ -184,7 +193,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 19ad04573c2b4fd2a508c750e5c82b78
+      spriteID: 0f9d22ce42f14c95bfdbd1deec430f1f
       internalID: 4802907388873361815
       vertices: []
       indices: 
@@ -206,7 +215,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b75eb48606f54cd5b944163d5caa1fb2
+      spriteID: 99394f11f0c445349b55ac23a5051f5c
       internalID: 6584973242871374539
       vertices: []
       indices: 
@@ -228,8 +237,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64ba15e581fe4a3eb688408de8153887
+      spriteID: f83fa951c2d845d79893224e61f8e857
       internalID: 8002456271671693241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Equip-Sheet_Diamond
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 0
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72e2701b1bf6434c8a063d42ca10771e
+      internalID: -5483208972865085767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Equip-Sheet_Ohsaek
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 0
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe9352551d494030ac0862ed0444cdd8
+      internalID: -3791136391278015551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Equip-Sheet_Bundle
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 0
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a75fb172b16444628489259e9d6d1c49
+      internalID: -8966703542785546537
       vertices: []
       indices: 
       edges: []
@@ -238,7 +313,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 41c530665b94497aaada223d11a8c468
+    spriteID: 65f27c208095435daedd368355c5fd5b
     internalID: 0
     vertices: []
     indices: 
@@ -253,6 +328,9 @@ TextureImporter:
       Equip-Sheet_Charm: 4802907388873361815
       Equip-Sheet_Shoes: 6584973242871374539
       Equip-Sheet_Norigae: 8002456271671693241
+      Equip-Sheet_Diamond: -5483208972865085767
+      Equip-Sheet_Ohsaek: -3791136391278015551
+      Equip-Sheet_Bundle: -8966703542785546537
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

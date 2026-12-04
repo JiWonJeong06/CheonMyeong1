@@ -705,7 +705,7 @@ namespace CheonMyeong
         public void SpawnBossCoin(Vector2 from, Vector2 to, float flight, int value, Sprite sprite, float damageRatio, float slow, float slowCap)
         {
             _coinSlowCap = slowCap;
-            SpawnCoin(from, to, flight, value, sprite, damageRatio, slow);
+            SpawnCoin(from, to, flight, value, sprite, damageRatio, slow, true);
         }
 
         // ───── 영혼·엽전·레벨 ─────
@@ -739,7 +739,7 @@ namespace CheonMyeong
             _soulPool.Push(s);
         }
 
-        void SpawnCoin(Vector2 from, Vector2 to, float flight, int value, Sprite sprite, float damageRatio, float slow)
+        void SpawnCoin(Vector2 from, Vector2 to, float flight, int value, Sprite sprite, float damageRatio, float slow, bool boss = false)
         {
             if (coinPrefab == null)
             {
@@ -754,7 +754,7 @@ namespace CheonMyeong
                 c = Instantiate(coinPrefab, spawnRoot);
                 c.Collected += OnCoinCollected;
             }
-            c.Spawn(from, to, flight, value, sprite, damageRatio, slow);
+            c.Spawn(from, to, flight, value, sprite, damageRatio, slow, boss);
         }
 
         void OnCoinCollected(Coin c)

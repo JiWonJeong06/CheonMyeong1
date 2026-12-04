@@ -14,7 +14,7 @@ namespace CheonMyeong
         [Tooltip("회오리 그림 (EORIN_EOKSOE 45~50)")]
         [SerializeField] Sprite[] tornadoFrames;
 
-        float _grabCd, _flyCd, _tornadoCd, _basicCd;
+        float _grabCd, _flyCd, _tornadoCd, _basicCd, _leapCd;
         readonly List<Vector3> _dust = new List<Vector3>(); // x, y, 남은 시간
 
         public KidBossStats Stats => stats;
@@ -32,7 +32,7 @@ namespace CheonMyeong
         {
             base.Update();
             float dt = Time.deltaTime;
-            _grabCd -= dt; _flyCd -= dt; _tornadoCd -= dt; _basicCd -= dt;
+            _grabCd -= dt; _flyCd -= dt; _tornadoCd -= dt; _basicCd -= dt; _leapCd -= dt;
             UpdateDust(dt);
         }
 
@@ -41,6 +41,7 @@ namespace CheonMyeong
             _grabCd = stats.grabFirstCooldown;
             _flyCd = stats.flyFirstCooldown;
             _tornadoCd = stats.tornadoFirstCooldown;
+            _leapCd = stats.leapFirstCooldown;
             Play("IDLE");
             yield return new WaitForSeconds(1f);
 
@@ -49,27 +50,40 @@ namespace CheonMyeong
                 Player p = Target;
                 if (p == null || p.IsDead) { Stop(); Play("IDLE"); yield return null; continue; }
 
-                if (_flyCd <= 0f)
+                // 상황 판단 (2026-12-05): 붙으면 후려치기 · 배지기, 떨어지면 회오리 · 비행, 너무 멀면 뛰어온다
+                float d = DistanceToPlayer;
+                float over = -stats.skillOverdueSeconds;
+                bool far = d >= stats.rangedSkillMinDistance;
+                bool inGrab = d <= stats.grabRange + p.Radius * 0.5f;
+
+                if (_leapCd <= 0f && d > stats.leapTriggerDistance)
                 {
-                    yield return Fly();
-                    _flyCd = stats.flyCooldown;
+                    yield return Leap(stats.leapCrouchSeconds, stats.leapAirSeconds, stats.leapHeight, stats.leapRadius,
+                                      stats.leapDamage, stats.leapKnockback, stats.leapShake, stats.leapRecovery);
+                    _leapCd = stats.leapCooldown;
                 }
-                else if (_tornadoCd <= 0f)
-                {
-                    yield return Tornado();
-                    _tornadoCd = stats.tornadoCooldown;
-                }
-                else if (_grabCd <= 0f && DistanceToPlayer <= stats.grabRange * 2f)
+                else if (_grabCd <= 0f && inGrab)
                 {
                     yield return Grab(stats.grabWindupSeconds, stats.grabRange, stats.grabHoldRadius, stats.grabRotations,
                                       stats.grabSecondsPerTurn, stats.grabRange * stats.grabThrowMultiplier,
                                       stats.grabThrowDamage, stats.grabSuppressSeconds);
                     _grabCd = stats.grabCooldown;
                 }
-                else if (_basicCd <= 0f)
+                else if (_tornadoCd <= 0f && ((far && d <= stats.tornadoDistance) || p.IsSuppressed || _tornadoCd <= over))
+                {
+                    // 회오리가 닿는 거리일 때 (던진 직후 제압 중이면 바로 연계)
+                    yield return Tornado();
+                    _tornadoCd = stats.tornadoCooldown;
+                }
+                else if (_flyCd <= 0f && (far || _flyCd <= over))
+                {
+                    yield return Fly();
+                    _flyCd = stats.flyCooldown;
+                }
+                else if (_basicCd <= 0f && d <= stats.basicRange * 1.6f)
                 {
                     yield return BasicAttack(stats.basicRange, stats.basicArcDegrees, stats.basicDamage, stats.basicWindup,
-                                             stats.basicRecovery, stats.basicKnockback, stats.moveSpeed, 3f);
+                                             stats.basicRecovery, stats.basicKnockback, stats.moveSpeed, 2f);
                     _basicCd = stats.basicCooldown;
                 }
                 else

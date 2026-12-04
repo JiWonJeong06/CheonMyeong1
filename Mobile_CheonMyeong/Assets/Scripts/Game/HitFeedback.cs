@@ -95,6 +95,12 @@ namespace CheonMyeong
         [SerializeField, Min(0)] float bossShake = 0.04f;
         [SerializeField, Min(0.01f)] float shakeSeconds = 0.12f;
 
+        [Header("적중 소리")]
+        [Tooltip("원귀(일반 · 중형)를 때릴 때 소리")]
+        [SerializeField] bool enemyHitSound = false;
+        [Tooltip("보스를 때릴 때 소리")]
+        [SerializeField] bool bossHitSound = true;
+
         readonly Stack<TextMeshPro> _pool = new Stack<TextMeshPro>();
         readonly Stack<SpriteRenderer> _sparkPool = new Stack<SpriteRenderer>();
         float _lastStop = -10f;
@@ -110,8 +116,10 @@ namespace CheonMyeong
         {
             var f = Instance;
             if (f == null || h == null) return;
-            // 적중 소리: 치명타는 높게, 보스는 낮게
-            Sound.Play(Sfx.Hit, crit ? Sfx.Semitones(4f) : h is Boss ? Sfx.Semitones(-5f) : 1f, crit ? 1f : 0.8f);
+            // 적중 소리: 치명타는 높게, 보스는 낮게. 원귀(일반 · 중형)는 끔 (2026-12-05 사용자 결정, Inspector에서 켤 수 있음)
+            bool boss = h is Boss;
+            if (boss ? f.bossHitSound : f.enemyHitSound)
+                Sound.Play(Sfx.Hit, crit ? Sfx.Semitones(4f) : boss ? Sfx.Semitones(-5f) : 1f, crit ? 1f : 0.8f);
             f.ShowNumber(h.transform.position, damage, crit);
             f.Sparks(h.transform.position, (Vector2)h.transform.position - from, crit);
             if (f.smallPush > 0f && h is Enemy e && h.TargetPriority == 0 && !e.IsDying)

@@ -12,6 +12,15 @@ namespace CheonMyeong
         [SerializeField] SpriteRenderer spriteRenderer;
         [Tooltip("이 거리 안에 들어오면 줍는다 (유닛)")]
         [SerializeField, Min(0)] float pickupRadius = 0.6f;
+        [Header("억쇠 「금 나와라 뚝딱」 엽전")]
+        [Tooltip("보통 엽전 대비 크기")]
+        [SerializeField, Min(0.1f)] float bossScale = 1.4f;
+        [Tooltip("뒤 빛 색 (보라)")]
+        [SerializeField] Color bossGlowColor = new Color(0.72f, 0.35f, 1f, 1f);
+
+        DropGlow _glow;
+        Color _normalGlow;
+        Vector3 _baseScale;
 
         Vector2 _from;
         Vector2 _to;
@@ -30,11 +39,18 @@ namespace CheonMyeong
         {
             if (spriteRenderer == null)
                 spriteRenderer = GetComponent<SpriteRenderer>();
+            _baseScale = transform.localScale;
+            _glow = GetComponentInChildren<DropGlow>(true);
+            if (_glow != null) _normalGlow = _glow.Color;
         }
 
         /// <param name="from">날아오는 시작점 (바로 놓으려면 to와 같게)</param>
-        public void Spawn(Vector2 from, Vector2 to, float flightSeconds, int value, Sprite sprite, float damageRatio, float slow)
+        /// <param name="boss">억쇠가 뿌린 엽전: 조금 크게 + 보라 빛</param>
+        public void Spawn(Vector2 from, Vector2 to, float flightSeconds, int value, Sprite sprite, float damageRatio, float slow, bool boss = false)
         {
+            if (_baseScale == Vector3.zero) Awake(); // 꺼진 채로 만들어져 Awake가 아직이면
+            transform.localScale = boss ? _baseScale * bossScale : _baseScale;
+            if (_glow != null) _glow.SetColor(boss ? bossGlowColor : _normalGlow);
             _from = from;
             _to = to;
             _flightTime = Mathf.Max(0f, flightSeconds);

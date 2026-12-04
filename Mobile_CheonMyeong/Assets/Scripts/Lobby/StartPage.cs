@@ -61,7 +61,16 @@ namespace CheonMyeong
         [SerializeField] GameObject confirmPanel;
         [SerializeField] Button[] confirmCloseButtons;
         [SerializeField] TMP_Text confirmStageText;
-        [SerializeField] TMP_Text rewardText;
+        [Tooltip("「최초 클리어 보상」 / 「클리어 보상」 제목")]
+        [SerializeField] TMP_Text rewardLabel;
+        [Tooltip("보상 아이콘 칸 하나 (꺼 둠, 보상 수만큼 복제해 가로로 놓음). 자식 Icon(Image) · Count(TMP)")]
+        [SerializeField] RectTransform rewardTemplate;
+        [SerializeField, Min(0)] float rewardGap = 8f;
+        [SerializeField] Sprite yeopjeonIcon;
+        [SerializeField] Sprite ohsaekIcon;
+        [SerializeField] Sprite diamondIcon;
+        [Tooltip("장비 (칸 무작위)")]
+        [SerializeField] Sprite equipIcon;
         [Tooltip("원귀 · 보스 칸 (순서대로, 남는 칸은 숨김). 자식 Image · Name(TMP) · Tag(TMP)")]
         [SerializeField] GameObject[] monsterSlots;
         [SerializeField] Image heroImage;
@@ -76,6 +85,7 @@ namespace CheonMyeong
 
         int _stage;
         readonly List<Button> _stageButtons = new List<Button>();
+        readonly List<RectTransform> _rewardCells = new List<RectTransform>();
 
         void Awake()
         {
@@ -164,7 +174,7 @@ namespace CheonMyeong
             var st = Current;
             if (st == null || !st.open || confirmPanel == null) { StartGame(); return; }
             if (confirmStageText != null) confirmStageText.text = st.displayName;
-            if (rewardText != null) rewardText.text = RewardLines(st);
+            ShowRewards(st);
 
             for (int i = 0; monsterSlots != null && i < monsterSlots.Length; i++)
             {
@@ -210,33 +220,40 @@ namespace CheonMyeong
             confirmPanel.SetActive(true);
         }
 
-        /// <summary>지금 게임이 실제로 주는 재화 (데이터에서 계산)</summary>
-        string RewardLines(Stage st)
+        /// <summary>클리어 보상을 아이콘 + 개수로 (최초 클리어 전이면 최초 보상)</summary>
+        void ShowRewards(Stage st)
         {
-            var lines = new List<string>();
-            bool coinDrops = false;
-            if (st.enemies != null)
-                foreach (var e in st.enemies)
-                    if (e != null && e.goldReward > 0 && e.goldDropChance > 0f) coinDrops = true;
-            if (coinDrops) lines.Add("엽전 · 원귀를 물리치면 가끔 떨어짐 (주운 만큼)");
-            if (st.midBoss != null && st.midBoss.defeatGold > 0) lines.Add($"엽전 · {st.midBoss.displayName}를 쫓아내면 +{st.midBoss.defeatGold}");
-            var cfg = catalog != null ? catalog.equipment : null;
-            if (st.waves != null)
+            var items = new List<(Sprite icon, int count)>();
+            bool first = !SaveData.Current.firstClearRewards.Contains(st.mapId);
+            var r = st.waves != null ? (first ? st.waves.firstClearReward : st.waves.repeatClearReward) : null;
+            if (r != null)
             {
-                bool first = !SaveData.Current.firstClearRewards.Contains(st.mapId);
-                var r = first ? st.waves.firstClearReward : st.waves.repeatClearReward;
-                string desc = Rewards.Describe(r, cfg);
-                if (desc.Length > 0) lines.Add($"<color=#F2CC59>{(first ? "최초 클리어" : "클리어")}</color> · {desc}");
+                if (r.yeopjeon > 0) items.Add((yeopjeonIcon, r.yeopjeon));
+                if (r.ohsaekcheon > 0) items.Add((ohsaekIcon, r.ohsaekcheon));
+                if (r.diamond > 0) items.Add((diamondIcon, r.diamond));
+                if (r.equipCount > 0) items.Add((equipIcon, r.equipCount));
             }
-            if (cfg != null && cfg.dropChance > 0f && cfg.dropMaxPerRun > 0)
+            if (rewardLabel != null) rewardLabel.text = first ? "최초 클리어 보상" : "클리어 보상";
+            if (rewardTemplate == null) return;
+            rewardTemplate.gameObject.SetActive(false);
+            while (_rewardCells.Count < items.Count)
             {
-                var grades = new List<string>();
-                for (int i = 0; cfg.dropGradeWeights != null && i < cfg.dropGradeWeights.Length; i++)
-                    if (cfg.dropGradeWeights[i] > 0f && cfg.GradeOf(i) != null) grades.Add(cfg.GradeOf(i).gradeName);
-                lines.Add($"장비 · 원귀 처치 때 {cfg.dropChance * 100f:0.##}% (한 판 최대 {cfg.dropMaxPerRun}개, {string.Join("·", grades)})");
+                var c = Instantiate(rewardTemplate, rewardTemplate.parent);
+                c.name = "Reward_" + (_rewardCells.Count + 1);
+                _rewardCells.Add(c);
             }
-            lines.Add("쓰러지거나 포기해도 주운 엽전 · 장비는 받습니다");
-            return string.Join("\n", lines);
+            float step = rewardTemplate.sizeDelta.x + rewardGap;
+            for (int i = 0; i < _rewardCells.Count; i++)
+            {
+                var c = _rewardCells[i];
+                bool has = i < items.Count;
+                c.gameObject.SetActive(has);
+                if (!has) continue;
+                c.anchoredPosition = rewardTemplate.anchoredPosition + new Vector2(step * i, 0f);
+                var icon = c.Find("Icon");
+                if (icon != null && icon.TryGetComponent<Image>(out var im)) { im.sprite = items[i].icon; im.enabled = items[i].icon != null; }
+                SetText(c, "Count", $"{items[i].count:N0}");
+            }
         }
 
         void StartGame()

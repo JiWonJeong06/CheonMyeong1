@@ -32,6 +32,8 @@ namespace CheonMyeong
         Material _bodyMaterial;
         bool _dying;
         bool _inRealm;
+        float _airY;
+        bool _airborne;
 
         public float Health { get; protected set; }
         public float MaxHealth { get; protected set; }
@@ -99,11 +101,12 @@ namespace CheonMyeong
             if (visual != null)
             {
                 float y = visualBaseY;
-                if (_velocity.sqrMagnitude > 0.01f && !_dying)
+                if (_velocity.sqrMagnitude > 0.01f && !_dying && !_airborne)
                 {
                     _hopTime += Time.deltaTime;
                     y += Mathf.Abs(Mathf.Sin(_hopTime * hopsPerSecond * Mathf.PI)) * hopHeight;
                 }
+                y += _airY;
                 visual.localPosition = new Vector3(0f, y, 0f);
             }
         }
@@ -209,6 +212,8 @@ namespace CheonMyeong
         /// <summary>쓰러지기 시작할 때 (잡은 플레이어 놓기, 결계 닫기 등)</summary>
         protected virtual void OnDying()
         {
+            _airY = 0f;
+            _airborne = false;
             if (Target != null && Target.HeldBy == transform)
                 Target.Release();
         }
@@ -252,6 +257,18 @@ namespace CheonMyeong
             var info = animator.GetCurrentAnimatorStateInfo(0);
             return info.length / Mathf.Max(0.01f, speed);
         }
+
+        /// <summary>플레이어 둘레 radius 안의 원귀 수</summary>
+        protected static int EnemiesNear(Vector2 center, float radius)
+        {
+            int n = 0;
+            float r2 = radius * radius;
+            foreach (var e in Enemy.Active)
+                if (e != null && !e.IsDying && ((Vector2)e.transform.position - center).sqrMagnitude <= r2) n++;
+            return n;
+        }
+
+        protected float PlayerHealthRatio => Target != null && Target.MaxHealth > 0f ? Target.Health / Target.MaxHealth : 1f;
 
         protected float DistanceToPlayer => Target != null ? Vector2.Distance(rb.position, Target.transform.position) : float.MaxValue;
 
@@ -352,6 +369,68 @@ namespace CheonMyeong
             p.TakeDamage(damage);
             FxPlayer.Play(burstFxFrames, land, 0f, FxScale(burstFxFrames, 2f), 0.08f, 20);
             yield return new WaitForSeconds(0.4f);
+            Play("IDLE");
+        }
+
+        /// <summary>
+        /// 높이 뛰기: 플레이어가 멀면 그 자리로 크게 뛰어올라 내려찍는다 (2026-12-05 사용자 요청).
+        /// 뛰는 순간 플레이어가 있던 곳에 붉은 원 예고 → 공중에 있는 시간 동안 피하면 된다. 착지 원 안이면 피해 + 밀려남.
+        /// 공중에서는 충돌을 꺼 건물 · 원귀를 넘는다 (그림자는 땅에 남는다).
+        /// </summary>
+        protected IEnumerator Leap(float crouchSeconds, float airSeconds, float height, float radius, float damage,
+                                   float knockback, float shake, float recovery)
+        {
+            Player p = Target;
+            if (p == null || p.IsDead) yield break;
+            Stop();
+            Face(p.transform.position);
+            Play("GRAB");                       // 웅크림
+            Sound.Play(Sfx.BossWarn, 1f, 0.6f);
+            yield return new WaitForSeconds(crouchSeconds);
+            if (p.IsDead) { Play("IDLE"); yield break; }
+
+            Vector2 from = rb.position;
+            Vector2 to = p.transform.position;
+            if (MapArea.Instance != null) to = MapArea.Instance.ClampInside(to);
+            GroundMarker.Circle(to, radius, airSeconds);
+            Sound.Play(Sfx.BossWhoosh, BodyPitch * 0.8f);
+            Play("IDLE");
+            Face(to);
+
+            _airborne = true;
+            _col.enabled = false;
+            float air = Mathf.Max(0.1f, airSeconds);
+            float t = 0f;
+            while (t < air)
+            {
+                t += Time.deltaTime;
+                float u = Mathf.Clamp01(t / air);
+                _airY = 4f * height * u * (1f - u);
+                SetVelocity((to - from) / air);
+                yield return null;
+            }
+            Stop();
+            rb.position = to;
+            transform.position = to;
+            _airY = 0f;
+            _airborne = false;
+            _col.enabled = true;
+            if (Player.Instance != null) Player.Instance.IgnoreCollisionWith(_col); // 콜라이더를 껐다 켜면 무시 설정이 풀린다
+            GhostPassable.PassThrough(_col);
+
+            // 착지
+            Play("SLAM");
+            Sound.Play(Sfx.BossImpact, BodyPitch * 0.9f);
+            Sound.Play(Sfx.Drum);
+            CameraFollow.Shake(shake, 0.3f);
+            FxPlayer.Play(burstFxFrames, to, 0f, FxScale(burstFxFrames, radius * 2f), 0.07f, 20);
+            p = Target;
+            if (p != null && !p.IsDead && Vector2.Distance(p.transform.position, to) <= radius + p.Radius)
+            {
+                p.TakeDamage(damage);
+                if (knockback > 0f) p.Knockback(to, knockback);
+            }
+            yield return new WaitForSeconds(recovery);
             Play("IDLE");
         }
 

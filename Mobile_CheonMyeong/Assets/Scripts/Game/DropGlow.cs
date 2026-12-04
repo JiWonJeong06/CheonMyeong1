@@ -38,6 +38,8 @@ namespace CheonMyeong
             Apply();
         }
 
+        public Color Color => color;
+
         /// <summary>빛 색을 바꾼다 (장비 등급 색)</summary>
         public void SetColor(Color c)
         {

@@ -20,7 +20,7 @@ namespace CheonMyeong
         [SerializeField, Range(0, 1)] float realmDarkness = 0.7f;
 
         int _stage;
-        float _basicCd, _goldCd, _grabCd, _mentalCd, _summonCd, _quakeCd;
+        float _basicCd, _goldCd, _grabCd, _mentalCd, _summonCd, _quakeCd, _leapCd;
         bool _justSummoned;
         readonly List<GameObject> _pits = new List<GameObject>();
         GameObject _realmView;
@@ -48,7 +48,7 @@ namespace CheonMyeong
         {
             base.Update();
             float dt = Time.deltaTime;
-            _basicCd -= dt; _goldCd -= dt; _grabCd -= dt; _mentalCd -= dt; _summonCd -= dt; _quakeCd -= dt;
+            _basicCd -= dt; _goldCd -= dt; _grabCd -= dt; _mentalCd -= dt; _summonCd -= dt; _quakeCd -= dt; _leapCd -= dt;
         }
 
         static float At(float[] a, int i, float fallback) => a != null && a.Length > 0 ? a[Mathf.Clamp(i, 0, a.Length - 1)] : fallback;
@@ -61,6 +61,7 @@ namespace CheonMyeong
             _mentalCd = stats.mentalFirstCooldown;
             _summonCd = stats.summonFirstCooldown;
             _quakeCd = stats.quakeFirstCooldown;
+            _leapCd = stats.leapFirstCooldown;
             Play("IDLE");
             yield return new WaitForSeconds(1.2f);
 
@@ -69,37 +70,56 @@ namespace CheonMyeong
                 Player p = Target;
                 if (p == null || p.IsDead) { Stop(); Play("IDLE"); yield return null; continue; }
 
-                if (_mentalCd <= 0f)
+                // 상황 판단 (2026-12-05): 스킬마다 쓰기 좋은 때에 쓴다. 너무 오래 못 쓰면(overdue) 그냥 쓴다.
+                float d = DistanceToPlayer;
+                float over = -stats.skillOverdueSeconds;
+                bool inBasic = d <= stats.basicRange + p.Radius * 0.5f;
+                bool inGrab = d <= stats.grabRange + p.Radius * 0.5f;
+                bool stuck = p.IsSuppressed; // 던져져 제압된 직후 = 땅 꺼짐 연계
+
+                if (_leapCd <= 0f && d > stats.leapTriggerDistance)
                 {
-                    yield return Mental();
-                    _mentalCd = At(stats.mentalCooldown, _stage, 60f);
+                    // 멀리 도망가면 뛰어와 내려찍는다
+                    yield return Leap(stats.leapCrouchSeconds, stats.leapAirSeconds, stats.leapHeight, stats.leapRadius,
+                                      At(stats.leapDamage, _stage, 450f), stats.leapKnockback, stats.leapShake, stats.leapRecovery);
+                    _leapCd = stats.leapCooldown;
                 }
-                else if (_quakeCd <= 0f || (_justSummoned && _quakeCd <= 3f))
+                else if (_quakeCd <= 0f && (stuck || (_justSummoned && _quakeCd <= 3f) || d > stats.basicRange + 1f || _quakeCd <= over))
                 {
+                    // 제압됐거나, 막 원귀를 불렀거나, 방망이 밖에서 맴돌 때
                     _justSummoned = false;
                     yield return Quake();
                     _quakeCd = At(stats.quakeCooldown, _stage, 20f);
                 }
-                else if (_summonCd <= 0f)
+                else if (_grabCd <= 0f && inGrab && !stuck)
                 {
-                    yield return Summon();
-                    _summonCd = At(stats.summonCooldown, _stage, 30f);
-                    _justSummoned = true;
-                }
-                else if (_grabCd <= 0f && DistanceToPlayer <= stats.grabRange * 2f)
-                {
+                    // 붙어 있을 때만 잡는다 (예고 안에 있어야 잡힘)
                     yield return Grab(stats.grabWindupSeconds, stats.grabRange, stats.grabHoldRadius,
                                       At(stats.grabRotations, _stage, 1f), stats.grabSecondsPerTurn,
                                       stats.grabRange * stats.grabThrowMultiplier, At(stats.grabSlamDamage, _stage, 200f),
                                       At(stats.grabSuppressSeconds, _stage, 3f));
                     _grabCd = stats.grabCooldown;
                 }
-                else if (_goldCd <= 0f)
+                else if (_mentalCd <= 0f && !stuck && (d > stats.mentalWhenFartherThan || PlayerHealthRatio < stats.mentalWhenPlayerHealthBelow || _mentalCd <= over))
                 {
+                    // 멀리서 버티면 끌고 들어가고, 체력이 낮으면 끝장내러 들어간다
+                    yield return Mental();
+                    _mentalCd = At(stats.mentalCooldown, _stage, 60f);
+                }
+                else if (_summonCd <= 0f && (EnemiesNear(p.transform.position, 8f) < stats.summonWhenEnemiesBelow || _summonCd <= over))
+                {
+                    // 주변 원귀가 줄었을 때 다시 채운다
+                    yield return Summon();
+                    _summonCd = At(stats.summonCooldown, _stage, 30f);
+                    _justSummoned = true;
+                }
+                else if (_goldCd <= 0f && (d <= stats.goldScatterRadius * 0.8f || _goldCd <= over))
+                {
+                    // 엽전은 억쇠 둘레에 떨어진다 → 플레이어가 가까이서 싸울 때
                     yield return Gold();
                     _goldCd = stats.goldCooldown;
                 }
-                else if (_basicCd <= 0f)
+                else if (_basicCd <= 0f && (inBasic || d <= stats.basicRange * 1.5f))
                 {
                     yield return Basic(1f);
                 }
