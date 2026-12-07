@@ -19,6 +19,8 @@ namespace CheonMyeong
             public Sprite sprite;
             [Tooltip("원귀 · 중형 · 중간 보스 · 최종 보스 등")]
             public string tag;
+            [Tooltip("누르면 말풍선에 나오는 설명 (비우면 구분만)")]
+            [TextArea] public string description;
         }
 
         [System.Serializable]
@@ -31,6 +33,8 @@ namespace CheonMyeong
             public bool open = true;
             [Tooltip("재화 글에 쓰는 웨이브 표 (클리어 보너스)")]
             public WaveConfig waves;
+            [Tooltip("하드 모드 웨이브 표 (보상 표시용, 비우면 하드를 고를 수 없음)")]
+            public WaveConfig hardWaves;
             [Tooltip("재화 글에 쓰는 원귀 (엽전을 떨어뜨리는지)")]
             public EnemyStats[] enemies;
             [Tooltip("재화 글에 쓰는 중간 보스 (쫓아내면 엽전)")]
@@ -48,6 +52,14 @@ namespace CheonMyeong
         [SerializeField] Button changeMapButton;
         [SerializeField] Button startButton;
         [SerializeField] TMP_Text startLabel;
+
+        [Header("난이도 (이지 클리어 후 하드)")]
+        [SerializeField] Button easyButton;
+        [SerializeField] Button hardButton;
+        [Tooltip("하드 버튼 글 (잠겨 있으면 「이지 클리어 후」)")]
+        [SerializeField] TMP_Text hardLabel;
+        [SerializeField] Color difficultyOnColor = new Color(0.71f, 0.17f, 0.23f, 1f);
+        [SerializeField] Color difficultyOffColor = new Color(0.19f, 0.19f, 0.24f, 1f);
 
         [Header("스테이지 목록 창")]
         [SerializeField] GameObject stagePanel;
@@ -92,6 +104,8 @@ namespace CheonMyeong
             if (startButton != null) startButton.onClick.AddListener(OpenConfirm);
             if (changeMapButton != null) changeMapButton.onClick.AddListener(OpenStages);
             if (deployButton != null) deployButton.onClick.AddListener(StartGame);
+            if (easyButton != null) easyButton.onClick.AddListener(() => { SceneFlow.HardMode = false; Refresh(); });
+            if (hardButton != null) hardButton.onClick.AddListener(() => { if (HardUnlocked(Current)) { SceneFlow.HardMode = true; Refresh(); } });
             Hook(stageCloseButtons, stagePanel);
             Hook(confirmCloseButtons, confirmPanel);
             if (stagePanel != null) stagePanel.SetActive(false);
@@ -118,6 +132,25 @@ namespace CheonMyeong
             if (startButton != null) startButton.interactable = can;
             if (startLabel != null) startLabel.text = can ? "시작" : "준비 중";
             if (changeMapButton != null) changeMapButton.interactable = stages.Length > 0;
+
+            // 난이도: 하드는 그 스테이지를 이지로 깬 뒤에 열림
+            bool hardOk = HardUnlocked(st);
+            if (!hardOk) SceneFlow.HardMode = false;
+            SetDifficultyColor(easyButton, !SceneFlow.HardMode);
+            SetDifficultyColor(hardButton, SceneFlow.HardMode);
+            if (hardButton != null) hardButton.interactable = hardOk;
+            if (hardLabel != null) hardLabel.text = hardOk ? "하드" : "하드\n<size=65%>이지 클리어 후</size>";
+        }
+
+        bool HardUnlocked(Stage st) =>
+            st != null && st.hardWaves != null && SaveData.Current.IsMapCleared(SceneFlow.ClearKey(st.mapId, false));
+
+        WaveConfig WavesOf(Stage st) => SceneFlow.HardMode && st.hardWaves != null ? st.hardWaves : st.waves;
+
+        void SetDifficultyColor(Button b, bool on)
+        {
+            if (b == null || b.targetGraphic == null) return;
+            b.targetGraphic.color = on ? difficultyOnColor : difficultyOffColor;
         }
 
         // ───── 스테이지 목록 ─────
@@ -173,7 +206,8 @@ namespace CheonMyeong
         {
             var st = Current;
             if (st == null || !st.open || confirmPanel == null) { StartGame(); return; }
-            if (confirmStageText != null) confirmStageText.text = st.displayName;
+            if (confirmStageText != null)
+                confirmStageText.text = SceneFlow.HardMode ? $"{st.displayName} · <color=#E0475B>하드</color>" : $"{st.displayName} · 이지";
             ShowRewards(st);
 
             for (int i = 0; monsterSlots != null && i < monsterSlots.Length; i++)
@@ -188,6 +222,12 @@ namespace CheonMyeong
                 if (img != null && img.TryGetComponent<Image>(out var im)) { im.sprite = m.sprite; im.enabled = m.sprite != null; }
                 SetText(slot.transform, "Name", m.displayName);
                 SetText(slot.transform, "Tag", m.tag);
+                var mm = m;
+                InfoTip.Bind(slot, () => new InfoTip.Content
+                {
+                    title = mm.displayName,
+                    body = string.IsNullOrEmpty(mm.description) ? mm.tag : mm.tag + "\n" + mm.description
+                });
             }
 
             var c = catalog != null ? catalog.Selected : null;
@@ -201,7 +241,12 @@ namespace CheonMyeong
                     heroImage.enabled = heroImage.sprite != null;
                 }
                 if (heroNameText != null) heroNameText.text = $"{c.displayName}  <size=70%>{c.weaponCaption}</size>";
-                if (heroLevelText != null) heroLevelText.text = c.stats != null ? $"영력 Lv.{v.level} · 전투력 {v.Power(c.stats, g):N0}" : "";
+                if (heroLevelText != null)
+                {
+                    int power = c.stats != null ? v.Power(c.stats, g) : 0;
+                    heroLevelText.text = c.stats != null ? $"영력 Lv.{v.level} · 전투력 {NumFormat.Short(power)}" : "";
+                    InfoTip.Bind(heroLevelText.gameObject, () => c.stats != null ? HeroDetail.PowerTip(power) : null);
+                }
                 if (heroStatsText != null)
                     heroStatsText.text = c.stats != null
                         ? $"체력 {v.maxHealth:N0}   공격력 {v.attackPower:N0}\n초당 공격 {v.attacksPerSecond:0.##}   방어력 {v.defense:0.#}"
@@ -215,6 +260,8 @@ namespace CheonMyeong
                     var sd = cfg != null ? cfg.SlotOf(i) : null;
                     if (item != null && cfg != null) cell.Set(cfg, item);
                     else cell.SetEmpty(sd != null ? sd.slotName : "");
+                    var it = item;
+                    InfoTip.Bind(cell.gameObject, () => it != null ? Rewards.Tip(cfg, it) : null);
                 }
             }
             confirmPanel.SetActive(true);
@@ -223,15 +270,16 @@ namespace CheonMyeong
         /// <summary>클리어 보상을 아이콘 + 개수로 (최초 클리어 전이면 최초 보상)</summary>
         void ShowRewards(Stage st)
         {
-            var items = new List<(Sprite icon, int count)>();
-            bool first = !SaveData.Current.firstClearRewards.Contains(st.mapId);
-            var r = st.waves != null ? (first ? st.waves.firstClearReward : st.waves.repeatClearReward) : null;
+            var items = new List<(Sprite icon, int count, RewardKind kind)>();
+            bool first = !SaveData.Current.firstClearRewards.Contains(SceneFlow.ClearKey(st.mapId, SceneFlow.HardMode));
+            var wv = WavesOf(st);
+            var r = wv != null ? (first ? wv.firstClearReward : wv.repeatClearReward) : null;
             if (r != null)
             {
-                if (r.yeopjeon > 0) items.Add((yeopjeonIcon, r.yeopjeon));
-                if (r.ohsaekcheon > 0) items.Add((ohsaekIcon, r.ohsaekcheon));
-                if (r.diamond > 0) items.Add((diamondIcon, r.diamond));
-                if (r.equipCount > 0) items.Add((equipIcon, r.equipCount));
+                if (r.yeopjeon > 0) items.Add((yeopjeonIcon, r.yeopjeon, RewardKind.Yeopjeon));
+                if (r.ohsaekcheon > 0) items.Add((ohsaekIcon, r.ohsaekcheon, RewardKind.Ohsaekcheon));
+                if (r.diamond > 0) items.Add((diamondIcon, r.diamond, RewardKind.Diamond));
+                if (r.equipCount > 0) items.Add((equipIcon, r.equipCount, RewardKind.Equipment));
             }
             if (rewardLabel != null) rewardLabel.text = first ? "최초 클리어 보상" : "클리어 보상";
             if (rewardTemplate == null) return;
@@ -253,6 +301,12 @@ namespace CheonMyeong
                 var icon = c.Find("Icon");
                 if (icon != null && icon.TryGetComponent<Image>(out var im)) { im.sprite = items[i].icon; im.enabled = items[i].icon != null; }
                 SetText(c, "Count", $"{items[i].count:N0}");
+                var kind = items[i].kind;
+                int amount = items[i].count;
+                var cfg = catalog != null ? catalog.equipment : null;
+                InfoTip.Bind(c.gameObject, () => kind == RewardKind.Equipment
+                    ? Rewards.Tip(kind, amount, "등급 확률: " + Rewards.GradeOdds(r.equipGradeWeights, cfg))
+                    : Rewards.Tip(kind, amount));
             }
         }
 

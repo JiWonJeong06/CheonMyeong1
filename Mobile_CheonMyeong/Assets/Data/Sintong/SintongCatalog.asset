@@ -52,7 +52,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 55a770dee2da450db48c355d41691a93, type: 2}
   - {fileID: 11400000, guid: 5615eea6b08c475b9adec8076d3ba80e, type: 2}
   - {fileID: 11400000, guid: 0bab40a715ad4ce88ad33eeb72a17a7a, type: 2}
-  attackSlots: 6
-  statSlots: 6
+  totalSlots: 8
+  choiceSeconds: 15
   fullHealRatio: 0.1
   bossControlSlow: 0.3

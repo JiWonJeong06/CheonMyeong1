@@ -33,12 +33,17 @@ namespace CheonMyeong
         Player _player;
         readonly List<Owned> _attacks = new List<Owned>();
         readonly List<Owned> _stats = new List<Owned>();
+        readonly List<Owned> _order = new List<Owned>(); // 고른 순서 (레벨업 창 아래 칸)
         readonly List<SintongChoice> _pool = new List<SintongChoice>();
         readonly float[] _statSum = new float[System.Enum.GetValues(typeof(SintongStat)).Length];
 
         public SintongCatalog Catalog => catalog;
         public IReadOnlyList<Owned> Attacks => _attacks;
         public IReadOnlyList<Owned> Stats => _stats;
+        /// <summary>고른 순서대로 모든 신통력</summary>
+        public IReadOnlyList<Owned> Picked => _order;
+        public int TotalSlots => catalog != null ? catalog.totalSlots : 0;
+        bool SlotsFull => catalog == null || _order.Count >= catalog.totalSlots;
         public Player Player => _player;
 
         void Awake()
@@ -109,10 +114,7 @@ namespace CheonMyeong
                 }
                 else
                 {
-                    bool attack = d.kind == SintongKind.Attack;
-                    int used = attack ? _attacks.Count : _stats.Count;
-                    int slots = attack ? catalog.attackSlots : catalog.statSlots;
-                    if (used < slots) _pool.Add(new SintongChoice { data = d, fromLevel = 0, toLevel = 1 });
+                    if (!SlotsFull) _pool.Add(new SintongChoice { data = d, fromLevel = 0, toLevel = 1 });
                 }
             }
             for (int i = 0; i < count && _pool.Count > 0; i++)
@@ -127,7 +129,7 @@ namespace CheonMyeong
         public void BuildGateChoices(int count, List<SintongChoice> result)
         {
             result.Clear();
-            if (catalog == null || _attacks.Count >= catalog.attackSlots) return;
+            if (SlotsFull) return;
             foreach (var d in catalog.all)
             {
                 if (result.Count >= count) break;
@@ -143,6 +145,7 @@ namespace CheonMyeong
             if (o == null)
             {
                 o = new Owned { data = c.data, level = 0 };
+                _order.Add(o);
                 if (c.data.kind == SintongKind.Attack)
                 {
                     _attacks.Add(o);
@@ -163,6 +166,6 @@ namespace CheonMyeong
         }
 
         /// <summary>개발자 키 등: 지금 칸 현황</summary>
-        public string Summary => $"공격 {_attacks.Count}/{(catalog != null ? catalog.attackSlots : 0)} · 스탯 {_stats.Count}/{(catalog != null ? catalog.statSlots : 0)}";
+        public string Summary => $"신통력 {_order.Count}/{TotalSlots}";
     }
 }

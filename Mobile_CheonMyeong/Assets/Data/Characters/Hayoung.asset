@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Hayoung
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.CharacterStats
   displayName: "\uD558\uC601"
-  maxHealth: 1500
+  maxHealth: 750
   moveSpeed: 4
   attackStyle: 0
-  attackPower: 200
+  attackPower: 100
   attacksPerSecond: 0.8
   attackRange: 2
   attackArcDegrees: 90

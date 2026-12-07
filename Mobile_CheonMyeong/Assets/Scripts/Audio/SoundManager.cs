@@ -127,6 +127,13 @@ namespace CheonMyeong
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
+        void Start()
+        {
+            // 처음 켠 씬(타이틀)에서 sceneLoaded를 놓쳤어도 배경음이 나오게
+            if (_music != null && _musicSwitch == null)
+                PlaySceneMusicInternal(SceneManager.GetActiveScene().name); // 같은 곡이 이미 나오고 있으면 그대로 둠
+        }
+
         void OnDestroy()
         {
             if (Instance == this)
@@ -139,11 +146,13 @@ namespace CheonMyeong
         AudioSource NewSource(string n, bool loop)
         {
             var go = new GameObject(n);
+            go.SetActive(false); // 소리 칸을 붙이는 순간 빈 칸이 저절로 재생되지 않게 (playOnAwake 기본값이 켜짐)
             go.transform.SetParent(transform, false);
             var s = go.AddComponent<AudioSource>();
             s.playOnAwake = false;
             s.loop = loop;
             s.spatialBlend = 0f;
+            go.SetActive(true);
             return s;
         }
 
@@ -178,10 +187,30 @@ namespace CheonMyeong
 
         void PlaySceneMusicInternal(string sceneName)
         {
-            AudioClip clip = null;
-            foreach (var m in sceneMusic)
-                if (m != null && m.scene == sceneName) { clip = m.music; break; }
+            AudioClip clip = FindSceneMusic(sceneName);
+            // 에디터에서 저장 안 한 씬으로 Play하면 씬 이름이 다르게 올 수 있어, 씬 안의 대표 스크립트로 한 번 더 찾는다
+            if (clip == null) clip = FindSceneMusic(GuessSceneByContent());
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log($"[Sound] 씬 '{sceneName}' 배경음 = {(clip != null ? clip.name : "없음")}");
+#endif
             SwitchMusic(clip);
+        }
+
+        AudioClip FindSceneMusic(string sceneName)
+        {
+            if (string.IsNullOrEmpty(sceneName)) return null;
+            foreach (var m in sceneMusic)
+                if (m != null && m.scene == sceneName) return m.music;
+            return null;
+        }
+
+        static string GuessSceneByContent()
+        {
+            if (FindAnyObjectByType<TitleScreen>() != null) return SceneFlow.Title;
+            if (FindAnyObjectByType<LoadingScreen>() != null) return SceneFlow.Loading;
+            if (FindAnyObjectByType<GameManager>() != null) return SceneFlow.Game;
+            if (FindAnyObjectByType<LobbyHome>() != null) return SceneFlow.Lobby;
+            return null;
         }
 
         void SwitchMusic(AudioClip clip)
@@ -202,6 +231,19 @@ namespace CheonMyeong
             _music.Stop();
             _music.clip = clip;
             if (clip == null) yield break;
+            // 곡 데이터를 다 불러온 뒤에 튼다 (첫 화면에서 불러오기 전에 틀면 소리가 안 남)
+            if (clip.loadState != AudioDataLoadState.Loaded)
+            {
+                clip.LoadAudioData();
+                float wait = 0f;
+                while (clip.loadState == AudioDataLoadState.Loading || clip.loadState == AudioDataLoadState.Unloaded)
+                {
+                    wait += Time.unscaledDeltaTime;
+                    if (wait > 5f) break;
+                    yield return null;
+                }
+                if (_music.clip != clip) yield break; // 그 사이 다른 곡으로 바뀜
+            }
             _music.Play();
             while (_musicFade < 1f)
             {

@@ -21,6 +21,8 @@ namespace CheonMyeong
         [SerializeField] protected SpriteRenderer spriteRenderer;
         [Tooltip("원본 그림이 왼쪽을 보고 있으면 켠다")]
         [SerializeField] protected bool artFacesLeft = true;
+        [Tooltip("몸 닿기 피해가 나는 여유 거리 (두 몸이 닿는 거리 + 이 값). 2026-12-05 잘 못 때려서 0.05 → 0.35, 너무 잘 맞아서 0.2 (공격 자리 첫 줄보다 0.2 넓음)")]
+        [SerializeField, Min(0f)] float contactReach = 0.2f;
 
         static readonly int DieHash = Animator.StringToHash("Die");
 
@@ -131,7 +133,7 @@ namespace CheonMyeong
             TickAlive(p, to);
 
             _contactTimer -= Time.deltaTime;
-            float touch = Radius + p.Radius + 0.05f;
+            float touch = Radius + p.Radius + contactReach;
             if (CanContact && _contactTimer <= 0f && to.sqrMagnitude <= touch * touch)
             {
                 p.TakeDamage(stats.contactDamage * damageMultiplier);

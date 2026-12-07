@@ -72,10 +72,43 @@ namespace CheonMyeong
             return v + step * item.mainUps;
         }
 
-        public static float SubValue(EquipmentConfig cfg, EquipSubLine line)
+        public static float SubValue(EquipmentConfig cfg, EquipItem item, EquipSubLine line)
         {
             var d = cfg.SubOf(line.stat);
-            return d == null ? 0f : d.value + d.step * line.ups;
+            if (d == null) return 0f;
+            int g = Mathf.Clamp(item.grade, 0, 4);
+            float v = d.values != null && g < d.values.Length ? d.values[g] : 0f;
+            float step = d.steps != null && g < d.steps.Length ? d.steps[g] : 0f;
+            return v + step * line.ups;
+        }
+
+        /// <summary>강화로 주 스탯에 오른 양 (0이면 안 오름)</summary>
+        public static float MainGain(EquipmentConfig cfg, EquipItem item)
+        {
+            var s = cfg.SlotOf(item.slot);
+            if (s == null || item.mainUps <= 0) return 0f;
+            int g = Mathf.Clamp(item.grade, 0, 4);
+            return (s.mainSteps != null && g < s.mainSteps.Length ? s.mainSteps[g] : 0f) * item.mainUps;
+        }
+
+        /// <summary>강화로 이 부 스탯 줄에 오른 양 (0이면 안 오름)</summary>
+        public static float SubGain(EquipmentConfig cfg, EquipItem item, EquipSubLine line)
+        {
+            var d = cfg.SubOf(line.stat);
+            if (d == null || line.ups <= 0) return 0f;
+            int g = Mathf.Clamp(item.grade, 0, 4);
+            return (d.steps != null && g < d.steps.Length ? d.steps[g] : 0f) * line.ups;
+        }
+
+        /// <summary>장비 점수 = 주 스탯 + 부 스탯 각각 (값 × 스탯별 가중치) 합 ÷ 10, 정수 반올림. 영웅 전투력과는 따로 (장비끼리 비교용, 2026-12-05)</summary>
+        public static int Score(EquipmentConfig cfg, EquipItem item)
+        {
+            if (cfg == null || item == null) return 0;
+            float p = MainValue(cfg, item) * cfg.PowerWeight(MainStat(cfg, item));
+            if (item.subs != null)
+                foreach (var l in item.subs)
+                    p += SubValue(cfg, item, l) * cfg.PowerWeight(l.stat);
+            return Mathf.RoundToInt(p / 10f);
         }
 
         public static EquipStat MainStat(EquipmentConfig cfg, EquipItem item)
@@ -93,7 +126,7 @@ namespace CheonMyeong
             {
                 if (it == null || it.owner != characterId) continue;
                 t.Add(MainStat(cfg, it), MainValue(cfg, it));
-                foreach (var l in it.subs) t.Add(l.stat, SubValue(cfg, l));
+                foreach (var l in it.subs) t.Add(l.stat, SubValue(cfg, it, l));
             }
             return t;
         }
@@ -178,6 +211,31 @@ namespace CheonMyeong
             if (item == null) return;
             item.locked = !item.locked;
             Save.Save();
+        }
+
+        /// <summary>
+        /// 부 스탯 줄이 등급 줄 수보다 많은 장비를 맞춘다 (2026-12-05: 초월 5줄 → 4줄, 이미 가진 것도).
+        /// 넘치는 줄은 뒤에서부터 지우고, 그 줄에 쌓인 강화는 남은 줄에 무작위로 옮겨 강화 수를 지킨다. 바뀌면 저장.
+        /// </summary>
+        public static void FixSubCounts(EquipmentConfig cfg)
+        {
+            if (cfg == null || Save == null || Save.equipment == null) return;
+            bool changed = false;
+            foreach (var it in Save.equipment)
+            {
+                if (it == null || it.subs == null) continue;
+                var g = cfg.GradeOf(it.grade);
+                int max = g != null ? g.subCount : it.subs.Count;
+                while (it.subs.Count > max)
+                {
+                    var last = it.subs[it.subs.Count - 1];
+                    it.subs.RemoveAt(it.subs.Count - 1);
+                    for (int k = 0; k < last.ups && it.subs.Count > 0; k++)
+                        it.subs[UnityEngine.Random.Range(0, it.subs.Count)].ups++;
+                    changed = true;
+                }
+            }
+            if (changed) Save.Save();
         }
 
         /// <summary>

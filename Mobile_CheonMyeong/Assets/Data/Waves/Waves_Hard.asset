@@ -1,0 +1,221 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc0f0ba63054fbf8f171968700ccbd0, type: 3}
+  m_Name: Waves_Hard
+  m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.WaveConfig
+  preparationSeconds: 0
+  intermissionSeconds: 5
+  waveDurationSeconds: 75
+  spawnEndsBeforeWaveEnd: 30
+  healthGrowthPerWave: 0.1
+  damageGrowthPerWave: 0.07
+  endOfWaveHealRatio: 0.1
+  maxAliveEnemies: 300
+  spawnScreenMargin: 1
+  midBossSeconds: 120
+  finalBattleEnemyCount: 60
+  finalBattleSpawns:
+  - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+    weight: 60
+  - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+    weight: 30
+  - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+    weight: 20
+  firstClearReward:
+    yeopjeon: 2000
+    ohsaekcheon: 10
+    diamond: 200
+    equipCount: 8
+    equipGradeWeights:
+    - 60
+    - 30
+    - 10
+    - 0
+    - 0
+  repeatClearReward:
+    yeopjeon: 400
+    ohsaekcheon: 2
+    diamond: 0
+    equipCount: 2
+    equipGradeWeights:
+    - 75
+    - 25
+    - 0
+    - 0
+    - 0
+  waves:
+  - label: "1\uC6E8\uC774\uBE0C"
+    midBoss: 0
+    enemyCount: 190
+    spawns:
+    - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+      weight: 60
+    - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+      weight: 30
+    - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+      weight: 10
+    - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
+      weight: 4
+    - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
+      weight: 4
+    - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
+      weight: 3
+  - label: "2\uC6E8\uC774\uBE0C"
+    midBoss: 0
+    enemyCount: 264
+    spawns:
+    - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+      weight: 60
+    - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+      weight: 30
+    - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+      weight: 10
+    - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
+      weight: 4
+    - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
+      weight: 4
+    - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
+      weight: 3
+  - label: "3\uC6E8\uC774\uBE0C"
+    midBoss: 0
+    enemyCount: 340
+    spawns:
+    - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+      weight: 60
+    - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+      weight: 30
+    - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+      weight: 20
+    - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
+      weight: 4
+    - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
+      weight: 4
+    - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
+      weight: 3
+  - label: "4\uC6E8\uC774\uBE0C"
+    midBoss: 0
+    enemyCount: 414
+    spawns:
+    - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+      weight: 60
+    - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+      weight: 30
+    - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+      weight: 20
+    - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
+      weight: 4
+    - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
+      weight: 4
+    - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
+      weight: 3
+  - label: "5\uC6E8\uC774\uBE0C"
+    midBoss: 1
+    enemyCount: 200
+    spawns:
+    - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+      weight: 60
+    - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+      weight: 30
+    - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+      weight: 20
+    - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
+      weight: 4
+    - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
+      weight: 4
+    - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
+      weight: 3
+  - label: "6\uC6E8\uC774\uBE0C"
+    midBoss: 0
+    enemyCount: 526
+    spawns:
+    - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+      weight: 1100
+    - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+      weight: 600
+    - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+      weight: 200
+    - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
+      weight: 80
+    - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
+      weight: 65
+    - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
+      weight: 65
+  - label: "7\uC6E8\uC774\uBE0C"
+    midBoss: 0
+    enemyCount: 616
+    spawns:
+    - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+      weight: 1100
+    - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+      weight: 600
+    - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+      weight: 200
+    - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
+      weight: 80
+    - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
+      weight: 65
+    - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
+      weight: 65
+  - label: "8\uC6E8\uC774\uBE0C"
+    midBoss: 0
+    enemyCount: 714
+    spawns:
+    - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+      weight: 1000
+    - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+      weight: 600
+    - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+      weight: 200
+    - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
+      weight: 240
+    - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
+      weight: 180
+    - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
+      weight: 180
+  - label: "9\uC6E8\uC774\uBE0C"
+    midBoss: 0
+    enemyCount: 810
+    spawns:
+    - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+      weight: 1000
+    - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+      weight: 600
+    - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+      weight: 200
+    - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
+      weight: 240
+    - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
+      weight: 180
+    - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
+      weight: 180
+  - label: "10\uC6E8\uC774\uBE0C"
+    midBoss: 0
+    enemyCount: 940
+    spawns:
+    - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+      weight: 1000
+    - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+      weight: 600
+    - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+      weight: 200
+    - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
+      weight: 240
+    - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
+      weight: 180
+    - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
+      weight: 180
+  healthMultiplier: 1.25
+  damageMultiplier: 1.25
+  expMultiplier: 2.5
+  coinMultiplier: 2
+  midBossCount: 2
+  finalKidCount: 2

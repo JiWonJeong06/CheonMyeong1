@@ -72,7 +72,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 160
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -139,8 +139,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 20
-        height: 20
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -149,7 +149,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a1b9f6ee76e4dce9d819fdde5d4cd22
+      spriteID: d1ad5cdb20157cd43be2dce24f52ddec
       internalID: -3685975465003310933
       vertices: []
       indices: 
@@ -159,10 +159,10 @@ TextureImporter:
       name: Equip-Sheet_Robe
       rect:
         serializedVersion: 2
-        x: 22
+        x: 32
         y: 0
-        width: 20
-        height: 20
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,7 +171,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b66b017d2034468bd0b6ce9282ebc23
+      spriteID: 2b154194f00b7094e9f0d0d053bba777
       internalID: 8361727044497080102
       vertices: []
       indices: 
@@ -181,10 +181,10 @@ TextureImporter:
       name: Equip-Sheet_Charm
       rect:
         serializedVersion: 2
-        x: 44
+        x: 64
         y: 0
-        width: 20
-        height: 20
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,7 +193,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f9d22ce42f14c95bfdbd1deec430f1f
+      spriteID: aaa06bf106825fa4c871916276263c3a
       internalID: 4802907388873361815
       vertices: []
       indices: 
@@ -203,10 +203,10 @@ TextureImporter:
       name: Equip-Sheet_Shoes
       rect:
         serializedVersion: 2
-        x: 66
+        x: 96
         y: 0
-        width: 20
-        height: 20
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,7 +215,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 99394f11f0c445349b55ac23a5051f5c
+      spriteID: 98c2b8e15c143c549b3d6b6f24499fb4
       internalID: 6584973242871374539
       vertices: []
       indices: 
@@ -225,10 +225,10 @@ TextureImporter:
       name: Equip-Sheet_Norigae
       rect:
         serializedVersion: 2
-        x: 88
+        x: 128
         y: 0
-        width: 20
-        height: 20
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -237,7 +237,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f83fa951c2d845d79893224e61f8e857
+      spriteID: b19012e6396ea664ba85289d16ce4a87
       internalID: 8002456271671693241
       vertices: []
       indices: 
@@ -247,10 +247,10 @@ TextureImporter:
       name: Equip-Sheet_Diamond
       rect:
         serializedVersion: 2
-        x: 110
+        x: 160
         y: 0
-        width: 20
-        height: 20
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -259,7 +259,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 72e2701b1bf6434c8a063d42ca10771e
+      spriteID: a4228679737dcfd40a5335a54b7e38db
       internalID: -5483208972865085767
       vertices: []
       indices: 
@@ -269,10 +269,10 @@ TextureImporter:
       name: Equip-Sheet_Ohsaek
       rect:
         serializedVersion: 2
-        x: 132
+        x: 192
         y: 0
-        width: 20
-        height: 20
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,7 +281,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fe9352551d494030ac0862ed0444cdd8
+      spriteID: d318c3fbbaef7d847ad0d23d0132058b
       internalID: -3791136391278015551
       vertices: []
       indices: 
@@ -291,10 +291,10 @@ TextureImporter:
       name: Equip-Sheet_Bundle
       rect:
         serializedVersion: 2
-        x: 154
+        x: 224
         y: 0
-        width: 20
-        height: 20
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,7 +303,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a75fb172b16444628489259e9d6d1c49
+      spriteID: 5abbd9741bef3604babd24fcf96122c1
       internalID: -8966703542785546537
       vertices: []
       indices: 
@@ -321,7 +321,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Equip-Sheet_Head: -3685975465003310933
       Equip-Sheet_Robe: 8361727044497080102

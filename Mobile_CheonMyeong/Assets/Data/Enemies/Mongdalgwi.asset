@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Mongdalgwi
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.EnemyStats
   displayName: "\uBABD\uB2EC\uADC0"
-  maxHealth: 180
+  maxHealth: 90
   moveSpeed: 2
-  contactDamage: 50
+  contactDamage: 25
   contactDamageInterval: 1
   deathDuration: 0.8333333
   expReward: 1

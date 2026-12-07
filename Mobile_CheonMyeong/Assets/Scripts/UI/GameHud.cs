@@ -55,6 +55,8 @@ namespace CheonMyeong
         [SerializeField] TMP_Text healthText;
         [SerializeField] TMP_Text levelText;
         [SerializeField] TMP_Text grudgeText;
+        [Tooltip("경험치 바 위 숫자: 모은 영혼 / 레벨업에 필요한 영혼")]
+        [SerializeField] TMP_Text expText;
         [SerializeField] TMP_Text coinText;
         [Tooltip("고른 캐릭터 초상화")]
         [SerializeField] Image portraitImage;
@@ -107,7 +109,16 @@ namespace CheonMyeong
                 timeText.text = $"{t / 60}:{t % 60:00}";
             }
             if (levelText != null) levelText.text = $"Lv.{gm.Level}";
-            if (grudgeText != null) grudgeText.text = $"원한 {gm.Grudge} · {gm.GrudgeStageName}";
+            if (grudgeText != null)
+            {
+                // 지금 원한 / 다음 단계 기준 (폭주면 기준 없음)
+                int[] th = gm.GrudgeThresholds;
+                int st = gm.GrudgeStage;
+                grudgeText.text = th != null && st < th.Length
+                    ? $"원한 {gm.Grudge:N0} / {th[st]:N0} · {gm.GrudgeStageName}"
+                    : $"원한 {gm.Grudge:N0} · {gm.GrudgeStageName}";
+            }
+            if (expText != null) expText.text = $"{gm.Exp:N0} / {gm.ExpToNext:N0}";
             if (coinText != null) coinText.text = $"{gm.RunCoins}";
 
             var p = Player.Instance;

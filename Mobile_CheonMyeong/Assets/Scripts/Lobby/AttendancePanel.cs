@@ -28,7 +28,7 @@ namespace CheonMyeong
         [SerializeField] Color doneColor = new Color(0.11f, 0.11f, 0.14f, 1f);
         [SerializeField] Color todayColor = new Color(0.71f, 0.17f, 0.23f, 1f);
         [SerializeField] Color normalColor = new Color(0.19f, 0.19f, 0.24f, 1f);
-        [Tooltip("7일째마다 (다이아 칸) 테두리 느낌으로 쓰는 색")]
+        [Tooltip("7일째마다 (영옥 칸) 테두리 느낌으로 쓰는 색")]
         [SerializeField] Color weekColor = new Color(0.3f, 0.26f, 0.16f, 1f);
 
         readonly List<Image> _cells = new List<Image>();

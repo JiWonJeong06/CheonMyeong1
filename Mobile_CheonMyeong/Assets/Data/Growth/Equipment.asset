@@ -18,49 +18,49 @@ MonoBehaviour:
     icon: {fileID: -3685975465003310933, guid: 8ada775e31144ed9bc79a3a7f332dcec, type: 3}
     mainStat: 0
     mainValues:
-    - 75
-    - 120
-    - 180
-    - 255
-    - 375
+    - 38
+    - 60
+    - 90
+    - 128
+    - 188
     mainSteps:
-    - 15
-    - 24
-    - 36
-    - 51
-    - 75
+    - 5
+    - 7
+    - 11
+    - 16
+    - 23
   - slotName: "\uBB34\uBCF5"
     itemName: "\uBB34\uBCF5"
     icon: {fileID: 8361727044497080102, guid: 8ada775e31144ed9bc79a3a7f332dcec, type: 3}
     mainStat: 2
     mainValues:
-    - 4
     - 6
     - 9
-    - 13
-    - 18
+    - 14
+    - 20
+    - 27
     mainSteps:
-    - 1
-    - 1
+    - 2
     - 2
     - 3
     - 4
+    - 6
   - slotName: "\uBD80\uC801"
     itemName: "\uBD80\uC801"
     icon: {fileID: 4802907388873361815, guid: 8ada775e31144ed9bc79a3a7f332dcec, type: 3}
     mainStat: 1
     mainValues:
-    - 10
-    - 16
-    - 24
-    - 34
-    - 50
+    - 8
+    - 12
+    - 18
+    - 26
+    - 38
     mainSteps:
     - 2
     - 3
-    - 5
-    - 7
-    - 10
+    - 4
+    - 6
+    - 8
   - slotName: "\uC2E0\uBC1C"
     itemName: "\uC9DA\uC2E0"
     icon: {fileID: 6584973242871374539, guid: 8ada775e31144ed9bc79a3a7f332dcec, type: 3}
@@ -120,60 +120,148 @@ MonoBehaviour:
     dismantleYeopjeon: 200
   - gradeName: "\uCD08\uC6D4"
     color: {r: 0.95, g: 0.25, b: 0.25, a: 1}
-    subCount: 5
+    subCount: 4
     synthRate: 0
     synthCost: 0
     dismantleYeopjeon: 500
   subStats:
   - stat: 0
-    value: 45
-    step: 9
+    values:
+    - 14
+    - 23
+    - 34
+    - 48
+    - 71
+    steps:
+    - 3
+    - 5
+    - 7
+    - 10
+    - 14
   - stat: 1
-    value: 6
-    step: 1
+    values:
+    - 2
+    - 3
+    - 5
+    - 7
+    - 10
+    steps:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 2
   - stat: 2
-    value: 3
-    step: 1
+    values:
+    - 2
+    - 3
+    - 4
+    - 6
+    - 9
+    steps:
+    - 1
+    - 1
+    - 2
+    - 2
+    - 3
   - stat: 3
-    value: 0.02
-    step: 0.004
+    values:
+    - 0.013
+    - 0.02
+    - 0.03
+    - 0.043
+    - 0.062
+    steps:
+    - 0.003
+    - 0.004
+    - 0.006
+    - 0.009
+    - 0.013
   - stat: 4
-    value: 0.015
-    step: 0.003
+    values:
+    - 0.009
+    - 0.015
+    - 0.022
+    - 0.032
+    - 0.047
+    steps:
+    - 0.002
+    - 0.003
+    - 0.005
+    - 0.006
+    - 0.009
   - stat: 5
-    value: 0.02
-    step: 0.004
+    values:
+    - 0.013
+    - 0.02
+    - 0.03
+    - 0.043
+    - 0.062
+    steps:
+    - 0.003
+    - 0.004
+    - 0.006
+    - 0.009
+    - 0.013
   - stat: 6
-    value: 0.06
-    step: 0.012
+    values:
+    - 0.037
+    - 0.06
+    - 0.09
+    - 0.128
+    - 0.188
+    steps:
+    - 0.007
+    - 0.012
+    - 0.018
+    - 0.026
+    - 0.037
   - stat: 7
-    value: 1
-    step: 0.2
+    values:
+    - 0.15
+    - 0.25
+    - 0.4
+    - 0.55
+    - 0.8
+    steps:
+    - 0.05
+    - 0.05
+    - 0.1
+    - 0.1
+    - 0.15
   statNames:
   - stat: 0
     label: "\uCCB4\uB825"
     percent: 0
+    powerWeight: 2
   - stat: 1
     label: "\uACF5\uACA9\uB825"
     percent: 0
+    powerWeight: 10
   - stat: 2
     label: "\uBC29\uC5B4\uB825"
     percent: 0
+    powerWeight: 13
   - stat: 3
     label: "\uACF5\uACA9 \uC18D\uB3C4"
     percent: 1
+    powerWeight: 2400
   - stat: 4
     label: "\uC774\uB3D9 \uC18D\uB3C4"
     percent: 1
+    powerWeight: 4000
   - stat: 5
     label: "\uCE58\uBA85\uD0C0 \uD655\uB960"
     percent: 1
+    powerWeight: 2400
   - stat: 6
     label: "\uCE58\uBA85\uD0C0 \uD53C\uD574"
     percent: 1
+    powerWeight: 800
   - stat: 7
     label: "\uCCB4\uB825 \uC7AC\uC0DD"
     percent: 0
+    powerWeight: 90
   bagSize: 200
   maxEnhance: 10
   enhanceCostPerLevel: 50

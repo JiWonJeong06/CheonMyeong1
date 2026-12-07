@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: HanJuwon
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.CharacterStats
   displayName: "\uD55C\uC8FC\uC6D0"
-  maxHealth: 1100
+  maxHealth: 550
   moveSpeed: 4
   attackStyle: 2
-  attackPower: 100
-  attacksPerSecond: 1.4
+  attackPower: 50
+  attacksPerSecond: 0.98
   attackRange: 8
   attackArcDegrees: 90
   attackNearWidth: 0.8

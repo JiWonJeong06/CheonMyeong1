@@ -13,16 +13,38 @@ namespace CheonMyeong
         [Tooltip("이 거리까지 오면 먹힌다 (유닛)")]
         [SerializeField, Min(0)] float collectDistance = 0.25f;
 
+        [Header("중형 원귀 영혼 (2026-12-05: 빨간 그림 + 빨간 빛)")]
+        [SerializeField] SpriteRenderer spriteRenderer;
+        [SerializeField] Sprite eliteSprite;
+        [SerializeField] Color eliteGlowColor = new Color(1f, 0.3f, 0.3f, 1f);
+
         bool _pulled;
         bool _forced;
+        Sprite _normalSprite;
+        Color _normalGlow;
+        DropGlow _glow;
+        bool _init;
+
+        void Init()
+        {
+            if (_init) return;
+            _init = true;
+            if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+            if (spriteRenderer != null) _normalSprite = spriteRenderer.sprite;
+            _glow = GetComponentInChildren<DropGlow>(true);
+            if (_glow != null) _normalGlow = _glow.Color;
+        }
 
         public int Exp { get; private set; }
 
         /// <summary>먹혔을 때 (경험치 더하기·풀에 돌려넣기)</summary>
         public event Action<Soul> Collected;
 
-        public void Spawn(Vector2 position, int exp)
+        public void Spawn(Vector2 position, int exp, bool elite = false)
         {
+            Init();
+            if (spriteRenderer != null) spriteRenderer.sprite = elite && eliteSprite != null ? eliteSprite : _normalSprite;
+            if (_glow != null) _glow.SetColor(elite ? eliteGlowColor : _normalGlow);
             transform.position = position;
             Exp = exp;
             _pulled = false;

@@ -11,14 +11,14 @@ namespace CheonMyeong
     {
         public string displayName = "억쇠";
         [Tooltip("체력 1칸 (PC 2,000의 절반 ×10 = 10,000 → 2026-12-05 ×2 = 20,000, 3칸 = 60,000)")]
-        public float healthPerBar = 20000f;
+        public float healthPerBar = 10000f;
         public int bars = 3;
         [Tooltip("원한 단계별 체력 배율")]
         public float[] healthByStage = { 1f, 1.5f, 2f, 4f };
         public float moveSpeed = 2.5f;
 
         [Header("기본 공격 · 방망이")]
-        public float[] basicDamage = { 225f, 300f, 375f, 525f }; // 2026-12-05 ×1.5
+        public float[] basicDamage = { 112.5f, 150f, 187.5f, 262.5f }; // 2026-12-05 ×1.5, 숫자 ×0.5
         public float[] basicCooldown = { 2f, 1.8f, 1.6f, 1.2f };
         public float basicRange = 6f;  // 2026-12-05 범위 키움 (사용자) 2 → 6
         public float basicArcDegrees = 150f;  // 2026-12-05 범위 키움 (사용자) 120 → 150
@@ -41,7 +41,7 @@ namespace CheonMyeong
         [Header("배지기")]
         public float[] grabRotations = { 0.5f, 2f, 3f, 6f };
         public float[] grabSuppressSeconds = { 3f, 3f, 4f, 5f };
-        public float[] grabSlamDamage = { 300f, 375f, 675f, 1350f }; // 2026-12-05 ×1.5
+        public float[] grabSlamDamage = { 150f, 187.5f, 337.5f, 675f }; // 2026-12-05 ×1.5, 숫자 ×0.5
         public float grabRange = 5f;  // 2026-12-05 범위 키움 (사용자) 2 → 5
         public float grabThrowMultiplier = 2f;
         public float grabSecondsPerTurn = 0.6f;
@@ -71,7 +71,7 @@ namespace CheonMyeong
 
         [Header("땅 꺼짐")]
         public float[] quakeWarnSeconds = { 1.5f, 1.4f, 1.3f, 1f };
-        public float[] quakeDamage = { 450f, 525f, 675f, 900f }; // 2026-12-05 ×1.5
+        public float[] quakeDamage = { 225f, 262.5f, 337.5f, 450f }; // 2026-12-05 ×1.5, 숫자 ×0.5
         public int[] quakeRepeats = { 1, 1, 2, 3 };
         public float[] quakeCooldown = { 20f, 17f, 14f, 10f };
         public float quakeFirstCooldown = 25f;
@@ -91,7 +91,7 @@ namespace CheonMyeong
         public float leapHeight = 4f;
         [Tooltip("착지 피해 반지름")]
         public float leapRadius = 4f;
-        public float[] leapDamage = { 450f, 525f, 675f, 900f };
+        public float[] leapDamage = { 225f, 262.5f, 337.5f, 450f };
         public float leapKnockback = 3f;
         public float leapShake = 0.35f;
         public float leapRecovery = 0.6f;

@@ -26,21 +26,29 @@ namespace CheonMyeong
         [Tooltip("레벨업 때 보여 줄 신통력 카드 수 (목록은 Player의 PlayerSintong)")]
         [SerializeField, Min(1)] int optionsPerLevelUp = 3;
 
+        [Header("소리")]
+        [Tooltip("원귀(일반 · 중형)가 쓰러질 때 퇴마 소리 (2026-12-05 사용자 요청으로 끔)")]
+        [SerializeField] bool enemyDeathSound = false;
+
         [Header("보스")]
         [SerializeField] EorinEoksoeBoss midBossPrefab;
         [SerializeField] EoksoeBoss finalBossPrefab;
+        [Tooltip("하드 모드 웨이브 표 (로비에서 하드를 고르면 waveConfig 대신 씀)")]
+        [SerializeField] WaveConfig hardWaveConfig;
         [Tooltip("보스가 플레이어에게서 얼마나 떨어진 곳에 나오는지 (유닛)")]
         [SerializeField, Min(1)] float bossSpawnDistance = 5f;
         [Tooltip("원귀 부르기에 섞이는 중형 원귀 (아귀·역귀)")]
         [SerializeField] Enemy[] summonElitePrefabs;
         [Tooltip("맵 이름 (클리어 기록·스토리 열람에 쓴다)")]
         [SerializeField] string mapId = "dalbam";
+        /// <summary>클리어 기록 이름 (하드는 「dalbam:hard」)</summary>
+        string ClearKey => SceneFlow.ClearKey(mapId, HardMode);
 
-        [Header("필요 영혼 = (기본 + 1차 × 레벨 + 2차 × 레벨²) × 배율  (기획서 10장)")]
+        [Header("필요 영혼 = (기본 + 1차 × 레벨 + 2차 × 레벨²) × 배율  (기획서 10장). 2026-12-05 배율 0.2025: 10웨이브까지 다 잡으면(영혼 약 3,256) 50레벨")]
         [SerializeField] float expBase = 20f;
         [SerializeField] float expLinear = 11f;
         [SerializeField] float expQuadratic = 0.04f;
-        [SerializeField] float expScale = 5f / 12f;
+        [SerializeField] float expScale = 0.2025f;
 
         [Header("연결")]
         [SerializeField] Camera gameCamera;
@@ -84,7 +92,8 @@ namespace CheonMyeong
         int _spawnedThisWave;
         float _spawnClock;
         int _pendingLevelUps;
-        Boss _boss;
+        /// <summary>지금 싸우는 보스들 (하드: 어린 억쇠 2마리, 최종전 억쇠 + 어린 억쇠 2마리)</summary>
+        readonly List<Boss> _bosses = new List<Boss>();
         float _coinSlowCap = 0.5f;
         bool _finalNext;
         bool _paused;
@@ -107,7 +116,48 @@ namespace CheonMyeong
         public event System.Action SoulCollected;
         /// <summary>이번 판에 주운 엽전</summary>
         public int RunCoins { get; private set; }
-        public Boss CurrentBoss => _boss != null && !_boss.IsDefeated ? _boss : null;
+        /// <summary>HUD 보스 바에 보일 보스: 억쇠 먼저, 없으면 남은 어린 억쇠</summary>
+        public Boss CurrentBoss
+        {
+            get
+            {
+                Boss kid = null;
+                foreach (var b in _bosses)
+                {
+                    if (b == null || b.IsDefeated) continue;
+                    if (b is EoksoeBoss) return b;
+                    if (kid == null) kid = b;
+                }
+                return kid;
+            }
+        }
+
+        /// <summary>이번 판 난이도가 하드인지</summary>
+        public bool HardMode { get; private set; }
+
+        bool AllBossesDown()
+        {
+            foreach (var b in _bosses)
+                if (b != null && !b.IsDefeated) return false;
+            return true;
+        }
+
+        void VanishBosses()
+        {
+            foreach (var b in _bosses)
+                if (b != null && !b.IsDefeated) b.Vanish();
+            _bosses.Clear();
+        }
+
+        /// <summary>보스 자리 둘레로 n마리를 벌려 놓는다 (1마리면 가운데)</summary>
+        Vector2 BossSpot(int i, int n)
+        {
+            Vector2 c = BossSpawnPosition();
+            if (n <= 1) return c;
+            float ang = Mathf.PI * 2f * i / n;
+            Vector2 p = c + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * 2.5f;
+            return IsBlocked(p) ? c : p;
+        }
         public bool IsFinalBattle => _phase == Phase.FinalBattle || (_phase == Phase.LevelUp && _phaseBeforeLevelUp == Phase.FinalBattle);
 
         /// <summary>원한 단계 0 맑음 · 1 짙음 · 2 한 · 3 폭주</summary>
@@ -139,6 +189,10 @@ namespace CheonMyeong
         void Awake()
         {
             Instance = this;
+            // 난이도: 하드면 하드 웨이브 표를 쓴다 (원귀 수 · 배수 · 보스 수가 모두 그 표에)
+            HardMode = SceneFlow.HardMode && hardWaveConfig != null;
+            if (HardMode) waveConfig = hardWaveConfig;
+            Player.IncomingDamageScale = waveConfig != null ? waveConfig.damageMultiplier : 1f;
         }
 
         /// <summary>로딩 화면이 덮고 있는 동안 (게임 멈춤, 준비만)</summary>
@@ -172,6 +226,8 @@ namespace CheonMyeong
             _phase = Phase.LevelUp;
             Time.timeScale = 0f;
             levelUpPanel.Show(Level, _choiceBuffer, "고른 신통력을 1단계로 들고 시작합니다", "관문 · 신통력을 고르세요");
+            levelUpPanel.SetOwned(p.Sintong.Picked, p.Sintong.TotalSlots);
+            levelUpPanel.StartTimer(p.Sintong.Catalog != null ? p.Sintong.Catalog.choiceSeconds : 0f);
             SoundManager.SetMuffled("levelup", true);
             Sound.Play(Sfx.BellRise);
             Sound.Repeat(Sfx.PaperFlip, _choiceBuffer.Count, 0.12f);
@@ -241,7 +297,7 @@ namespace CheonMyeong
                     break;
                 case Phase.Wave:
                     _phaseTimer -= PhaseDelta;
-                    UpdateSpawning();
+                    UpdateSpawning(waveConfig.waves[_waveIndex].enemyCount, waveConfig.waves[_waveIndex].spawns, waveConfig.waveDurationSeconds);
                     if (_phaseTimer <= 0f)
                         EndWave();
                     break;
@@ -260,14 +316,18 @@ namespace CheonMyeong
                     break;
                 case Phase.MidBoss:
                     _phaseTimer -= PhaseDelta;
-                    if (_phaseTimer <= 0f)
+                    UpdateSpawning(waveConfig.waves[_waveIndex].enemyCount, waveConfig.waves[_waveIndex].spawns, waveConfig.MidBossSeconds);
+                    if (_bosses.Count > 0 && AllBossesDown())
+                        EndMidBoss(true); // 레벨업 창 중에 쓰러진 경우
+                    else if (_phaseTimer <= 0f)
                         EndMidBoss(false);
                     break;
                 case Phase.FinalBattle:
                     _phaseTimer -= PhaseDelta;
+                    UpdateSpawning(waveConfig.finalBattleEnemyCount, waveConfig.finalBattleSpawns, waveConfig.finalBattleSeconds);
                     if (_phaseTimer <= 0f)
                     {
-                        if (_boss != null) _boss.Vanish();
+                        VanishBosses();
                         ShowResult(false);
                     }
                     break;
@@ -329,18 +389,18 @@ namespace CheonMyeong
             Sound.Repeat(Sfx.Drum, 3, 0.25f); // 웨이브 시작 3타
         }
 
-        void UpdateSpawning()
+        /// <summary>count마리를 (duration - 소환 멈춤 시간) 동안 고르게 나눠 소환. 웨이브 · 중간 보스 · 최종전 공통</summary>
+        void UpdateSpawning(int count, WaveConfig.SpawnEntry[] spawns, float duration)
         {
-            var wave = waveConfig.waves[_waveIndex];
-            if (_spawnedThisWave >= wave.enemyCount)
+            if (_spawnedThisWave >= count)
                 return;
 
-            float spawnWindow = Mathf.Max(1f, waveConfig.waveDurationSeconds - waveConfig.spawnEndsBeforeWaveEnd);
+            float spawnWindow = Mathf.Max(1f, duration - waveConfig.spawnEndsBeforeWaveEnd);
             _spawnClock += PhaseDelta;
-            int shouldHave = Mathf.Min(wave.enemyCount, Mathf.CeilToInt(wave.enemyCount * Mathf.Clamp01(_spawnClock / spawnWindow)));
+            int shouldHave = Mathf.Min(count, Mathf.CeilToInt(count * Mathf.Clamp01(_spawnClock / spawnWindow)));
             while (_spawnedThisWave < shouldHave && Enemy.Active.Count < waveConfig.maxAliveEnemies)
             {
-                Enemy prefab = PickEnemy(wave);
+                Enemy prefab = PickEnemy(spawns);
                 if (prefab == null)
                     break;
                 SpawnEnemy(prefab, SpawnPosition());
@@ -348,17 +408,17 @@ namespace CheonMyeong
             }
         }
 
-        Enemy PickEnemy(WaveConfig.Wave wave)
+        Enemy PickEnemy(WaveConfig.SpawnEntry[] spawns)
         {
-            if (wave.spawns == null || wave.spawns.Length == 0)
+            if (spawns == null || spawns.Length == 0)
                 return null;
             float total = 0f;
-            foreach (var s in wave.spawns)
+            foreach (var s in spawns)
                 if (s.prefab != null && !AtMaxAlive(s.prefab)) total += s.weight;
             if (total <= 0f)
                 return null;
             float r = Random.value * total;
-            foreach (var s in wave.spawns)
+            foreach (var s in spawns)
             {
                 if (s.prefab == null || AtMaxAlive(s.prefab)) continue;
                 r -= s.weight;
@@ -395,7 +455,7 @@ namespace CheonMyeong
 
             float growth = Mathf.Max(0, _waveIndex);
             e.Spawn(position,
-                1f + waveConfig.healthGrowthPerWave * growth,
+                (1f + waveConfig.healthGrowthPerWave * growth) * waveConfig.healthMultiplier,
                 1f + waveConfig.damageGrowthPerWave * growth);
             return e;
         }
@@ -445,9 +505,9 @@ namespace CheonMyeong
         {
             Kills++;
             EnemyKilled?.Invoke(e);
-            Sound.Play(Sfx.Exorcise, e.TargetPriority > 0 ? 0.85f : 1f);
+            if (enemyDeathSound) Sound.Play(Sfx.Exorcise, e.TargetPriority > 0 ? 0.85f : 1f);
             if (e.Stats.expReward > 0)
-                SpawnSoul(e.transform.position, e.Stats.expReward);
+                SpawnSoul(e.transform.position, e.Stats.expReward, e.TargetPriority > 0); // 중형 = 빨간 영혼
             if (e.Stats.goldReward > 0 && Random.value < e.Stats.goldDropChance)
                 for (int i = 0; i < e.Stats.goldReward; i++)
                     SpawnCoin(e.transform.position, (Vector2)e.transform.position + Random.insideUnitCircle * 0.3f, 0f, 1,
@@ -490,8 +550,8 @@ namespace CheonMyeong
             Destroy(d.gameObject);
         }
 
-        /// <summary>주운 장비를 가방에 넣는다 (판이 끝날 때 한 번). 결과 창에 보일 글을 돌려준다.</summary>
-        string CommitEquipment()
+        /// <summary>주운 장비를 가방에 넣는다 (판이 끝날 때 한 번). 결과 창에 보일 안내 글(가방 가득 참)을 돌려준다.</summary>
+        string CommitEquipment(List<EquipItem> got = null)
         {
             if (_equipCommitted) return null;
             _equipCommitted = true;
@@ -502,13 +562,11 @@ namespace CheonMyeong
             foreach (var e in _runEquip)
             {
                 var item = EquipmentRules.Create(cfg, e.x, e.y);
-                if (EquipmentRules.Add(cfg, item, false)) names.Add(cfg.ItemName(item));
+                if (EquipmentRules.Add(cfg, item, false)) { names.Add(cfg.ItemName(item)); got?.Add(item); }
                 else full = true;
             }
             if (_runEquip.Count > 0) SaveData.Current.Save();
-            string text = names.Count > 0 ? "장비: " + string.Join(", ", names) : "";
-            if (full) text += (text.Length > 0 ? " · " : "") + "장비 가방이 가득 찼습니다. 분해하세요.";
-            return text;
+            return full ? "장비 가방이 가득 찼습니다. 분해하세요." : "";
         }
 
         void ReturnEnemy(Enemy e)
@@ -589,35 +647,51 @@ namespace CheonMyeong
 
         void StartMidBoss()
         {
-            SetPhase(Phase.MidBoss, waveConfig.waveDurationSeconds);
+            SetPhase(Phase.MidBoss, waveConfig.MidBossSeconds);
+            _spawnedThisWave = 0;
+            _spawnClock = 0f;
             SoundManager.PlayBossMusic();
             if (midBossPrefab == null) return;
-            var boss = Instantiate(midBossPrefab, BossSpawnPosition(), Quaternion.identity);
-            boss.Defeated += _ => EndMidBoss(true);
-            _boss = boss;
+            _bosses.Clear();
+            int n = Mathf.Max(1, waveConfig.midBossCount);
+            for (int i = 0; i < n; i++)
+            {
+                var boss = Instantiate(midBossPrefab, BossSpot(i, n), Quaternion.identity);
+                boss.ScaleHealth(waveConfig.healthMultiplier);
+                boss.Defeated += OnKidDefeated;
+                _bosses.Add(boss);
+            }
+        }
+
+        /// <summary>어린 억쇠 하나를 쫓아냄: 영혼 · 엽전. 모두 쓰러지면 중간 보스 끝 / 최종전 클리어</summary>
+        void OnKidDefeated(Boss b)
+        {
+            if (_phase == Phase.Result) return;
+            if (b is EorinEoksoeBoss kid)
+            {
+                RunCoins += kid.Stats.defeatGold;
+                SpawnSoul(kid.transform.position, kid.Stats.defeatSoul);
+            }
+            if (!AllBossesDown()) return;
+            if (_phase == Phase.MidBoss) EndMidBoss(true);
+            else if (IsFinalBattle) StartCoroutine(ClearAfterSeal());
         }
 
         void EndMidBoss(bool defeated)
         {
             if (_phase != Phase.MidBoss)
                 return;
-            var kid = _boss as EorinEoksoeBoss;
-            if (defeated && kid != null)
+            if (!defeated)
             {
-                RunCoins += kid.Stats.defeatGold;
-                SpawnSoul(kid.transform.position, kid.Stats.defeatSoul);
+                // 못 쫓아낸 어린 억쇠마다 원한 벌칙
+                int stage = GrudgeStage;
+                foreach (var b in _bosses)
+                    if (b is EorinEoksoeBoss kid && !kid.IsDefeated)
+                        Grudge += kid.Stats.failGrudge;
+                GrudgeSound(stage);
             }
-            else
-            {
-                if (kid != null)
-                {
-                    int stage = GrudgeStage;
-                    Grudge += kid.Stats.failGrudge;
-                    GrudgeSound(stage);
-                    kid.Vanish();
-                }
-            }
-            _boss = null;
+            VanishBosses();
+            AbsorbAllEnemies(false); // 함께 나온 원귀는 원한 없이 사라짐
             Sound.Play(Sfx.Gong);
             SoundManager.PlaySceneMusic();
             foreach (var s in _activeSouls)
@@ -630,13 +704,28 @@ namespace CheonMyeong
         {
             AbsorbAllEnemies(false);
             SetPhase(Phase.FinalBattle, waveConfig.finalBattleSeconds);
+            _spawnedThisWave = 0;
+            _spawnClock = 0f;
             SoundManager.PlayBossMusic();
             Sound.Repeat(Sfx.Gong, 3, 0.9f); // 최종전 시작 징 3번
-            if (finalBossPrefab == null) return;
-            var boss = Instantiate(finalBossPrefab, BossSpawnPosition(), Quaternion.identity);
-            boss.Init(GrudgeStage);
-            boss.Defeated += _ => StartCoroutine(ClearAfterSeal());
-            _boss = boss;
+            _bosses.Clear();
+            if (finalBossPrefab != null)
+            {
+                var boss = Instantiate(finalBossPrefab, BossSpawnPosition(), Quaternion.identity);
+                boss.Init(GrudgeStage);
+                boss.ScaleHealth(waveConfig.healthMultiplier);
+                boss.Defeated += _ => { if (_phase != Phase.Result && AllBossesDown()) StartCoroutine(ClearAfterSeal()); };
+                _bosses.Add(boss);
+            }
+            int kids = midBossPrefab != null ? waveConfig.finalKidCount : 0;
+            for (int i = 0; i < kids; i++)
+            {
+                // 어린 억쇠는 억쇠 둘레에 벌려 놓음
+                var kid = Instantiate(midBossPrefab, BossSpot(i, Mathf.Max(2, kids)), Quaternion.identity);
+                kid.ScaleHealth(waveConfig.healthMultiplier);
+                kid.Defeated += OnKidDefeated;
+                _bosses.Add(kid);
+            }
         }
 
         System.Collections.IEnumerator ClearAfterSeal()
@@ -710,7 +799,7 @@ namespace CheonMyeong
 
         // ───── 영혼·엽전·레벨 ─────
 
-        void SpawnSoul(Vector2 position, int exp)
+        void SpawnSoul(Vector2 position, int exp, bool elite = false)
         {
             if (soulPrefab == null)
             {
@@ -725,7 +814,7 @@ namespace CheonMyeong
                 s = Instantiate(soulPrefab, spawnRoot);
                 s.Collected += OnSoulCollected;
             }
-            s.Spawn(position, exp);
+            s.Spawn(position, exp, elite);
             _activeSouls.Add(s);
         }
 
@@ -783,7 +872,8 @@ namespace CheonMyeong
 
         int ExpRequired(int fromLevel)
         {
-            float raw = (expBase + expLinear * fromLevel + expQuadratic * fromLevel * fromLevel) * expScale;
+            float raw = (expBase + expLinear * fromLevel + expQuadratic * fromLevel * fromLevel) * expScale
+                        * (waveConfig != null ? waveConfig.expMultiplier : 1f); // 하드 ×2.5
             return Mathf.Max(1, Mathf.RoundToInt(raw));
         }
 
@@ -839,6 +929,8 @@ namespace CheonMyeong
             Time.timeScale = 0f;
             int count = _choiceBuffer.Count;
             levelUpPanel.Show(Level, _choiceBuffer, sintong.Summary);
+            levelUpPanel.SetOwned(sintong.Picked, sintong.TotalSlots);
+            levelUpPanel.StartTimer(sintong.Catalog != null ? sintong.Catalog.choiceSeconds : 0f);
             SoundManager.SetMuffled("levelup", true);
             Sound.Play(Sfx.BellRise);
             Sound.Repeat(Sfx.PaperFlip, count, 0.12f);
@@ -967,8 +1059,9 @@ namespace CheonMyeong
         void ClearForSkip()
         {
             AbsorbAllEnemies(false);
-            if (_boss != null) Destroy(_boss.gameObject);
-            _boss = null;
+            foreach (var b in _bosses)
+                if (b != null) Destroy(b.gameObject);
+            _bosses.Clear();
             Hittable.RealmActive = false;
             if (Player.Instance != null) Player.Instance.ClearConfine();
         }
@@ -1014,23 +1107,35 @@ namespace CheonMyeong
             bool first = false;
             if (cleared)
             {
-                first = !save.firstClearRewards.Contains(mapId);
-                reward = first ? waveConfig.firstClearReward : waveConfig.repeatClearReward;
-                if (first) save.firstClearRewards.Add(mapId);
+                first = !save.firstClearRewards.Contains(ClearKey);
+                reward = first ? waveConfig.firstClearReward : waveConfig.repeatClearReward; // 하드 표의 보상은 이지의 2배
+                if (first) save.firstClearRewards.Add(ClearKey);
             }
-            int earned = RunCoins + (reward != null ? reward.yeopjeon : 0);
-            if (cleared) save.MarkMapCleared(mapId);
-            string equipNote = CommitEquipment();
-            string rewardNote = reward != null ? Rewards.GrantClear(reward, EquipCfg) : "";
-            if (rewardNote.Length > 0) rewardNote = (first ? "최초 클리어 보상: " : "클리어 보상: ") + rewardNote;
+            int runCoins = Mathf.RoundToInt(RunCoins * waveConfig.coinMultiplier);
+            int earned = runCoins + (reward != null ? reward.yeopjeon : 0);
+            if (cleared) save.MarkMapCleared(ClearKey);
+            // 받은 보상 아이콘 (2026-12-05): 엽전 · 오색천 · 영옥 · 장비 하나씩. 글은 안내(가방 가득 참)만.
+            var picked = new List<EquipItem>();
+            var clearItems = new List<EquipItem>();
+            string bagNote = CommitEquipment(picked);
+            string clearNote = reward != null ? Rewards.GrantClear(reward, EquipCfg, clearItems) : "";
             save.AddYeopjeon(earned);
             save.Save();
-            if (!string.IsNullOrEmpty(equipNote)) rewardNote += (rewardNote.Length > 0 ? "\n" : "") + (equipNote.StartsWith("장비:") ? "주운 " + equipNote : equipNote);
+            var icons = new List<ResultPanel.Reward>();
+            if (earned > 0) icons.Add(new ResultPanel.Reward { kind = RewardKind.Yeopjeon, amount = earned });
+            if (reward != null && reward.ohsaekcheon > 0) icons.Add(new ResultPanel.Reward { kind = RewardKind.Ohsaekcheon, amount = reward.ohsaekcheon });
+            if (reward != null && reward.diamond > 0) icons.Add(new ResultPanel.Reward { kind = RewardKind.Diamond, amount = reward.diamond });
+            foreach (var it in clearItems) icons.Add(new ResultPanel.Reward { kind = RewardKind.Equipment, amount = 1, item = it });
+            foreach (var it in picked) icons.Add(new ResultPanel.Reward { kind = RewardKind.Equipment, amount = 1, item = it });
+            string rewardNote = bagNote ?? "";
+            if (reward != null && reward.equipCount > clearItems.Count && clearNote.Contains("가득"))
+                rewardNote += (rewardNote.Length > 0 ? " · " : "") + $"클리어 보상 장비 {reward.equipCount - clearItems.Count}개를 못 받음 (가방 가득 참)";
 
             if (resultPanel != null)
             {
                 resultPanel.Show(cleared, Mathf.Max(1, WaveNumber), WaveCount, Kills, Time.timeSinceLevelLoad, Grudge, GrudgeStageName, earned, gaveUp);
                 resultPanel.SetEquipment(rewardNote);
+                resultPanel.SetRewards(icons);
             }
         }
 

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: ShimYeore
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.CharacterStats
   displayName: "\uC2EC\uC5EC\uB808"
-  maxHealth: 800
+  maxHealth: 400
   moveSpeed: 4.4
   attackStyle: 2
-  attackPower: 90
-  attacksPerSecond: 1.56
+  attackPower: 45
+  attacksPerSecond: 0.78
   attackRange: 10
   attackArcDegrees: 90
   attackNearWidth: 0.8

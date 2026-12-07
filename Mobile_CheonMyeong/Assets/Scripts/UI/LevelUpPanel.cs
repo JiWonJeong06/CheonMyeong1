@@ -26,7 +26,25 @@ namespace CheonMyeong
         [Tooltip("아래 안내 (칸 현황)")]
         [SerializeField] TMP_Text noteText;
 
+        [Header("제한 시간 (2026-12-05)")]
+        [Tooltip("남은 시간 막대 (가로로 줄어듦, 왼쪽 기준)")]
+        [SerializeField] RectTransform timerFill;
+        [SerializeField] TMP_Text timerText;
+        [Tooltip("5초 아래로 남으면 이 색")]
+        [SerializeField] Color timerWarnColor = new Color(0.95f, 0.35f, 0.35f, 1f);
+
+        [Header("고른 신통력 (아래 줄, 2026-12-05)")]
+        [Tooltip("칸 (Icon · Level 자식). 꺼 두고 실행 중에 칸 수만큼 복제해 가운데 정렬로 한 줄에")]
+        [SerializeField] RectTransform ownedTemplate;
+        [SerializeField, Min(0)] float ownedGap = 4f;
+        [SerializeField] Color ownedColor = new Color(0.19f, 0.19f, 0.24f, 1f);
+        [SerializeField] Color emptyColor = new Color(0.12f, 0.12f, 0.15f, 0.8f);
+
         readonly List<SintongChoice> _shown = new List<SintongChoice>();
+        readonly List<RectTransform> _ownedCells = new List<RectTransform>();
+        float _timeLimit, _timeLeft;
+        Color _timerBaseColor = Color.white;
+        bool _timerColorRead;
         // 씬에 놓인 카드 x 위치 (카드가 2장 · 1장일 때 가운데로 모으는 기준)
         float[] _baseX;
         float _centerX, _spacing;
@@ -79,6 +97,81 @@ namespace CheonMyeong
             gameObject.SetActive(true);
         }
 
+        /// <summary>제한 시간을 건다 (0 이하면 없음). Show 다음에 부른다.</summary>
+        public void StartTimer(float seconds)
+        {
+            _timeLimit = _timeLeft = Mathf.Max(0f, seconds);
+            if (timerText != null && !_timerColorRead) { _timerBaseColor = timerText.color; _timerColorRead = true; }
+            if (timerFill != null) timerFill.gameObject.SetActive(_timeLimit > 0f);
+            if (timerText != null) timerText.gameObject.SetActive(_timeLimit > 0f);
+            DrawTimer();
+        }
+
+        void Update()
+        {
+            if (_timeLimit <= 0f || _shown.Count == 0) return;
+            // 앱을 나갔다 오면 한 번에 크게 줄지 않게 한 프레임 최대 0.1초
+            _timeLeft -= Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            DrawTimer();
+            if (_timeLeft <= 0f)
+            {
+                _timeLimit = 0f;
+                Choose(UnityEngine.Random.Range(0, _shown.Count)); // 시간 초과 = 무작위로 하나
+            }
+        }
+
+        void DrawTimer()
+        {
+            float k = _timeLimit > 0f ? Mathf.Clamp01(_timeLeft / _timeLimit) : 0f;
+            if (timerFill != null) timerFill.anchorMax = new Vector2(k, timerFill.anchorMax.y);
+            if (timerText != null)
+            {
+                timerText.text = $"{Mathf.CeilToInt(Mathf.Max(0f, _timeLeft))}초";
+                timerText.color = _timeLeft <= 5f ? timerWarnColor : _timerBaseColor;
+            }
+        }
+
+        /// <summary>아래 줄: 고른 신통력 (아이콘 + 단계), 빈 칸은 어둡게. 누르면 말풍선.</summary>
+        public void SetOwned(IReadOnlyList<PlayerSintong.Owned> owned, int slots)
+        {
+            if (ownedTemplate == null) return;
+            ownedTemplate.gameObject.SetActive(false);
+            while (_ownedCells.Count < slots)
+            {
+                var c = Instantiate(ownedTemplate, ownedTemplate.parent);
+                c.name = "Owned_" + (_ownedCells.Count + 1);
+                _ownedCells.Add(c);
+            }
+            float step = ownedTemplate.sizeDelta.x + ownedGap;
+            float x0 = ownedTemplate.anchoredPosition.x - step * (slots - 1) * 0.5f;
+            for (int i = 0; i < _ownedCells.Count; i++)
+            {
+                var c = _ownedCells[i];
+                bool show = i < slots;
+                c.gameObject.SetActive(show);
+                if (!show) continue;
+                c.anchoredPosition = new Vector2(x0 + step * i, ownedTemplate.anchoredPosition.y);
+                var o = owned != null && i < owned.Count ? owned[i] : null;
+                if (c.TryGetComponent<Image>(out var bg)) bg.color = o != null ? ownedColor : emptyColor;
+                var ic = c.Find("Icon");
+                if (ic != null && ic.TryGetComponent<Image>(out var im))
+                {
+                    im.sprite = o != null ? o.data.icon : null;
+                    im.enabled = im.sprite != null;
+                }
+                var lv = c.Find("Level");
+                if (lv != null && lv.TryGetComponent<TMP_Text>(out var tx))
+                    tx.text = o == null ? "" : o.data.kind == SintongKind.Attack && o.level >= o.data.MaxLevel && o.level > 5 ? "각성" : $"Lv.{o.level}";
+                var data = o != null ? o.data : null;
+                int level = o != null ? o.level : 0;
+                InfoTip.Bind(c.gameObject, () => data == null ? null : new InfoTip.Content
+                {
+                    title = $"{data.displayName}  Lv.{level}",
+                    body = data.Description(level)
+                });
+            }
+        }
+
         /// <summary>보이는 카드 수에 맞춰 가운데 정렬 (간격은 씬에 놓인 카드 간격 그대로)</summary>
         void PlaceCard(int i, int shownCount)
         {
@@ -103,13 +196,19 @@ namespace CheonMyeong
 
         public void Hide()
         {
+            _timeLimit = 0f;
+            InfoTip.Hide();
             gameObject.SetActive(false);
         }
 
         void Choose(int index)
         {
             if (index < _shown.Count)
+            {
+                _timeLimit = 0f;
+                InfoTip.Hide();
                 Chosen?.Invoke(_shown[index]);
+            }
         }
     }
 }

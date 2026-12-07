@@ -81,7 +81,7 @@ namespace CheonMyeong
                 {
                     // 멀리 도망가면 뛰어와 내려찍는다
                     yield return Leap(stats.leapCrouchSeconds, stats.leapAirSeconds, stats.leapHeight, stats.leapRadius,
-                                      At(stats.leapDamage, _stage, 450f), stats.leapKnockback, stats.leapShake, stats.leapRecovery);
+                                      At(stats.leapDamage, _stage, 225f), stats.leapKnockback, stats.leapShake, stats.leapRecovery);
                     _leapCd = stats.leapCooldown;
                 }
                 else if (_quakeCd <= 0f && (stuck || (_justSummoned && _quakeCd <= 3f) || d > stats.basicRange + 1f || _quakeCd <= over))
@@ -96,7 +96,7 @@ namespace CheonMyeong
                     // 붙어 있을 때만 잡는다 (예고 안에 있어야 잡힘)
                     yield return Grab(stats.grabWindupSeconds, stats.grabRange, stats.grabHoldRadius,
                                       At(stats.grabRotations, _stage, 1f), stats.grabSecondsPerTurn,
-                                      stats.grabRange * stats.grabThrowMultiplier, At(stats.grabSlamDamage, _stage, 200f),
+                                      stats.grabRange * stats.grabThrowMultiplier, At(stats.grabSlamDamage, _stage, 100f),
                                       At(stats.grabSuppressSeconds, _stage, 3f));
                     _grabCd = stats.grabCooldown;
                 }
@@ -135,7 +135,7 @@ namespace CheonMyeong
 
         IEnumerator Basic(float damageMultiplier)
         {
-            yield return BasicAttack(stats.basicRange, stats.basicArcDegrees, At(stats.basicDamage, _stage, 200f) * damageMultiplier,
+            yield return BasicAttack(stats.basicRange, stats.basicArcDegrees, At(stats.basicDamage, _stage, 100f) * damageMultiplier,
                                      stats.basicWindup, stats.basicRecovery, 0f, stats.moveSpeed, 3f);
             _basicCd = At(stats.basicCooldown, _stage, 2f);
         }
@@ -319,7 +319,7 @@ namespace CheonMyeong
                 if (!p.IsDead)
                 {
                     if (d <= stats.quakeInnerRadius) p.Kill();
-                    else if (d <= stats.quakeOuterRadius + p.Radius) p.TakeDamage(At(stats.quakeDamage, _stage, 300f));
+                    else if (d <= stats.quakeOuterRadius + p.Radius) p.TakeDamage(At(stats.quakeDamage, _stage, 150f));
                 }
                 FxPlayer.Play(burstFxFrames, center, 0f, FxScale(burstFxFrames, stats.quakeOuterRadius), 0.08f, 20);
                 MakePit(center);

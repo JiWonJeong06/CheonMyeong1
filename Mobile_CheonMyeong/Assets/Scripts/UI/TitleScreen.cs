@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 namespace CheonMyeong
 {
@@ -34,17 +35,23 @@ namespace CheonMyeong
 
         void Update()
         {
+            // 화면 어디를 눌러도 시작 (TapArea가 그림 뒤에 있어도 됨): 손가락 · 마우스를 뗄 때
+            var pointer = Pointer.current;
+            if (!_leaving && pointer != null && pointer.press.wasReleasedThisFrame)
+                Leave();
             if (tapHint != null && !_leaving)
                 tapHint.alpha = 0.4f + 0.6f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * blinkSpeed));
         }
 
-        public void OnPointerClick(PointerEventData eventData)
+        public void OnPointerClick(PointerEventData eventData) => Leave();
+
+        void Leave()
         {
             if (_leaving) return;
             _leaving = true;
             if (tapHint != null) tapHint.alpha = 0f;
             Sound.Play(Sfx.UiClick);
-            SceneFlow.GoDirect(SceneFlow.Lobby);
+            SceneFlow.GoVia(SceneFlow.Lobby); // 로딩 화면을 거쳐 로비로
         }
     }
 }

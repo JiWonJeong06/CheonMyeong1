@@ -107,6 +107,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.Soul
   pullSpeed: 8
   collectDistance: 0.25
+  spriteRenderer: {fileID: 0}
+  eliteSprite: {fileID: 182160274, guid: 6808df36642d23a4c81413ca109fabc3, type: 3}
+  eliteGlowColor: {r: 1, g: 0.3, b: 0.3, a: 1}
 --- !u!1 &2011
 GameObject:
   m_ObjectHideFlags: 0

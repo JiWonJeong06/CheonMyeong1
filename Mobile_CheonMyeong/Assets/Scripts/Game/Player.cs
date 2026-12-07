@@ -168,6 +168,7 @@ namespace CheonMyeong
             if (Equip.regen > 0f && !IsDead && Health < MaxHealth) Heal(Equip.regen * dt); // 장비 체력 재생 (초당 +n)
             if (_suppressLeft > 0f) _suppressLeft -= dt;
             if (_invulnerableLeft > 0f) _invulnerableLeft -= dt;
+            UpdateHurtFlash();
             if (_dustSlowLeft > 0f)
             {
                 _dustSlowLeft -= dt;
@@ -276,6 +277,9 @@ namespace CheonMyeong
 
         /// <param name="ignoreInvulnerable">독처럼 무적 시간을 무시하는 피해</param>
         /// <param name="ignoreDefense">지금 체력의 % 피해처럼 방어력을 무시하는 피해 (억쇠 엽전)</param>
+        /// <summary>원귀 · 보스에게 받는 피해 배수 (난이도, GameManager가 판 시작 때 정함)</summary>
+        public static float IncomingDamageScale = 1f;
+
         public void TakeDamage(float amount, bool ignoreInvulnerable = false, bool ignoreDefense = false)
         {
             if (IsDead || amount <= 0f || DevCheats.GodMode)
@@ -283,7 +287,7 @@ namespace CheonMyeong
             if (!ignoreInvulnerable && _invulnerableLeft > 0f)
                 return;
             if (!ignoreDefense)
-                amount = amount * 100f / (100f + Defense);
+                amount = amount * IncomingDamageScale * 100f / (100f + Defense); // 하드 모드 피해 배수 (지금 체력 % 피해는 제외)
             if (Sinnaerim != null)
             {
                 amount = Sinnaerim.AbsorbShield(amount);
@@ -294,6 +298,8 @@ namespace CheonMyeong
             if (!ignoreInvulnerable && hurtInvulnerableSeconds > 0f)
                 _invulnerableLeft = hurtInvulnerableSeconds;
             if (Health > 0f) Sound.Play(Sfx.PlayerHit, 1f, ignoreInvulnerable ? 0.5f : 1f); // 독은 작게
+            HurtFlash();
+            HitFeedback.OnPlayerHurt(transform.position, ignoreInvulnerable);
             HealthChanged?.Invoke();
             if (Health <= 0f)
                 Die();
@@ -309,9 +315,30 @@ namespace CheonMyeong
             Die();
         }
 
+        // ───── 맞았을 때 하얗게 번쩍 (원귀와 같은 HitFlash 재질, 2026-12-05) ─────
+        float _hurtFlashLeft;
+        Material _baseMaterial;
+
+        void HurtFlash()
+        {
+            var f = HitFeedback.Instance;
+            if (spriteRenderer == null || f == null || f.FlashMaterial == null) return;
+            if (_hurtFlashLeft <= 0f) _baseMaterial = spriteRenderer.sharedMaterial;
+            spriteRenderer.sharedMaterial = f.FlashMaterial;
+            _hurtFlashLeft = f.PlayerFlashSeconds;
+        }
+
+        void UpdateHurtFlash()
+        {
+            if (_hurtFlashLeft <= 0f) return;
+            _hurtFlashLeft -= Time.unscaledDeltaTime;
+            if (_hurtFlashLeft <= 0f && spriteRenderer != null) spriteRenderer.sharedMaterial = _baseMaterial;
+        }
+
         void Die()
         {
             IsDead = true;
+            if (_hurtFlashLeft > 0f && spriteRenderer != null) { _hurtFlashLeft = 0f; spriteRenderer.sharedMaterial = _baseMaterial; }
             Sound.Play(Sfx.PlayerDown);
             Release();
             if (UsesFrames) frames.SetDead();

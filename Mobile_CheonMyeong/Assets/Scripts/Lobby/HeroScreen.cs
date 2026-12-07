@@ -50,6 +50,8 @@ namespace CheonMyeong
         [Tooltip("영력 바 채움 (오른쪽 끝 Anchor를 레벨만큼 옮긴다)")]
         [SerializeField] RectTransform levelFill;
         [SerializeField] TMP_Text powerText;
+        [Tooltip("「상세」 버튼: 누르면 고른 영웅의 상세 수치 말풍선")]
+        [SerializeField] Button detailButton;
 
         [Header("고유 패시브")]
         [SerializeField] TMP_Text passiveNameText;
@@ -216,7 +218,14 @@ namespace CheonMyeong
                 if (statValues[i] != null) statValues[i].text = i < vals.Length ? vals[i] : "-";
             if (levelText != null) levelText.text = $"영력 Lv.{v.level}";
             if (levelFill != null) levelFill.anchorMax = new Vector2(maxLevel > 1 ? (v.level - 1f) / (maxLevel - 1f) : 1f, 1f);
-            if (powerText != null) powerText.text = cur.stats != null ? $"전투력 {v.Power(cur.stats, g):N0}" : "";
+            if (powerText != null)
+            {
+                int power = cur.stats != null ? v.Power(cur.stats, g) : 0;
+                powerText.text = cur.stats != null ? $"전투력 {NumFormat.Short(power)}" : "";
+                InfoTip.Bind(powerText.gameObject, () => cur.stats != null ? HeroDetail.PowerTip(power) : null);
+            }
+            if (detailButton != null)
+                InfoTip.Bind(detailButton.gameObject, () => HeroDetail.Tip(catalog, cur));
 
             RefreshEquipment(cur);
 

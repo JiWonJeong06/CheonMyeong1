@@ -23,6 +23,15 @@ namespace CheonMyeong
         [SerializeField] Sprite[] riseFrames;
         [Tooltip("역귀: 날아가는 호리병")]
         [SerializeField] Sprite jarSprite;
+        [Tooltip("역귀: 호리병 보이는 크기 배율 (맞는 판정은 그대로). 2026-12-05 잘 안 보여서 3배")]
+        [SerializeField, Min(0.1f)] float jarScale = 3f;
+        [Tooltip("역귀: 호리병 · 빛 재질 (Sprite-Unlit, 달빛에 어두워지지 않게)")]
+        [SerializeField] Material jarMaterial;
+        [Tooltip("역귀: 호리병 뒤 빛 그림 (Art/FX/DropGlow)")]
+        [SerializeField] Sprite jarGlowSprite;
+        [SerializeField] Color jarGlowColor = new Color(0.35f, 1f, 0.4f, 1f);
+        [Tooltip("빛 크기 (배율, DropGlow 40px = 0.4칸 기준, 0 = 빛 없음). 2026-12-05 사용자 요청으로 끔")]
+        [SerializeField, Min(0f)] float jarGlowSize = 0f;
 
         enum State { Walk, ChargeWindup, Charging, Stunned, Submerged, Rising, Surfaced, Sinking, Throwing }
 
@@ -171,7 +180,11 @@ namespace CheonMyeong
                     if (_stateTimer <= 0f)
                     {
                         Sound.Play(Sfx.ThrowHanjuwon, 0.8f, 0.7f); // 역귀 호리병
-                        JarProjectile.Launch(jarSprite, rb.position, p.transform.position, stats.throwSpeed, stats.throwRange + 1f,
+                        JarProjectile.Launch(new JarProjectile.Look
+                        {
+                            sprite = jarSprite, scale = jarScale, material = jarMaterial,
+                            glowSprite = jarGlowSprite, glowColor = jarGlowColor, glowSize = jarGlowSize
+                        }, rb.position, p.transform.position, stats.throwSpeed, stats.throwRange + 1f,
                                              stats.poisonDamage, stats.poisonTicks);
                         _skillCooldown = stats.throwCooldown;
                         _state = State.Walk;

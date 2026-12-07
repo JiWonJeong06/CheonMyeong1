@@ -20,11 +20,11 @@ namespace CheonMyeong
         public string displayName = "몽달귀";
         [Tooltip("크기 배율 (그림·충돌이 같이 커짐). 중형 원귀는 1.8")]
         [Min(0.25f)] public float visualScale = 1f;
-        [Min(1)] public float maxHealth = 180f;
+        [Min(1)] public float maxHealth = 90f;
         [Tooltip("이동 속도 (유닛/초)")]
         [Min(0)] public float moveSpeed = 2.5f;
         [Tooltip("플레이어에 닿았을 때 주는 피해")]
-        [Min(0)] public float contactDamage = 50f;
+        [Min(0)] public float contactDamage = 25f;
         [Tooltip("닿은 상태에서 피해를 주는 간격 (초)")]
         [Min(0.05f)] public float contactDamageInterval = 1f;
         [Tooltip("죽는 애니메이션 시간 (초). 끝나면 영혼을 떨군다")]
@@ -50,7 +50,7 @@ namespace CheonMyeong
         public float chargeDistance = 3f;
         public float chargeWindup = 0.8f;
         public float chargeSeconds = 0.3f;
-        public float chargeDamage = 180f;
+        public float chargeDamage = 90f;
         public float chargeKnockback = 1f;
         public float chargeWallStun = 1f;
         public float chargeCooldown = 30f;
@@ -67,7 +67,7 @@ namespace CheonMyeong
         public float throwCooldown = 5f;
         public float throwWindup = 0.8f;
         public float throwSpeed = 6f;
-        public float poisonDamage = 10f;
+        public float poisonDamage = 5f;
         public int poisonTicks = 5;
     }
 }

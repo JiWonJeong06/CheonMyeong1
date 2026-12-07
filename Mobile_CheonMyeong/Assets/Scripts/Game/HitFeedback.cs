@@ -95,6 +95,20 @@ namespace CheonMyeong
         [SerializeField, Min(0)] float bossShake = 0.04f;
         [SerializeField, Min(0.01f)] float shakeSeconds = 0.12f;
 
+        [Header("내 캐릭터 피격 (2026-12-05)")]
+        [Tooltip("내가 맞았을 때 하얗게 번쩍이는 시간 (실제 초)")]
+        [SerializeField, Min(0.01f)] float playerFlashSeconds = 0.12f;
+        [SerializeField, Min(0)] int playerSparkCount = 12;
+        [Tooltip("내 피격 조각 색 (처음 → 가운데 → 끝): 하얀 피격 (2026-12-05 빨강 → 하양)")]
+        [SerializeField] Color playerColorStart = Color.white;
+        [SerializeField] Color playerColorMid = new Color(0.95f, 0.95f, 0.95f, 1f);
+        [SerializeField] Color playerColorEnd = new Color(0.75f, 0.75f, 0.78f, 1f);
+        [SerializeField] Color playerRingColor = Color.white;
+        [SerializeField, Min(1)] int playerRingPixelScale = 3;
+        [SerializeField, Min(0)] float playerShake = 0.07f;
+        [Tooltip("독 피해 때 조각 수 (독은 자주 들어와서 작게, 0 = 번쩍임만)")]
+        [SerializeField, Min(0)] int poisonSparkCount = 0;
+
         [Header("적중 소리")]
         [Tooltip("원귀(일반 · 중형)를 때릴 때 소리")]
         [SerializeField] bool enemyHitSound = false;
@@ -107,6 +121,23 @@ namespace CheonMyeong
 
         public float FlashSeconds => flashSeconds;
         public Material FlashMaterial => flashMaterial;
+        public float PlayerFlashSeconds => playerFlashSeconds;
+
+        /// <summary>내 캐릭터가 맞았을 때: 붉은 조각 + 고리 + 약한 화면 흔들림 (번쩍임은 Player가 직접)</summary>
+        public static void OnPlayerHurt(Vector2 at, bool poison)
+        {
+            var f = Instance;
+            if (f == null) return;
+            if (poison)
+            {
+                if (f.poisonSparkCount > 0)
+                    f.Sparks(at, Vector2.zero, f.poisonSparkCount, 0f, f.playerColorStart, f.playerColorMid, f.playerColorEnd, 360f);
+                return;
+            }
+            f.Ring(at, f.playerRingPixelScale, f.playerRingColor);
+            f.Sparks(at, Vector2.zero, f.playerSparkCount, f.starRatio, f.playerColorStart, f.playerColorMid, f.playerColorEnd, 360f);
+            if (f.playerShake > 0f) CameraFollow.Shake(f.playerShake, f.shakeSeconds);
+        }
 
         void Awake() { Instance = this; }
         void OnDestroy() { if (Instance == this) Instance = null; }
@@ -243,40 +274,44 @@ namespace CheonMyeong
 
         void Sparks(Vector2 at, Vector2 dir, bool crit)
         {
-            Vector2 origin = at + Vector2.up * sparkHeight;
-            // 맞는 순간 고리
-            if (ringFrames != null && ringFrames.Length > 0)
-            {
-                var ring = TakeSpark();
-                ring.sortingOrder = numberSortingOrder - 2;
-                StartCoroutine(RingRoutine(ring, origin, crit ? critRingPixelScale : ringPixelScale, crit ? critRingColor : ringColor));
-            }
+            Ring(at, crit ? critRingPixelScale : ringPixelScale, crit ? critRingColor : ringColor);
+            Sparks(at, dir, crit ? critSparkCount : sparkCount, crit ? critStarRatio : starRatio,
+                   crit ? critColorStart : sparkColorStart, crit ? critColorMid : sparkColorMid, crit ? critColorEnd : sparkColorEnd,
+                   sparkSpread, crit ? 1.2f : 1f);
+        }
 
-            int count = crit ? critSparkCount : sparkCount;
+        // 맞는 순간 고리
+        void Ring(Vector2 at, int scale, Color color)
+        {
+            if (ringFrames == null || ringFrames.Length == 0) return;
+            var ring = TakeSpark();
+            ring.sortingOrder = numberSortingOrder - 2;
+            StartCoroutine(RingRoutine(ring, at + Vector2.up * sparkHeight, scale, color));
+        }
+
+        void Sparks(Vector2 at, Vector2 dir, int count, float ratio, Color c0, Color c1, Color c2, float spread, float speedMul = 1f)
+        {
+            Vector2 origin = at + Vector2.up * sparkHeight;
             if (count <= 0 || ((wispFrames == null || wispFrames.Length == 0) && (starFrames == null || starFrames.Length == 0))) return;
             float baseAngle = dir.sqrMagnitude > 0.0001f ? Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg : Random.Range(0f, 360f);
-            float ratio = crit ? critStarRatio : starRatio;
             for (int i = 0; i < count; i++)
             {
                 bool star = starFrames != null && starFrames.Length > 0 && (wispFrames == null || wispFrames.Length == 0 || Random.value < ratio);
                 var frames = star ? starFrames : wispFrames;
                 var r = TakeSpark();
-                float a = (baseAngle + Random.Range(-0.5f, 0.5f) * sparkSpread) * Mathf.Deg2Rad;
-                Vector2 v = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * Random.Range(sparkSpeed.x, sparkSpeed.y) * (crit ? 1.2f : 1f);
+                float a = (baseAngle + Random.Range(-0.5f, 0.5f) * spread) * Mathf.Deg2Rad;
+                Vector2 v = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * Random.Range(sparkSpeed.x, sparkSpeed.y) * speedMul;
                 float life = Random.Range(sparkSeconds.x, sparkSeconds.y);
                 // 처음부터 작은 조각으로 시작하는 것도 섞어 크기가 고르지 않게
                 int startFrame = Random.value < 0.35f ? 1 : 0;
-                StartCoroutine(SparkRoutine(r, frames, startFrame, origin, v, life, crit));
+                StartCoroutine(SparkRoutine(r, frames, startFrame, origin, v, life, c0, c1, c2));
             }
         }
 
-        IEnumerator SparkRoutine(SpriteRenderer r, Sprite[] frames, int startFrame, Vector2 p, Vector2 v, float life, bool crit)
+        IEnumerator SparkRoutine(SpriteRenderer r, Sprite[] frames, int startFrame, Vector2 p, Vector2 v, float life, Color c0, Color c1, Color c2)
         {
             var tr = r.transform;
             tr.localScale = new Vector3(sparkPixelScale, sparkPixelScale, 1f);
-            Color c0 = crit ? critColorStart : sparkColorStart;
-            Color c1 = crit ? critColorMid : sparkColorMid;
-            Color c2 = crit ? critColorEnd : sparkColorEnd;
             int n = frames.Length;
             startFrame = Mathf.Min(startFrame, n - 1);
             for (float e = 0f; e < life; e += Time.deltaTime)

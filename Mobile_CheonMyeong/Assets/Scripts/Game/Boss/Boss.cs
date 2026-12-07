@@ -145,6 +145,12 @@ namespace CheonMyeong
             Health = max;
         }
 
+        /// <summary>난이도 체력 배수 (등장시킨 뒤 GameManager가 부름)</summary>
+        public void ScaleHealth(float multiplier)
+        {
+            if (multiplier > 0f && !Mathf.Approximately(multiplier, 1f)) SetHealth(MaxHealth * multiplier);
+        }
+
         public override float HealthRatio => MaxHealth > 0f ? Mathf.Clamp01(Health / MaxHealth) : 0f;
         public override float CurrentHealth => Health;
 

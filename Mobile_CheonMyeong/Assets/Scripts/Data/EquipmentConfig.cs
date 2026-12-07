@@ -52,10 +52,10 @@ namespace CheonMyeong
         public class SubDef
         {
             public EquipStat stat;
-            [Tooltip("부 스탯 값 (모든 등급 같음)")]
-            public float value;
-            [Tooltip("강화 1번에 오르는 양")]
-            public float step;
+            [Tooltip("등급별 부 스탯 값 (일반 · 희귀 · 영웅 · 전설 · 초월). 2026-12-05: 등급마다 다르게 (주 스탯과 같은 비율)")]
+            public float[] values = new float[5];
+            [Tooltip("등급별 강화 1번에 오르는 양")]
+            public float[] steps = new float[5];
         }
 
         [Serializable]
@@ -65,6 +65,8 @@ namespace CheonMyeong
             public string label;
             [Tooltip("켜면 % (×100 해서 보여 줌), 끄면 +n")]
             public bool percent;
+            [Tooltip("장비 점수 = 스탯 값 × 이 값의 합 ÷ 10 (비율 스탯은 0.03 = 3% 기준). 2026-12-05 Claude가 정함: 희귀 주 스탯이 칸마다 약 12점이 되게")]
+            public float powerWeight;
         }
 
         [Header("칸 · 등급")]
@@ -155,6 +157,14 @@ namespace CheonMyeong
                 foreach (var n in statNames)
                     if (n != null && n.stat == s) return n.label;
             return s.ToString();
+        }
+
+        public float PowerWeight(EquipStat s)
+        {
+            if (statNames != null)
+                foreach (var n in statNames)
+                    if (n != null && n.stat == s) return n.powerWeight;
+            return 0f;
         }
 
         bool IsPercent(EquipStat s)

@@ -21,10 +21,19 @@ MonoBehaviour:
   endOfWaveHealRatio: 0.1
   maxAliveEnemies: 300
   spawnScreenMargin: 1
+  midBossSeconds: 120
+  finalBattleEnemyCount: 30
+  finalBattleSpawns:
+  - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
+    weight: 60
+  - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
+    weight: 30
+  - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
+    weight: 20
   waves:
   - label: "1\uC6E8\uC774\uBE0C"
     midBoss: 0
-    enemyCount: 63
+    enemyCount: 95
     spawns:
     - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
       weight: 60
@@ -34,7 +43,7 @@ MonoBehaviour:
       weight: 10
   - label: "2\uC6E8\uC774\uBE0C"
     midBoss: 0
-    enemyCount: 88
+    enemyCount: 132
     spawns:
     - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
       weight: 60
@@ -44,37 +53,37 @@ MonoBehaviour:
       weight: 10
   - label: "3\uC6E8\uC774\uBE0C"
     midBoss: 0
-    enemyCount: 113
+    enemyCount: 170
     spawns:
     - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
       weight: 60
     - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
       weight: 30
     - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
-      weight: 10
+      weight: 20
   - label: "4\uC6E8\uC774\uBE0C"
     midBoss: 0
-    enemyCount: 138
+    enemyCount: 207
     spawns:
     - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
       weight: 60
     - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
       weight: 30
     - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
-      weight: 10
+      weight: 20
   - label: "5\uC6E8\uC774\uBE0C"
     midBoss: 1
-    enemyCount: 0
+    enemyCount: 100
     spawns:
     - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
       weight: 60
     - prefab: {fileID: 1006, guid: 05e204be80a14eb58c4ebc3be8e61300, type: 3}
       weight: 30
     - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
-      weight: 10
+      weight: 20
   - label: "6\uC6E8\uC774\uBE0C"
     midBoss: 0
-    enemyCount: 175
+    enemyCount: 263
     spawns:
     - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
       weight: 1100
@@ -90,7 +99,7 @@ MonoBehaviour:
       weight: 30
   - label: "7\uC6E8\uC774\uBE0C"
     midBoss: 0
-    enemyCount: 205
+    enemyCount: 308
     spawns:
     - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
       weight: 1100
@@ -106,7 +115,7 @@ MonoBehaviour:
       weight: 30
   - label: "8\uC6E8\uC774\uBE0C"
     midBoss: 0
-    enemyCount: 238
+    enemyCount: 357
     spawns:
     - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
       weight: 1000
@@ -115,14 +124,14 @@ MonoBehaviour:
     - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
       weight: 200
     - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
-      weight: 80
+      weight: 160
     - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
-      weight: 60
+      weight: 120
     - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
-      weight: 60
+      weight: 120
   - label: "9\uC6E8\uC774\uBE0C"
     midBoss: 0
-    enemyCount: 270
+    enemyCount: 405
     spawns:
     - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
       weight: 1000
@@ -131,14 +140,14 @@ MonoBehaviour:
     - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
       weight: 200
     - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
-      weight: 80
+      weight: 160
     - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
-      weight: 60
+      weight: 120
     - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
-      weight: 60
+      weight: 120
   - label: "10\uC6E8\uC774\uBE0C"
     midBoss: 0
-    enemyCount: 313
+    enemyCount: 470
     spawns:
     - prefab: {fileID: 1006, guid: 5924424c682f4a77b367e1a664d122af, type: 3}
       weight: 1000
@@ -147,8 +156,8 @@ MonoBehaviour:
     - prefab: {fileID: 1006, guid: 54ede2df0a4f45c7a681786c49102292, type: 3}
       weight: 200
     - prefab: {fileID: 1006, guid: ae1c30ea841540209d19020b5350625d, type: 3}
-      weight: 80
+      weight: 160
     - prefab: {fileID: 1006, guid: 151e193179924ab696285f2c48e2bd09, type: 3}
-      weight: 60
+      weight: 120
     - prefab: {fileID: 1006, guid: 4c6045bb5b104cbeaf32edfece4ec05d, type: 3}
-      weight: 60
+      weight: 120

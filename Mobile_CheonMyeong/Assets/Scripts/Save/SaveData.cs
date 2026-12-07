@@ -46,7 +46,7 @@ namespace CheonMyeong
         /// <summary>등급별 합성 연속 실패 수 (0번 = 일반 → 희귀). 성공하면 0.</summary>
         public List<int> synthFails = new List<int>();
 
-        /// <summary>다이아: 무료(클리어 · 출석)와 유료(인앱 결제, 아직 없음)를 따로 둔다. 쓸 때는 무료부터.</summary>
+        /// <summary>영옥: 무료(클리어 · 출석)와 유료(인앱 결제, 아직 없음)를 따로 둔다. 쓸 때는 무료부터.</summary>
         public int diamondFree;
         public int diamondPaid;
         /// <summary>최초 클리어 보상을 받은 맵 id</summary>
@@ -209,7 +209,7 @@ namespace CheonMyeong
             synthFails[grade] = Mathf.Max(0, count);
         }
 
-        // ───── 다이아 ─────
+        // ───── 영옥 ─────
 
         public int Diamonds => diamondFree + diamondPaid;
 
@@ -220,7 +220,7 @@ namespace CheonMyeong
             if (save) Save();
         }
 
-        /// <summary>다이아를 쓴다: 무료부터, 모자라면 유료 (청약철회 대비 2026-12-04 결정)</summary>
+        /// <summary>영옥을 쓴다: 무료부터, 모자라면 유료 (청약철회 대비 2026-12-04 결정)</summary>
         public bool TrySpendDiamond(int amount, bool save = true)
         {
             if (amount < 0 || Diamonds < amount) return false;
@@ -231,7 +231,7 @@ namespace CheonMyeong
             return true;
         }
 
-        /// <summary>개발자 키: 무료 다이아 더하기/빼기</summary>
+        /// <summary>개발자 키: 무료 영옥 더하기/빼기</summary>
         public void DebugAdjustDiamond(int delta)
         {
             diamondFree = Mathf.Max(0, diamondFree + delta);
@@ -247,7 +247,7 @@ namespace CheonMyeong
 
         public int OhsaekBoughtToday => ohsaekBuyDay == Today ? ohsaekBought : 0;
 
-        /// <summary>다이아로 오색천 1개 (하루 limit개까지)</summary>
+        /// <summary>영옥으로 오색천 1개 (하루 limit개까지)</summary>
         public bool TryBuyOhsaekcheon(int price, int limit)
         {
             if (OhsaekBoughtToday >= limit || !TrySpendDiamond(price, false)) return false;

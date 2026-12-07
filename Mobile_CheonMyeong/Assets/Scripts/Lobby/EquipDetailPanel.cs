@@ -132,7 +132,7 @@ namespace CheonMyeong
                 var c = catalog.FindById(_item.owner);
                 owner = $" · {(c != null ? c.displayName : _item.owner)} 장착 중";
             }
-            if (infoText != null) infoText.text = $"{(slot != null ? slot.slotName : "")} · 강화 {_item.enhance}/{cfg.maxEnhance}{owner}";
+            if (infoText != null) infoText.text = $"{(slot != null ? slot.slotName : "")} · 강화 {_item.enhance}/{cfg.maxEnhance} · 점수 {EquipmentRules.Score(cfg, _item):N0}{owner}";
 
             // 스탯 줄
             for (int i = 0; lineTexts != null && i < lineTexts.Length; i++)
@@ -144,11 +144,16 @@ namespace CheonMyeong
                 {
                     var st = EquipmentRules.MainStat(cfg, _item);
                     s = $"주  {cfg.Label(st)} {cfg.Format(st, EquipmentRules.MainValue(cfg, _item))}";
+                    float mainGain = EquipmentRules.MainGain(cfg, _item);
+                    if (mainGain > 0f) s += $"  <color=#7CE07C>({cfg.Format(st, mainGain)})</color>";
                 }
                 else if (i - 1 < _item.subs.Count)
                 {
                     var l = _item.subs[i - 1];
-                    s = $"부  {cfg.Label(l.stat)} {cfg.Format(l.stat, EquipmentRules.SubValue(cfg, l))}";
+                    s = $"부  {cfg.Label(l.stat)} {cfg.Format(l.stat, EquipmentRules.SubValue(cfg, _item, l))}";
+                    // 강화로 오른 줄은 얼마나 올랐는지 (+n) — 2026-12-05
+                    float gain = EquipmentRules.SubGain(cfg, _item, l);
+                    if (gain > 0f) s += $"  <color=#7CE07C>({cfg.Format(l.stat, gain)})</color>";
                 }
                 t.gameObject.SetActive(s != null);
                 if (s != null) { t.text = s; t.color = i == 0 ? mainLineColor : lineColor; }

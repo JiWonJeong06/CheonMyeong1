@@ -9,13 +9,13 @@ namespace CheonMyeong
     public class KidBossStats : ScriptableObject
     {
         public string displayName = "어린 억쇠";
-        public float maxHealth = 35000f; // 2026-12-05 ×2
+        public float maxHealth = 17500f; // 2026-12-05 ×2, 숫자 ×0.5
         public float moveSpeed = 4f; // 2026-12-05 2.67 → 4 (작고 빠르게)
 
         [Header("기본 공격 · 빗자루 후려치기")]
         public float basicRange = 2.5f; // 2026-12-05 1.5 → 2.5
         public float basicArcDegrees = 120f;
-        public float basicDamage = 180f; // 2026-12-05 ×1.5
+        public float basicDamage = 90f; // 2026-12-05 ×1.5, 숫자 ×0.5
         public float basicCooldown = 0.9f; // 2026-12-05 1.8 → 0.9
         public float basicKnockback = 1f;
         public float basicWindup = 0.4f; // 0.55 → 0.4
@@ -27,7 +27,7 @@ namespace CheonMyeong
         public float grabThrowMultiplier = 2f;
         public float grabRotations = 0.5f;
         public float grabSuppressSeconds = 2f;
-        public float grabThrowDamage = 225f; // ×1.5
+        public float grabThrowDamage = 112.5f; // ×1.5, 숫자 ×0.5
         public float grabCooldown = 14f; // 20 → 14
         public float grabFirstCooldown = 10f;
         public float grabSecondsPerTurn = 0.6f;
@@ -40,7 +40,7 @@ namespace CheonMyeong
         public float flyArrowWidth = 1.5f;
         public float flyArrowLength = 8f; // 6 → 8
         public float flyZigzagDegrees = 35f;
-        public float flyContactDamage = 210f; // ×1.5
+        public float flyContactDamage = 105f; // ×1.5, 숫자 ×0.5
         public float flyKnockback = 2f;
         public float flyHitRadius = 0.6f;
         public float dustSeconds = 2f;
@@ -57,7 +57,7 @@ namespace CheonMyeong
         public float tornadoDistance = 8f; // 6 → 8
         public float tornadoSpeed = 7f; // 5 → 7
         public float tornadoHitRadius = 0.6f;
-        public float tornadoDamage = 150f; // ×1.5
+        public float tornadoDamage = 75f; // ×1.5, 숫자 ×0.5
         public float tornadoKnockback = 2f;
         public float tornadoCooldown = 8f; // 12 → 8
         public float tornadoFirstCooldown = 4f;
@@ -70,7 +70,7 @@ namespace CheonMyeong
         public float leapAirSeconds = 0.8f;
         public float leapHeight = 2.5f;
         public float leapRadius = 2.5f;
-        public float leapDamage = 270f;
+        public float leapDamage = 135f;
         public float leapKnockback = 2f;
         public float leapShake = 0.2f;
         public float leapRecovery = 0.35f;

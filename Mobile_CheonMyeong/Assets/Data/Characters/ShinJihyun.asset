@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: ShinJihyun
   m_EditorClassIdentifier: Assembly-CSharp::CheonMyeong.CharacterStats
   displayName: "\uC2E0\uC9C0\uD604"
-  maxHealth: 1250
+  maxHealth: 625
   moveSpeed: 3.8
   attackStyle: 0
-  attackPower: 150
+  attackPower: 75
   attacksPerSecond: 1.07
   attackRange: 2.6
   attackArcDegrees: 110

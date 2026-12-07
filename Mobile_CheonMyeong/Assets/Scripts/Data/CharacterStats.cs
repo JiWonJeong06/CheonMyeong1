@@ -34,7 +34,7 @@ namespace CheonMyeong
     {
         [Header("기본")]
         public string displayName = "하영";
-        [Min(1)] public float maxHealth = 1500f;
+        [Min(1)] public float maxHealth = 750f;
         [Tooltip("방어력: 받는 피해 × 100 / (100 + 방어력). 50 → 약 33% 감소, 100 → 50% 감소")]
         [Min(0)] public float defense;
         [Tooltip("이동 속도 (유닛/초, 1유닛 = 64px)")]
@@ -42,7 +42,7 @@ namespace CheonMyeong
 
         [Header("공격")]
         public AttackStyle attackStyle = AttackStyle.MeleeSlash;
-        [Min(0)] public float attackPower = 200f;
+        [Min(0)] public float attackPower = 100f;
         [Tooltip("초당 공격 횟수")]
         [Min(0.01f)] public float attacksPerSecond = 0.8f;
         [Tooltip("근접: 베는 거리 / 원거리: 적을 찾는 거리이자 투사체가 날아가는 거리 (유닛)")]
