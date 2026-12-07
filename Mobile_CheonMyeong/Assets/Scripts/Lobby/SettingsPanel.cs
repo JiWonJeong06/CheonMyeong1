@@ -6,7 +6,7 @@ namespace CheonMyeong
 {
     /// <summary>
     /// 로비 설정 창: 위에 탭 [소리 | 게임 | 정보].
-    /// 소리 = 배경음·효과음 켜기/끄기 + 음량 슬라이더(VolumeSlider), 게임 = 진동, 정보 = 개인정보처리방침·이용약관(자리만)·버전.
+    /// 소리 = 배경음·효과음 켜기/끄기 + 음량 슬라이더(VolumeSlider), 게임 = 진동, 정보 = 개인정보처리방침·이용약관(누르면 웹 페이지를 브라우저로 엶)·버전.
     /// 모두 save.json에 저장. X나 창 바깥(어두운 바탕)을 누르면 닫힌다.
     /// 진동은 설정 값만 저장한다 (진동 코드·VIBRATE 권한 없음).
     /// </summary>
@@ -31,9 +31,14 @@ namespace CheonMyeong
         [SerializeField] OnOffSwitch bgmSwitch;
         [SerializeField] OnOffSwitch sfxSwitch;
         [SerializeField] OnOffSwitch vibrationSwitch;
-        [Tooltip("출시 때 웹 주소 연결 (지금은 자리만)")]
+        [Tooltip("누르면 privacyUrl을 브라우저로 엶")]
         [SerializeField] Button privacyButton;
+        [Tooltip("누르면 termsUrl을 브라우저로 엶")]
         [SerializeField] Button termsButton;
+        [Tooltip("개인정보처리방침 공개 주소 (노션, https만)")]
+        [SerializeField] string privacyUrl = "https://lofty-walrus-c07.notion.site/42f0bdf63b058076a2e6e471cf12fb54";
+        [Tooltip("이용약관 공개 주소 (노션, https만)")]
+        [SerializeField] string termsUrl = "https://lofty-walrus-c07.notion.site/42f0bdf63b0580aea3a0cf317a26d2ec";
         [SerializeField] TMP_Text versionText;
         [Tooltip("아직 연결되지 않은 버튼을 누르면 잠깐 보이는 안내")]
         [SerializeField] TMP_Text noticeText;
@@ -53,8 +58,19 @@ namespace CheonMyeong
             if (bgmSwitch != null) bgmSwitch.Toggled += on => SaveData.Current.SetBgm(on);
             if (sfxSwitch != null) sfxSwitch.Toggled += on => SaveData.Current.SetSfx(on);
             if (vibrationSwitch != null) vibrationSwitch.Toggled += on => SaveData.Current.SetVibration(on);
-            if (privacyButton != null) privacyButton.onClick.AddListener(() => Notice("개인정보처리방침은 출시 전에 연결됩니다"));
-            if (termsButton != null) termsButton.onClick.AddListener(() => Notice("이용약관은 출시 전에 연결됩니다"));
+            if (privacyButton != null) privacyButton.onClick.AddListener(() => OpenPage(privacyUrl, "개인정보처리방침"));
+            if (termsButton != null) termsButton.onClick.AddListener(() => OpenPage(termsUrl, "이용약관"));
+        }
+
+        /// <summary>정해 둔 https 주소만 브라우저로 연다 (http나 빈 값이면 안내만).</summary>
+        void OpenPage(string url, string what)
+        {
+            if (string.IsNullOrEmpty(url) || !url.StartsWith("https://"))
+            {
+                Notice($"{what} 주소가 아직 없습니다");
+                return;
+            }
+            Application.OpenURL(url);
         }
 
         void OnEnable()
