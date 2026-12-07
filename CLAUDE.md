@@ -26,7 +26,7 @@
 | 서버 | 없음 (멀티 방식 미정) |
 
 ### 2026-12-02 기준 프로젝트 설정 현재값 (작업전 질문 답 반영, Unity에서 열어 확인 전)
-- 패키지명 `com.kkangjeong.cheonmyeong`, 회사명 KKANGJEONG, 앱 이름 천명, 버전 1.0 (빌드 번호 1)
+- 패키지명 `com.kkangjeong.cheonmyeong`, 회사명 KKANGJEONG, 앱 이름 천명, 버전 0.1 (빌드 번호 1, 2026-12-07 데모)
 - 화면 방향: 세로(Portrait) 고정. PC용 기본 해상도 1920×1080은 손대지 않음
 - Android: IL2CPP(켜짐), ARM64만(켜짐), Min SDK 25, Target SDK 36, keystore 없음
 - 지운 패키지: Visual Scripting, PSD Importer, Sprite Shape, Collab(Unity VCS)
@@ -317,6 +317,7 @@
 - 2026-12-05 회사 로고 · 타이틀 연출 (사용자가 추천안 선택):
   - 새 씬 `Scenes/Splash.unity` (Loading 씬 바탕, 배경 #090909, 가운데 Logo 220×220) + `SplashScreen`: 0.3초 뒤 페이드 인 0.6초 · 머묾 1.2초 · 페이드 아웃 0.6초 → Title (로딩 없이 바로). 누르면 그 밝기에서 바로 사라지며 건너뜀. 로고 그림 = `Art/UI/KJeung_Logo.jpg` (사용자가 넣음). Build 목록 순서: **Splash → Title → Loading → Lobby → Game**.
   - 타이틀 = 「살아 있는 느낌」 `TitleAmbience` (Title ScreenRoot, 값은 Inspector, 수치는 Claude가 정함): 그림은 멈춘 채 캐릭터는 숨 쉬듯 위아래 1.5px · 세로 1.5% (2.6초), 유령(그림 이름 ghost)은 둥둥 위아래 7px · 좌우 3px · 기울기 3° (3.4초), 억쇠(Eoksoe)는 크기 2% · 위아래 2px (4초). 로고는 0.85배 → 제 크기로 0.9초 등장 뒤 뒤에 푸른 빛(같은 그림, 1.05배)이 3초마다 밝아졌다 어두워짐(최대 35%). 혼불 18개(하늘색 도트 2~4px, 아래 35%에서 떠올라 4~8초), 별 14개(위 40%에서 반짝). 혼불 · 별은 배경 바로 위 ParticleLayer(캐릭터 뒤)에 그림. 좌우 반전(음수 Scale)은 그대로 유지.
+- 2026-12-07 데모 (사용자 결정): 지금 버전을 **Google Play 비공개 테스트**로 데모 배포한다. 버전 1.0 → **0.1** (빌드 번호 1 그대로, 위 「7 버전 1.0」을 바꿈, 정식 1.0은 출시용). 업로드 · 서명 키 · Play Console 작업은 단계마다 사용자 확인 뒤에 한다.
 - 2026-12-02: 작업 방식은 지금처럼 Claude가 파일을 직접 고친다. Unity와 Claude Code를 잇는 MCP 연결 도구는 지금 쓰지 않는다 (나중에 다시 검토할 수 있음). Unity는 켜 둬도 되지만, ProjectSettings를 고칠 때는 먼저 꺼 달라고 한다. 열린 씬을 고치면 사용자에게 Unity에서 Reload를 누르라고 알린다.
 
 ## 3. 사용자 요구 (원문)
